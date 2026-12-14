@@ -1,0 +1,46 @@
+{
+  "duration": 101.87,
+  "narration": {
+    "file": "narration.mp3",
+    "volume": 1.0,
+    "mobileVoiceChain": true
+  },
+  "bgm": {
+    "file": "bgm/vasa_baroque_march.wav",
+    "volume": 0.58,
+    "ducking": true,
+    "midScoopDb": -2.5,
+    "startAt": 0.0,
+    "stopAt": 101.7,
+    "fadeIn": 0.5,
+    "fadeOut": 1.2
+  },
+  "sfx": [
+    { "file": "sfx/breeze_whoosh.wav", "at": 4.20, "volume": 0.42 },
+    { "file": "sfx/wood_creak_ship.wav", "at": 4.65, "volume": 0.36 },
+    { "file": "sfx/whoosh_whip.wav", "at": 8.22, "volume": 0.38 },
+    { "file": "sfx/deck_footsteps_run.wav", "at": 21.10, "volume": 0.42 },
+    { "file": "sfx/wood_creak_ship.wav", "at": 23.40, "volume": 0.40 },
+    { "file": "sfx/deck_footsteps_run.wav", "at": 25.30, "volume": 0.48 },
+    { "file": "sfx/wood_creak_ship.wav", "at": 26.85, "volume": 0.52 },
+    { "file": "sfx/cannon_boom.wav", "at": 38.68, "volume": 0.55 },
+    { "file": "sfx/breeze_whoosh.wav", "at": 47.40, "volume": 0.48 },
+    { "file": "sfx/wood_creak_ship.wav", "at": 47.95, "volume": 0.46 },
+    { "file": "sfx/water_flood_splash.wav", "at": 49.45, "volume": 0.50 },
+    { "file": "sfx/water_flood_splash.wav", "at": 52.05, "volume": 0.46 },
+    { "file": "sfx/gavel_bang.wav", "at": 60.60, "volume": 0.56 },
+    { "file": "sfx/boing_rolypoly.wav", "at": 68.55, "volume": 0.48 },
+    { "file": "sfx/breeze_whoosh.wav", "at": 74.10, "volume": 0.38 },
+    { "file": "sfx/crash_topple.wav", "at": 75.00, "volume": 0.54 },
+    { "file": "sfx/underwater_bubbles.wav", "at": 84.10, "volume": 0.44 },
+    { "file": "sfx/underwater_bubbles.wav", "at": 88.85, "volume": 0.48 },
+    { "file": "sfx/camera_shutter.wav", "at": 94.30, "volume": 0.44 },
+    { "file": "sfx/camera_shutter.wav", "at": 97.60, "volume": 0.44 },
+    { "file": "sfx/camera_shutter.wav", "at": 100.30, "volume": 0.46 }
+  ],
+  "master": {
+    "targetI": -14.0,
+    "targetTP": -1.0,
+    "targetLRA": 8.0
+  }
+}

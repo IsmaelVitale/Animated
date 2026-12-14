@@ -1,0 +1,35 @@
+{
+  "duration": 69.8,
+  "narration": {
+    "file": "narration.mp3",
+    "volume": 1.0,
+    "normalize": true
+  },
+  "bgm": {
+    "file": "bgm/story_piano_pad.wav",
+    "volume": 0.16,
+    "ducking": true,
+    "startAt": 0.0,
+    "stopAt": 62.15,
+    "fadeIn": 1.2,
+    "fadeOut": 0.35
+  },
+  "sfx": [
+    { "file": "sfx/sub_hit.wav", "at": 0.0, "volume": 0.48 },
+    { "file": "sfx/clock_slowdown.wav", "atWord": "envelhece", "offset": -0.25, "volume": 0.42 },
+    { "file": "sfx/whoosh_whip.wav", "atWord": "azul", "offset": -0.35, "volume": 0.52 },
+    { "file": "sfx/shadow_hum.wav", "atWord": "azul", "offset": 0.0, "volume": 0.30 },
+    { "file": "sfx/shadow_hum.wav", "atWord": "folha", "offset": 0.2, "volume": 0.26 },
+    { "file": "sfx/sign_click.wav", "atWord": "regra", "offset": -0.4, "volume": 0.45 },
+    { "file": "sfx/whoosh_whip.wav", "atWord": "nunca", "offset": -0.18, "volume": 0.46 },
+    { "file": "sfx/paper_rustle.wav", "atWord": "Antônio", "offset": 0.15, "volume": 0.44 },
+    { "file": "sfx/chair_open_slow.wav", "atWord": "cruzou", "offset": 0.1, "volume": 0.46 },
+    { "file": "sfx/whoosh_whip.wav", "atWord": "vizinhos", "offset": -0.22, "volume": 0.46 },
+    { "file": "sfx/shadow_hum.wav", "atWord": "sorriso", "offset": -0.3, "volume": 0.28 },
+    { "file": "sfx/riser_sunset.wav", "atWord": "jurava", "offset": 2.4, "volume": 0.42 },
+    { "file": "sfx/sub_hit.wav", "atWord": "sumiu", "offset": 0.1, "volume": 0.65 },
+    { "file": "sfx/shadow_sweep.wav", "atWord": "engoliu", "offset": -0.25, "volume": 0.58 },
+    { "file": "sfx/clock_lock.wav", "atWord": "travou", "offset": 0.05, "volume": 0.62 },
+    { "file": "sfx/heartbeat_double.wav", "atWord": "Completamente", "offset": 0.25, "volume": 0.52 }
+  ]
+}

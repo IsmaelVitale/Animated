@@ -1,0 +1,154 @@
+{
+  "duration": 84.14,
+  "timestampsFile": "words.json",
+  "narration": {
+    "file": "narration.mp3",
+    "volume": 1.0,
+    "mobileVoiceChain": true,
+    "highpassHz": 80,
+    "presenceDb": 1.5,
+    "voiceEffects": [
+      {
+        "label": "criancas_o_que_voce_pegou",
+        "startAtWord": "perguntam",
+        "startEdge": "end",
+        "endAtWord": "pegou",
+        "endEdge": "end",
+        "pitchSemitones": 2.5,
+        "dryGain": 0.88,
+        "reverbWet": 0.28,
+        "reverbTailSec": 1.1
+      }
+    ]
+  },
+  "beds": [
+    {
+      "file": "bgm_sonho_tensao.wav",
+      "sourceStart": 0,
+      "startAt": 0,
+      "stopAtWord": "silencio",
+      "stopEdge": "start",
+      "stopOffset": -0.05,
+      "volume": 0.22,
+      "fadeIn": 0.6,
+      "fadeOut": 0.08,
+      "loop": false,
+      "midScoopDb": -3.0,
+      "midScoopFreq": 2200,
+      "midScoopQ": 0.9,
+      "ducking": true,
+      "duckingThreshold": 0.024,
+      "duckingRatio": 3.5,
+      "duckingAttack": 30,
+      "duckingRelease": 360
+    },
+    {
+      "file": "bgm_despertar_frio.wav",
+      "sourceStart": 27.0,
+      "startAtWord": "congela",
+      "startEdge": "start",
+      "stopAtWord": "dois",
+      "stopEdge": "end",
+      "stopOffset": 0.36,
+      "volume": 0.22,
+      "fadeIn": 0.15,
+      "fadeOut": 0.04,
+      "loop": false,
+      "midScoopDb": -4.5,
+      "midScoopFreq": 2400,
+      "midScoopQ": 0.9,
+      "ducking": true,
+      "duckingThreshold": 0.020,
+      "duckingRatio": 4.8,
+      "duckingAttack": 20,
+      "duckingRelease": 280
+    }
+  ],
+  "sfx": [
+    {
+      "file": "sfx_pool_hand_dip.mp3",
+      "atWord": "mergulha",
+      "edge": "start",
+      "volume": 0.95,
+      "fadeIn": 0.05,
+      "fadeOut": 0.20
+    },
+    {
+      "file": "sfx_gate_latch_creak.mp3",
+      "atWord": "portao",
+      "edge": "start",
+      "volume": 1.05,
+      "fadeIn": 0.03,
+      "fadeOut": 0.15
+    },
+    {
+      "file": "sfx_pocket_water_drops.mp3",
+      "atWord": "pingando",
+      "edge": "start",
+      "stopAtWord": "perguntam",
+      "stopEdge": "end",
+      "volume": 1.35,
+      "fadeIn": 0.02,
+      "fadeOut": 0.10
+    },
+    {
+      "file": "sfx_vertigo_tinnitus.mp3",
+      "atWord": "some",
+      "edge": "start",
+      "stopAtWord": "girar",
+      "stopEdge": "end",
+      "volume": 0.70,
+      "fadeIn": 0.35,
+      "fadeOut": 0.35,
+      "highpassHz": 400
+    },
+    {
+      "file": "sfx_tree_collapse_thud.mp3",
+      "atWord": "desmorona",
+      "edge": "start",
+      "volume": 0.90,
+      "fadeIn": 0.02,
+      "fadeOut": 0.18
+    },
+    {
+      "file": "sfx_kids_footsteps.mp3",
+      "atWord": "silencio",
+      "edge": "start",
+      "stopAtWord": "fecham",
+      "stopEdge": "end",
+      "volume": 9.0,
+      "fadeIn": 0.20,
+      "fadeOut": 0.18
+    },
+    {
+      "file": "sfx_wake_heart_rush.mp3",
+      "atWord": "acorda",
+      "edge": "start",
+      "stopAtWord": "congela",
+      "stopEdge": "start",
+      "volume": 2.2,
+      "fadeIn": 0.05,
+      "fadeOut": 0.03
+    },
+    {
+      "file": "sfx_freeze_subdrop.mp3",
+      "atWord": "congela",
+      "edge": "start",
+      "volume": 0.78,
+      "fadeIn": 0.0,
+      "fadeOut": 0.08
+    }
+  ],
+  "master": {
+    "outputFile": "mix.wav",
+    "sampleRate": 48000,
+    "targetI": -13.0,
+    "targetTP": -1.0,
+    "targetLRA": 8.0,
+    "twoPass": true,
+    "silenceAfterWord": "dois",
+    "silenceAfterEdge": "end",
+    "silenceAfterOffset": 0.36,
+    "silenceFadeOut": 0.03
+  }
+}

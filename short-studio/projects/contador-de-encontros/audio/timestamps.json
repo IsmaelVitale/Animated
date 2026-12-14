@@ -1,0 +1,3361 @@
+{
+  "audio": "narration.mp3",
+  "language": "pt",
+  "model": "small",
+  "reconciled": true,
+  "duration": 99.36,
+  "words": [
+    {
+      "word": "Nesse",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "mundo,",
+      "start": 0.32,
+      "end": 0.72
+    },
+    {
+      "word": "acima",
+      "start": 1.06,
+      "end": 1.42
+    },
+    {
+      "word": "de",
+      "start": 1.42,
+      "end": 1.56
+    },
+    {
+      "word": "cada",
+      "start": 1.56,
+      "end": 1.88
+    },
+    {
+      "word": "pessoa",
+      "start": 1.88,
+      "end": 2.42
+    },
+    {
+      "word": "existe",
+      "start": 2.52,
+      "end": 2.82
+    },
+    {
+      "word": "um",
+      "start": 2.82,
+      "end": 3.02
+    },
+    {
+      "word": "número:",
+      "start": 3.02,
+      "end": 3.38
+    },
+    {
+      "word": "quantas",
+      "start": 3.92,
+      "end": 4.28
+    },
+    {
+      "word": "vezes",
+      "start": 4.28,
+      "end": 4.72
+    },
+    {
+      "word": "você",
+      "start": 4.72,
+      "end": 5.08
+    },
+    {
+      "word": "ainda",
+      "start": 5.08,
+      "end": 5.4
+    },
+    {
+      "word": "vai",
+      "start": 5.4,
+      "end": 5.58
+    },
+    {
+      "word": "ver",
+      "start": 5.58,
+      "end": 5.76
+    },
+    {
+      "word": "ela.",
+      "start": 5.76,
+      "end": 6.04
+    },
+    {
+      "word": "Quando",
+      "start": 6.52,
+      "end": 6.68
+    },
+    {
+      "word": "cai",
+      "start": 6.68,
+      "end": 6.9
+    },
+    {
+      "word": "pra",
+      "start": 6.9,
+      "end": 7.1
+    },
+    {
+      "word": "um,",
+      "start": 7.1,
+      "end": 7.36
+    },
+    {
+      "word": "é",
+      "start": 7.68,
+      "end": 7.84
+    },
+    {
+      "word": "hora",
+      "start": 7.84,
+      "end": 8.06
+    },
+    {
+      "word": "de",
+      "start": 8.06,
+      "end": 8.22
+    },
+    {
+      "word": "se",
+      "start": 8.22,
+      "end": 8.34
+    },
+    {
+      "word": "despedir.",
+      "start": 8.34,
+      "end": 8.9
+    },
+    {
+      "word": "Tiago",
+      "start": 9.44,
+      "end": 9.78
+    },
+    {
+      "word": "vivia",
+      "start": 9.78,
+      "end": 10.16
+    },
+    {
+      "word": "em",
+      "start": 10.16,
+      "end": 10.26
+    },
+    {
+      "word": "paz.",
+      "start": 10.26,
+      "end": 10.52
+    },
+    {
+      "word": "Na",
+      "start": 11.12,
+      "end": 11.24
+    },
+    {
+      "word": "mãe,",
+      "start": 11.24,
+      "end": 11.48
+    },
+    {
+      "word": "trezentos.",
+      "start": 11.74,
+      "end": 12.02
+    },
+    {
+      "word": "No",
+      "start": 12.7,
+      "end": 12.84
+    },
+    {
+      "word": "vizinho",
+      "start": 12.84,
+      "end": 13.14
+    },
+    {
+      "word": "Renato,",
+      "start": 13.14,
+      "end": 13.64
+    },
+    {
+      "word": "oito",
+      "start": 13.94,
+      "end": 14.12
+    },
+    {
+      "word": "mil.",
+      "start": 14.12,
+      "end": 14.36
+    },
+    {
+      "word": "Na",
+      "start": 14.82,
+      "end": 14.92
+    },
+    {
+      "word": "esposa",
+      "start": 14.92,
+      "end": 15.2
+    },
+    {
+      "word": "Camila,",
+      "start": 15.2,
+      "end": 15.7
+    },
+    {
+      "word": "quatorze",
+      "start": 15.98,
+      "end": 16.4
+    },
+    {
+      "word": "mil.",
+      "start": 16.4,
+      "end": 16.78
+    },
+    {
+      "word": "Uma",
+      "start": 17.22,
+      "end": 17.38
+    },
+    {
+      "word": "vida",
+      "start": 17.38,
+      "end": 17.62
+    },
+    {
+      "word": "inteira",
+      "start": 17.62,
+      "end": 18.24
+    },
+    {
+      "word": "juntos.",
+      "start": 18.24,
+      "end": 18.52
+    },
+    {
+      "word": "Quinta",
+      "start": 19.26,
+      "end": 19.52
+    },
+    {
+      "word": "à",
+      "start": 19.52,
+      "end": 19.68
+    },
+    {
+      "word": "noite,",
+      "start": 19.68,
+      "end": 19.9
+    },
+    {
+      "word": "Tiago",
+      "start": 20.22,
+      "end": 20.44
+    },
+    {
+      "word": "arrumou",
+      "start": 20.44,
+      "end": 20.8
+    },
+    {
+      "word": "a",
+      "start": 20.8,
+      "end": 20.9
+    },
+    {
+      "word": "mala",
+      "start": 20.9,
+      "end": 21.12
+    },
+    {
+      "word": "pra",
+      "start": 21.12,
+      "end": 21.3
+    },
+    {
+      "word": "viajar.",
+      "start": 21.3,
+      "end": 21.74
+    },
+    {
+      "word": "Renato",
+      "start": 22.12,
+      "end": 22.56
+    },
+    {
+      "word": "até",
+      "start": 22.56,
+      "end": 22.82
+    },
+    {
+      "word": "revisou",
+      "start": 22.82,
+      "end": 23.28
+    },
+    {
+      "word": "o",
+      "start": 23.28,
+      "end": 23.38
+    },
+    {
+      "word": "carro",
+      "start": 23.38,
+      "end": 23.54
+    },
+    {
+      "word": "dele",
+      "start": 23.54,
+      "end": 23.8
+    },
+    {
+      "word": "na",
+      "start": 23.8,
+      "end": 23.94
+    },
+    {
+      "word": "garagem.",
+      "start": 23.94,
+      "end": 24.46
+    },
+    {
+      "word": "Sexta",
+      "start": 24.9,
+      "end": 25.34
+    },
+    {
+      "word": "cedo,",
+      "start": 25.34,
+      "end": 25.76
+    },
+    {
+      "word": "Tiago",
+      "start": 26.08,
+      "end": 26.3
+    },
+    {
+      "word": "entrou",
+      "start": 26.3,
+      "end": 26.58
+    },
+    {
+      "word": "na",
+      "start": 26.58,
+      "end": 26.7
+    },
+    {
+      "word": "cozinha",
+      "start": 26.7,
+      "end": 27.08
+    },
+    {
+      "word": "pra",
+      "start": 27.08,
+      "end": 27.26
+    },
+    {
+      "word": "beijar",
+      "start": 27.26,
+      "end": 27.58
+    },
+    {
+      "word": "Camila...",
+      "start": 27.58,
+      "end": 28.08
+    },
+    {
+      "word": "e",
+      "start": 28.56,
+      "end": 28.74
+    },
+    {
+      "word": "congelou.",
+      "start": 28.74,
+      "end": 29.32
+    },
+    {
+      "word": "Os",
+      "start": 29.32,
+      "end": 29.9
+    },
+    {
+      "word": "quatorze",
+      "start": 29.9,
+      "end": 30.32
+    },
+    {
+      "word": "mil",
+      "start": 30.32,
+      "end": 30.68
+    },
+    {
+      "word": "sumiram.",
+      "start": 30.68,
+      "end": 31.28
+    },
+    {
+      "word": "Acima",
+      "start": 31.78,
+      "end": 32.22
+    },
+    {
+      "word": "dela",
+      "start": 32.22,
+      "end": 32.52
+    },
+    {
+      "word": "brilhava",
+      "start": 32.52,
+      "end": 32.98
+    },
+    {
+      "word": "o",
+      "start": 32.98,
+      "end": 33.12
+    },
+    {
+      "word": "número",
+      "start": 33.12,
+      "end": 33.38
+    },
+    {
+      "word": "um.",
+      "start": 33.38,
+      "end": 33.7
+    },
+    {
+      "word": "Em",
+      "start": 34.14,
+      "end": 34.32
+    },
+    {
+      "word": "pânico,",
+      "start": 34.32,
+      "end": 34.76
+    },
+    {
+      "word": "cancelou",
+      "start": 35.06,
+      "end": 35.46
+    },
+    {
+      "word": "a",
+      "start": 35.46,
+      "end": 35.56
+    },
+    {
+      "word": "viagem,",
+      "start": 35.56,
+      "end": 35.96
+    },
+    {
+      "word": "trancou",
+      "start": 36.22,
+      "end": 36.5
+    },
+    {
+      "word": "a",
+      "start": 36.5,
+      "end": 36.6
+    },
+    {
+      "word": "casa",
+      "start": 36.6,
+      "end": 36.76
+    },
+    {
+      "word": "inteira",
+      "start": 36.76,
+      "end": 37.32
+    },
+    {
+      "word": "e",
+      "start": 37.32,
+      "end": 37.42
+    },
+    {
+      "word": "jogou",
+      "start": 37.42,
+      "end": 37.7
+    },
+    {
+      "word": "a",
+      "start": 37.7,
+      "end": 37.82
+    },
+    {
+      "word": "chave",
+      "start": 37.82,
+      "end": 38.12
+    },
+    {
+      "word": "na",
+      "start": 38.12,
+      "end": 38.24
+    },
+    {
+      "word": "mesa.",
+      "start": 38.24,
+      "end": 38.56
+    },
+    {
+      "word": "Achou",
+      "start": 38.94,
+      "end": 39.3
+    },
+    {
+      "word": "que",
+      "start": 39.3,
+      "end": 39.44
+    },
+    {
+      "word": "ela",
+      "start": 39.44,
+      "end": 39.58
+    },
+    {
+      "word": "ia",
+      "start": 39.58,
+      "end": 39.68
+    },
+    {
+      "word": "morrer",
+      "start": 39.68,
+      "end": 40.06
+    },
+    {
+      "word": "hoje.",
+      "start": 40.06,
+      "end": 40.38
+    },
+    {
+      "word": "Mas",
+      "start": 40.92,
+      "end": 41.12
+    },
+    {
+      "word": "Camila",
+      "start": 41.12,
+      "end": 41.5
+    },
+    {
+      "word": "não",
+      "start": 41.5,
+      "end": 41.68
+    },
+    {
+      "word": "chorou.",
+      "start": 41.68,
+      "end": 42.08
+    },
+    {
+      "word": "Só",
+      "start": 42.48,
+      "end": 42.66
+    },
+    {
+      "word": "mandou",
+      "start": 42.66,
+      "end": 42.94
+    },
+    {
+      "word": "uma",
+      "start": 42.94,
+      "end": 43.08
+    },
+    {
+      "word": "mensagem",
+      "start": 43.08,
+      "end": 43.48
+    },
+    {
+      "word": "rápida",
+      "start": 43.48,
+      "end": 43.98
+    },
+    {
+      "word": "no",
+      "start": 43.98,
+      "end": 44.1
+    },
+    {
+      "word": "celular.",
+      "start": 44.1,
+      "end": 44.52
+    },
+    {
+      "word": "O",
+      "start": 45.06,
+      "end": 45.18
+    },
+    {
+      "word": "número",
+      "start": 45.18,
+      "end": 45.42
+    },
+    {
+      "word": "não",
+      "start": 45.42,
+      "end": 45.68
+    },
+    {
+      "word": "mudou.",
+      "start": 45.68,
+      "end": 46.02
+    },
+    {
+      "word": "Foi",
+      "start": 46.52,
+      "end": 46.7
+    },
+    {
+      "word": "aí",
+      "start": 46.7,
+      "end": 46.94
+    },
+    {
+      "word": "que",
+      "start": 46.94,
+      "end": 47.1
+    },
+    {
+      "word": "Tiago",
+      "start": 47.1,
+      "end": 47.46
+    },
+    {
+      "word": "lembrou",
+      "start": 47.46,
+      "end": 47.84
+    },
+    {
+      "word": "da",
+      "start": 47.84,
+      "end": 47.98
+    },
+    {
+      "word": "regra.",
+      "start": 47.98,
+      "end": 48.36
+    },
+    {
+      "word": "O",
+      "start": 48.7,
+      "end": 48.84
+    },
+    {
+      "word": "número",
+      "start": 48.84,
+      "end": 49.18
+    },
+    {
+      "word": "não",
+      "start": 49.18,
+      "end": 49.4
+    },
+    {
+      "word": "marca",
+      "start": 49.4,
+      "end": 49.82
+    },
+    {
+      "word": "a",
+      "start": 49.82,
+      "end": 49.98
+    },
+    {
+      "word": "morte",
+      "start": 49.98,
+      "end": 50.2
+    },
+    {
+      "word": "do",
+      "start": 50.2,
+      "end": 50.44
+    },
+    {
+      "word": "outro.",
+      "start": 50.44,
+      "end": 50.72
+    },
+    {
+      "word": "Marca",
+      "start": 51.06,
+      "end": 51.42
+    },
+    {
+      "word": "o",
+      "start": 51.42,
+      "end": 51.58
+    },
+    {
+      "word": "último",
+      "start": 51.58,
+      "end": 51.9
+    },
+    {
+      "word": "encontro",
+      "start": 51.9,
+      "end": 52.44
+    },
+    {
+      "word": "antes",
+      "start": 52.44,
+      "end": 52.84
+    },
+    {
+      "word": "de",
+      "start": 52.84,
+      "end": 53.06
+    },
+    {
+      "word": "um",
+      "start": 53.06,
+      "end": 53.22
+    },
+    {
+      "word": "dos",
+      "start": 53.22,
+      "end": 53.36
+    },
+    {
+      "word": "dois",
+      "start": 53.36,
+      "end": 53.58
+    },
+    {
+      "word": "morrer.",
+      "start": 53.58,
+      "end": 54.02
+    },
+    {
+      "word": "O",
+      "start": 54.48,
+      "end": 54.62
+    },
+    {
+      "word": "carro",
+      "start": 54.62,
+      "end": 54.92
+    },
+    {
+      "word": "revisado",
+      "start": 54.92,
+      "end": 55.52
+    },
+    {
+      "word": "na",
+      "start": 55.52,
+      "end": 55.68
+    },
+    {
+      "word": "garagem.",
+      "start": 55.68,
+      "end": 56.24
+    },
+    {
+      "word": "O",
+      "start": 56.62,
+      "end": 56.68
+    },
+    {
+      "word": "olhar",
+      "start": 56.68,
+      "end": 56.88
+    },
+    {
+      "word": "frio",
+      "start": 56.88,
+      "end": 57.36
+    },
+    {
+      "word": "dela",
+      "start": 57.36,
+      "end": 57.64
+    },
+    {
+      "word": "para",
+      "start": 57.64,
+      "end": 57.82
+    },
+    {
+      "word": "o",
+      "start": 57.82,
+      "end": 57.88
+    },
+    {
+      "word": "relógio.",
+      "start": 57.88,
+      "end": 58.38
+    },
+    {
+      "word": "Não",
+      "start": 58.38,
+      "end": 58.86
+    },
+    {
+      "word": "era",
+      "start": 58.86,
+      "end": 59.08
+    },
+    {
+      "word": "Camila",
+      "start": 59.08,
+      "end": 59.52
+    },
+    {
+      "word": "quem",
+      "start": 59.52,
+      "end": 59.7
+    },
+    {
+      "word": "ia",
+      "start": 59.7,
+      "end": 59.9
+    },
+    {
+      "word": "morrer.",
+      "start": 59.9,
+      "end": 60.3
+    },
+    {
+      "word": "Pela",
+      "start": 60.68,
+      "end": 60.94
+    },
+    {
+      "word": "janela,",
+      "start": 60.94,
+      "end": 61.4
+    },
+    {
+      "word": "o",
+      "start": 61.72,
+      "end": 61.8
+    },
+    {
+      "word": "portão",
+      "start": 61.8,
+      "end": 62.1
+    },
+    {
+      "word": "dos",
+      "start": 62.1,
+      "end": 62.32
+    },
+    {
+      "word": "fundos",
+      "start": 62.32,
+      "end": 62.64
+    },
+    {
+      "word": "abriu",
+      "start": 62.64,
+      "end": 63.08
+    },
+    {
+      "word": "devagar.",
+      "start": 63.08,
+      "end": 63.54
+    },
+    {
+      "word": "Era",
+      "start": 64.02,
+      "end": 64.18
+    },
+    {
+      "word": "Renato,",
+      "start": 64.18,
+      "end": 64.72
+    },
+    {
+      "word": "com",
+      "start": 64.98,
+      "end": 65.08
+    },
+    {
+      "word": "a",
+      "start": 65.08,
+      "end": 65.22
+    },
+    {
+      "word": "chave",
+      "start": 65.22,
+      "end": 65.46
+    },
+    {
+      "word": "reserva.",
+      "start": 65.46,
+      "end": 66.08
+    },
+    {
+      "word": "E",
+      "start": 66.42,
+      "end": 66.52
+    },
+    {
+      "word": "acima",
+      "start": 66.52,
+      "end": 66.86
+    },
+    {
+      "word": "dele",
+      "start": 66.86,
+      "end": 67.16
+    },
+    {
+      "word": "brilhava",
+      "start": 67.16,
+      "end": 67.74
+    },
+    {
+      "word": "o",
+      "start": 67.74,
+      "end": 67.94
+    },
+    {
+      "word": "número",
+      "start": 67.94,
+      "end": 68.18
+    },
+    {
+      "word": "um.",
+      "start": 68.18,
+      "end": 68.52
+    },
+    {
+      "word": "Tiago",
+      "start": 69.04,
+      "end": 69.34
+    },
+    {
+      "word": "correu",
+      "start": 69.34,
+      "end": 69.8
+    },
+    {
+      "word": "para",
+      "start": 69.8,
+      "end": 69.9
+    },
+    {
+      "word": "a",
+      "start": 69.9,
+      "end": 69.96
+    },
+    {
+      "word": "porta",
+      "start": 69.96,
+      "end": 70.14
+    },
+    {
+      "word": "da",
+      "start": 70.14,
+      "end": 70.32
+    },
+    {
+      "word": "frente,",
+      "start": 70.32,
+      "end": 70.66
+    },
+    {
+      "word": "tentando",
+      "start": 70.82,
+      "end": 71.14
+    },
+    {
+      "word": "fugir.",
+      "start": 71.14,
+      "end": 71.6
+    },
+    {
+      "word": "Só",
+      "start": 72.0,
+      "end": 72.28
+    },
+    {
+      "word": "então",
+      "start": 72.28,
+      "end": 72.58
+    },
+    {
+      "word": "percebeu",
+      "start": 72.58,
+      "end": 73.18
+    },
+    {
+      "word": "o",
+      "start": 73.18,
+      "end": 73.3
+    },
+    {
+      "word": "erro",
+      "start": 73.3,
+      "end": 73.5
+    },
+    {
+      "word": "que",
+      "start": 73.5,
+      "end": 73.66
+    },
+    {
+      "word": "tinha",
+      "start": 73.66,
+      "end": 73.9
+    },
+    {
+      "word": "cometido.",
+      "start": 73.9,
+      "end": 74.46
+    },
+    {
+      "word": "A",
+      "start": 74.88,
+      "end": 75.0
+    },
+    {
+      "word": "casa",
+      "start": 75.0,
+      "end": 75.24
+    },
+    {
+      "word": "estava",
+      "start": 75.24,
+      "end": 75.58
+    },
+    {
+      "word": "trancada",
+      "start": 75.58,
+      "end": 76.1
+    },
+    {
+      "word": "por",
+      "start": 76.1,
+      "end": 76.28
+    },
+    {
+      "word": "dentro...",
+      "start": 76.28,
+      "end": 76.68
+    },
+    {
+      "word": "e",
+      "start": 77.02,
+      "end": 77.16
+    },
+    {
+      "word": "a",
+      "start": 77.16,
+      "end": 77.26
+    },
+    {
+      "word": "chave",
+      "start": 77.26,
+      "end": 77.58
+    },
+    {
+      "word": "estava",
+      "start": 77.58,
+      "end": 77.86
+    },
+    {
+      "word": "na",
+      "start": 77.86,
+      "end": 78.02
+    },
+    {
+      "word": "mesa,",
+      "start": 78.02,
+      "end": 78.4
+    },
+    {
+      "word": "bem",
+      "start": 78.62,
+      "end": 78.88
+    },
+    {
+      "word": "na",
+      "start": 78.88,
+      "end": 79.06
+    },
+    {
+      "word": "frente",
+      "start": 79.06,
+      "end": 79.34
+    },
+    {
+      "word": "de",
+      "start": 79.34,
+      "end": 79.54
+    },
+    {
+      "word": "Camila.",
+      "start": 79.54,
+      "end": 79.98
+    },
+    {
+      "word": "Sem",
+      "start": 80.44,
+      "end": 80.66
+    },
+    {
+      "word": "dizer",
+      "start": 80.66,
+      "end": 80.92
+    },
+    {
+      "word": "uma",
+      "start": 80.92,
+      "end": 81.12
+    },
+    {
+      "word": "palavra,",
+      "start": 81.12,
+      "end": 81.62
+    },
+    {
+      "word": "ela",
+      "start": 81.94,
+      "end": 82.04
+    },
+    {
+      "word": "puxou",
+      "start": 82.04,
+      "end": 82.4
+    },
+    {
+      "word": "a",
+      "start": 82.4,
+      "end": 82.56
+    },
+    {
+      "word": "chave",
+      "start": 82.56,
+      "end": 82.98
+    },
+    {
+      "word": "e",
+      "start": 82.98,
+      "end": 83.24
+    },
+    {
+      "word": "fechou",
+      "start": 83.24,
+      "end": 83.58
+    },
+    {
+      "word": "a",
+      "start": 83.58,
+      "end": 83.72
+    },
+    {
+      "word": "cortina.",
+      "start": 83.72,
+      "end": 84.18
+    },
+    {
+      "word": "Renato",
+      "start": 84.6,
+      "end": 85.0
+    },
+    {
+      "word": "entrou",
+      "start": 85.0,
+      "end": 85.3
+    },
+    {
+      "word": "na",
+      "start": 85.3,
+      "end": 85.42
+    },
+    {
+      "word": "cozinha,",
+      "start": 85.42,
+      "end": 85.88
+    },
+    {
+      "word": "girou",
+      "start": 85.88,
+      "end": 86.44
+    },
+    {
+      "word": "a",
+      "start": 86.44,
+      "end": 86.56
+    },
+    {
+      "word": "chave",
+      "start": 86.56,
+      "end": 86.86
+    },
+    {
+      "word": "nos",
+      "start": 86.86,
+      "end": 87.02
+    },
+    {
+      "word": "fundos",
+      "start": 87.02,
+      "end": 87.56
+    },
+    {
+      "word": "e",
+      "start": 87.56,
+      "end": 87.78
+    },
+    {
+      "word": "apagou",
+      "start": 87.78,
+      "end": 88.22
+    },
+    {
+      "word": "a",
+      "start": 88.22,
+      "end": 88.3
+    },
+    {
+      "word": "luz.",
+      "start": 88.3,
+      "end": 88.48
+    },
+    {
+      "word": "No",
+      "start": 89.06,
+      "end": 89.2
+    },
+    {
+      "word": "escuro,",
+      "start": 89.2,
+      "end": 89.64
+    },
+    {
+      "word": "o",
+      "start": 89.96,
+      "end": 90.0
+    },
+    {
+      "word": "número",
+      "start": 90.0,
+      "end": 90.22
+    },
+    {
+      "word": "acima",
+      "start": 90.22,
+      "end": 90.66
+    },
+    {
+      "word": "dos",
+      "start": 90.66,
+      "end": 90.8
+    },
+    {
+      "word": "dois",
+      "start": 90.8,
+      "end": 91.08
+    },
+    {
+      "word": "piscou",
+      "start": 91.08,
+      "end": 91.6
+    },
+    {
+      "word": "uma",
+      "start": 91.6,
+      "end": 91.76
+    },
+    {
+      "word": "última",
+      "start": 91.76,
+      "end": 92.1
+    },
+    {
+      "word": "vez...",
+      "start": 92.1,
+      "end": 92.46
+    },
+    {
+      "word": "e",
+      "start": 93.06,
+      "end": 93.3
+    },
+    {
+      "word": "caiu",
+      "start": 93.3,
+      "end": 93.6
+    },
+    {
+      "word": "pra",
+      "start": 93.6,
+      "end": 93.74
+    },
+    {
+      "word": "zero.",
+      "start": 93.74,
+      "end": 94.1
+    },
+    {
+      "word": "Lá",
+      "start": 94.64,
+      "end": 94.86
+    },
+    {
+      "word": "fora,",
+      "start": 94.86,
+      "end": 95.1
+    },
+    {
+      "word": "a",
+      "start": 95.46,
+      "end": 95.54
+    },
+    {
+      "word": "rua",
+      "start": 95.54,
+      "end": 95.72
+    },
+    {
+      "word": "seguiu",
+      "start": 95.72,
+      "end": 96.18
+    },
+    {
+      "word": "o",
+      "start": 96.18,
+      "end": 96.3
+    },
+    {
+      "word": "dia",
+      "start": 96.3,
+      "end": 96.38
+    },
+    {
+      "word": "normal.",
+      "start": 96.38,
+      "end": 96.76
+    },
+    {
+      "word": "Ninguém",
+      "start": 97.28,
+      "end": 97.58
+    },
+    {
+      "word": "nunca",
+      "start": 97.58,
+      "end": 98.0
+    },
+    {
+      "word": "mais",
+      "start": 98.0,
+      "end": 98.4
+    },
+    {
+      "word": "viu",
+      "start": 98.4,
+      "end": 98.64
+    },
+    {
+      "word": "o",
+      "start": 98.64,
+      "end": 98.82
+    },
+    {
+      "word": "Tiago.",
+      "start": 98.82,
+      "end": 99.18
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 1.42,
+      "words": [
+        {
+          "word": "Nesse",
+          "start": 0.0,
+          "end": 0.32
+        },
+        {
+          "word": "mundo,",
+          "start": 0.32,
+          "end": 0.72
+        },
+        {
+          "word": "acima",
+          "start": 1.06,
+          "end": 1.42
+        }
+      ]
+    },
+    {
+      "start": 1.42,
+      "end": 2.52,
+      "words": [
+        {
+          "word": "de",
+          "start": 1.42,
+          "end": 1.56
+        },
+        {
+          "word": "cada",
+          "start": 1.56,
+          "end": 1.88
+        },
+        {
+          "word": "pessoa",
+          "start": 1.88,
+          "end": 2.42
+        }
+      ]
+    },
+    {
+      "start": 2.52,
+      "end": 3.38,
+      "words": [
+        {
+          "word": "existe",
+          "start": 2.52,
+          "end": 2.82
+        },
+        {
+          "word": "um",
+          "start": 2.82,
+          "end": 3.02
+        },
+        {
+          "word": "número:",
+          "start": 3.02,
+          "end": 3.38
+        }
+      ]
+    },
+    {
+      "start": 3.92,
+      "end": 5.08,
+      "words": [
+        {
+          "word": "quantas",
+          "start": 3.92,
+          "end": 4.28
+        },
+        {
+          "word": "vezes",
+          "start": 4.28,
+          "end": 4.72
+        },
+        {
+          "word": "você",
+          "start": 4.72,
+          "end": 5.08
+        }
+      ]
+    },
+    {
+      "start": 5.08,
+      "end": 5.76,
+      "words": [
+        {
+          "word": "ainda",
+          "start": 5.08,
+          "end": 5.4
+        },
+        {
+          "word": "vai",
+          "start": 5.4,
+          "end": 5.58
+        },
+        {
+          "word": "ver",
+          "start": 5.58,
+          "end": 5.76
+        }
+      ]
+    },
+    {
+      "start": 5.76,
+      "end": 6.04,
+      "words": [
+        {
+          "word": "ela.",
+          "start": 5.76,
+          "end": 6.04
+        }
+      ]
+    },
+    {
+      "start": 6.52,
+      "end": 7.1,
+      "words": [
+        {
+          "word": "Quando",
+          "start": 6.52,
+          "end": 6.68
+        },
+        {
+          "word": "cai",
+          "start": 6.68,
+          "end": 6.9
+        },
+        {
+          "word": "pra",
+          "start": 6.9,
+          "end": 7.1
+        }
+      ]
+    },
+    {
+      "start": 7.1,
+      "end": 8.06,
+      "words": [
+        {
+          "word": "um,",
+          "start": 7.1,
+          "end": 7.36
+        },
+        {
+          "word": "é",
+          "start": 7.68,
+          "end": 7.84
+        },
+        {
+          "word": "hora",
+          "start": 7.84,
+          "end": 8.06
+        }
+      ]
+    },
+    {
+      "start": 8.06,
+      "end": 8.9,
+      "words": [
+        {
+          "word": "de",
+          "start": 8.06,
+          "end": 8.22
+        },
+        {
+          "word": "se",
+          "start": 8.22,
+          "end": 8.34
+        },
+        {
+          "word": "despedir.",
+          "start": 8.34,
+          "end": 8.9
+        }
+      ]
+    },
+    {
+      "start": 9.44,
+      "end": 10.26,
+      "words": [
+        {
+          "word": "Tiago",
+          "start": 9.44,
+          "end": 9.78
+        },
+        {
+          "word": "vivia",
+          "start": 9.78,
+          "end": 10.16
+        },
+        {
+          "word": "em",
+          "start": 10.16,
+          "end": 10.26
+        }
+      ]
+    },
+    {
+      "start": 10.26,
+      "end": 10.52,
+      "words": [
+        {
+          "word": "paz.",
+          "start": 10.26,
+          "end": 10.52
+        }
+      ]
+    },
+    {
+      "start": 11.12,
+      "end": 12.02,
+      "words": [
+        {
+          "word": "Na",
+          "start": 11.12,
+          "end": 11.24
+        },
+        {
+          "word": "mãe,",
+          "start": 11.24,
+          "end": 11.48
+        },
+        {
+          "word": "trezentos.",
+          "start": 11.74,
+          "end": 12.02
+        }
+      ]
+    },
+    {
+      "start": 12.7,
+      "end": 13.64,
+      "words": [
+        {
+          "word": "No",
+          "start": 12.7,
+          "end": 12.84
+        },
+        {
+          "word": "vizinho",
+          "start": 12.84,
+          "end": 13.14
+        },
+        {
+          "word": "Renato,",
+          "start": 13.14,
+          "end": 13.64
+        }
+      ]
+    },
+    {
+      "start": 13.94,
+      "end": 14.36,
+      "words": [
+        {
+          "word": "oito",
+          "start": 13.94,
+          "end": 14.12
+        },
+        {
+          "word": "mil.",
+          "start": 14.12,
+          "end": 14.36
+        }
+      ]
+    },
+    {
+      "start": 14.82,
+      "end": 15.7,
+      "words": [
+        {
+          "word": "Na",
+          "start": 14.82,
+          "end": 14.92
+        },
+        {
+          "word": "esposa",
+          "start": 14.92,
+          "end": 15.2
+        },
+        {
+          "word": "Camila,",
+          "start": 15.2,
+          "end": 15.7
+        }
+      ]
+    },
+    {
+      "start": 15.98,
+      "end": 16.78,
+      "words": [
+        {
+          "word": "quatorze",
+          "start": 15.98,
+          "end": 16.4
+        },
+        {
+          "word": "mil.",
+          "start": 16.4,
+          "end": 16.78
+        }
+      ]
+    },
+    {
+      "start": 17.22,
+      "end": 18.24,
+      "words": [
+        {
+          "word": "Uma",
+          "start": 17.22,
+          "end": 17.38
+        },
+        {
+          "word": "vida",
+          "start": 17.38,
+          "end": 17.62
+        },
+        {
+          "word": "inteira",
+          "start": 17.62,
+          "end": 18.24
+        }
+      ]
+    },
+    {
+      "start": 18.24,
+      "end": 18.52,
+      "words": [
+        {
+          "word": "juntos.",
+          "start": 18.24,
+          "end": 18.52
+        }
+      ]
+    },
+    {
+      "start": 19.26,
+      "end": 19.9,
+      "words": [
+        {
+          "word": "Quinta",
+          "start": 19.26,
+          "end": 19.52
+        },
+        {
+          "word": "à",
+          "start": 19.52,
+          "end": 19.68
+        },
+        {
+          "word": "noite,",
+          "start": 19.68,
+          "end": 19.9
+        }
+      ]
+    },
+    {
+      "start": 20.22,
+      "end": 20.9,
+      "words": [
+        {
+          "word": "Tiago",
+          "start": 20.22,
+          "end": 20.44
+        },
+        {
+          "word": "arrumou",
+          "start": 20.44,
+          "end": 20.8
+        },
+        {
+          "word": "a",
+          "start": 20.8,
+          "end": 20.9
+        }
+      ]
+    },
+    {
+      "start": 20.9,
+      "end": 21.74,
+      "words": [
+        {
+          "word": "mala",
+          "start": 20.9,
+          "end": 21.12
+        },
+        {
+          "word": "pra",
+          "start": 21.12,
+          "end": 21.3
+        },
+        {
+          "word": "viajar.",
+          "start": 21.3,
+          "end": 21.74
+        }
+      ]
+    },
+    {
+      "start": 22.12,
+      "end": 23.28,
+      "words": [
+        {
+          "word": "Renato",
+          "start": 22.12,
+          "end": 22.56
+        },
+        {
+          "word": "até",
+          "start": 22.56,
+          "end": 22.82
+        },
+        {
+          "word": "revisou",
+          "start": 22.82,
+          "end": 23.28
+        }
+      ]
+    },
+    {
+      "start": 23.28,
+      "end": 23.8,
+      "words": [
+        {
+          "word": "o",
+          "start": 23.28,
+          "end": 23.38
+        },
+        {
+          "word": "carro",
+          "start": 23.38,
+          "end": 23.54
+        },
+        {
+          "word": "dele",
+          "start": 23.54,
+          "end": 23.8
+        }
+      ]
+    },
+    {
+      "start": 23.8,
+      "end": 24.46,
+      "words": [
+        {
+          "word": "na",
+          "start": 23.8,
+          "end": 23.94
+        },
+        {
+          "word": "garagem.",
+          "start": 23.94,
+          "end": 24.46
+        }
+      ]
+    },
+    {
+      "start": 24.9,
+      "end": 26.3,
+      "words": [
+        {
+          "word": "Sexta",
+          "start": 24.9,
+          "end": 25.34
+        },
+        {
+          "word": "cedo,",
+          "start": 25.34,
+          "end": 25.76
+        },
+        {
+          "word": "Tiago",
+          "start": 26.08,
+          "end": 26.3
+        }
+      ]
+    },
+    {
+      "start": 26.3,
+      "end": 27.08,
+      "words": [
+        {
+          "word": "entrou",
+          "start": 26.3,
+          "end": 26.58
+        },
+        {
+          "word": "na",
+          "start": 26.58,
+          "end": 26.7
+        },
+        {
+          "word": "cozinha",
+          "start": 26.7,
+          "end": 27.08
+        }
+      ]
+    },
+    {
+      "start": 27.08,
+      "end": 28.08,
+      "words": [
+        {
+          "word": "pra",
+          "start": 27.08,
+          "end": 27.26
+        },
+        {
+          "word": "beijar",
+          "start": 27.26,
+          "end": 27.58
+        },
+        {
+          "word": "Camila...",
+          "start": 27.58,
+          "end": 28.08
+        }
+      ]
+    },
+    {
+      "start": 28.56,
+      "end": 29.32,
+      "words": [
+        {
+          "word": "e",
+          "start": 28.56,
+          "end": 28.74
+        },
+        {
+          "word": "congelou.",
+          "start": 28.74,
+          "end": 29.32
+        }
+      ]
+    },
+    {
+      "start": 29.32,
+      "end": 30.68,
+      "words": [
+        {
+          "word": "Os",
+          "start": 29.32,
+          "end": 29.9
+        },
+        {
+          "word": "quatorze",
+          "start": 29.9,
+          "end": 30.32
+        },
+        {
+          "word": "mil",
+          "start": 30.32,
+          "end": 30.68
+        }
+      ]
+    },
+    {
+      "start": 30.68,
+      "end": 31.28,
+      "words": [
+        {
+          "word": "sumiram.",
+          "start": 30.68,
+          "end": 31.28
+        }
+      ]
+    },
+    {
+      "start": 31.78,
+      "end": 32.98,
+      "words": [
+        {
+          "word": "Acima",
+          "start": 31.78,
+          "end": 32.22
+        },
+        {
+          "word": "dela",
+          "start": 32.22,
+          "end": 32.52
+        },
+        {
+          "word": "brilhava",
+          "start": 32.52,
+          "end": 32.98
+        }
+      ]
+    },
+    {
+      "start": 32.98,
+      "end": 33.7,
+      "words": [
+        {
+          "word": "o",
+          "start": 32.98,
+          "end": 33.12
+        },
+        {
+          "word": "número",
+          "start": 33.12,
+          "end": 33.38
+        },
+        {
+          "word": "um.",
+          "start": 33.38,
+          "end": 33.7
+        }
+      ]
+    },
+    {
+      "start": 34.14,
+      "end": 35.46,
+      "words": [
+        {
+          "word": "Em",
+          "start": 34.14,
+          "end": 34.32
+        },
+        {
+          "word": "pânico,",
+          "start": 34.32,
+          "end": 34.76
+        },
+        {
+          "word": "cancelou",
+          "start": 35.06,
+          "end": 35.46
+        }
+      ]
+    },
+    {
+      "start": 35.46,
+      "end": 36.5,
+      "words": [
+        {
+          "word": "a",
+          "start": 35.46,
+          "end": 35.56
+        },
+        {
+          "word": "viagem,",
+          "start": 35.56,
+          "end": 35.96
+        },
+        {
+          "word": "trancou",
+          "start": 36.22,
+          "end": 36.5
+        }
+      ]
+    },
+    {
+      "start": 36.5,
+      "end": 37.32,
+      "words": [
+        {
+          "word": "a",
+          "start": 36.5,
+          "end": 36.6
+        },
+        {
+          "word": "casa",
+          "start": 36.6,
+          "end": 36.76
+        },
+        {
+          "word": "inteira",
+          "start": 36.76,
+          "end": 37.32
+        }
+      ]
+    },
+    {
+      "start": 37.32,
+      "end": 37.82,
+      "words": [
+        {
+          "word": "e",
+          "start": 37.32,
+          "end": 37.42
+        },
+        {
+          "word": "jogou",
+          "start": 37.42,
+          "end": 37.7
+        },
+        {
+          "word": "a",
+          "start": 37.7,
+          "end": 37.82
+        }
+      ]
+    },
+    {
+      "start": 37.82,
+      "end": 38.56,
+      "words": [
+        {
+          "word": "chave",
+          "start": 37.82,
+          "end": 38.12
+        },
+        {
+          "word": "na",
+          "start": 38.12,
+          "end": 38.24
+        },
+        {
+          "word": "mesa.",
+          "start": 38.24,
+          "end": 38.56
+        }
+      ]
+    },
+    {
+      "start": 38.94,
+      "end": 39.58,
+      "words": [
+        {
+          "word": "Achou",
+          "start": 38.94,
+          "end": 39.3
+        },
+        {
+          "word": "que",
+          "start": 39.3,
+          "end": 39.44
+        },
+        {
+          "word": "ela",
+          "start": 39.44,
+          "end": 39.58
+        }
+      ]
+    },
+    {
+      "start": 39.58,
+      "end": 40.38,
+      "words": [
+        {
+          "word": "ia",
+          "start": 39.58,
+          "end": 39.68
+        },
+        {
+          "word": "morrer",
+          "start": 39.68,
+          "end": 40.06
+        },
+        {
+          "word": "hoje.",
+          "start": 40.06,
+          "end": 40.38
+        }
+      ]
+    },
+    {
+      "start": 40.92,
+      "end": 41.68,
+      "words": [
+        {
+          "word": "Mas",
+          "start": 40.92,
+          "end": 41.12
+        },
+        {
+          "word": "Camila",
+          "start": 41.12,
+          "end": 41.5
+        },
+        {
+          "word": "não",
+          "start": 41.5,
+          "end": 41.68
+        }
+      ]
+    },
+    {
+      "start": 41.68,
+      "end": 42.08,
+      "words": [
+        {
+          "word": "chorou.",
+          "start": 41.68,
+          "end": 42.08
+        }
+      ]
+    },
+    {
+      "start": 42.48,
+      "end": 43.08,
+      "words": [
+        {
+          "word": "Só",
+          "start": 42.48,
+          "end": 42.66
+        },
+        {
+          "word": "mandou",
+          "start": 42.66,
+          "end": 42.94
+        },
+        {
+          "word": "uma",
+          "start": 42.94,
+          "end": 43.08
+        }
+      ]
+    },
+    {
+      "start": 43.08,
+      "end": 44.1,
+      "words": [
+        {
+          "word": "mensagem",
+          "start": 43.08,
+          "end": 43.48
+        },
+        {
+          "word": "rápida",
+          "start": 43.48,
+          "end": 43.98
+        },
+        {
+          "word": "no",
+          "start": 43.98,
+          "end": 44.1
+        }
+      ]
+    },
+    {
+      "start": 44.1,
+      "end": 44.52,
+      "words": [
+        {
+          "word": "celular.",
+          "start": 44.1,
+          "end": 44.52
+        }
+      ]
+    },
+    {
+      "start": 45.06,
+      "end": 45.68,
+      "words": [
+        {
+          "word": "O",
+          "start": 45.06,
+          "end": 45.18
+        },
+        {
+          "word": "número",
+          "start": 45.18,
+          "end": 45.42
+        },
+        {
+          "word": "não",
+          "start": 45.42,
+          "end": 45.68
+        }
+      ]
+    },
+    {
+      "start": 45.68,
+      "end": 46.02,
+      "words": [
+        {
+          "word": "mudou.",
+          "start": 45.68,
+          "end": 46.02
+        }
+      ]
+    },
+    {
+      "start": 46.52,
+      "end": 47.1,
+      "words": [
+        {
+          "word": "Foi",
+          "start": 46.52,
+          "end": 46.7
+        },
+        {
+          "word": "aí",
+          "start": 46.7,
+          "end": 46.94
+        },
+        {
+          "word": "que",
+          "start": 46.94,
+          "end": 47.1
+        }
+      ]
+    },
+    {
+      "start": 47.1,
+      "end": 47.98,
+      "words": [
+        {
+          "word": "Tiago",
+          "start": 47.1,
+          "end": 47.46
+        },
+        {
+          "word": "lembrou",
+          "start": 47.46,
+          "end": 47.84
+        },
+        {
+          "word": "da",
+          "start": 47.84,
+          "end": 47.98
+        }
+      ]
+    },
+    {
+      "start": 47.98,
+      "end": 48.36,
+      "words": [
+        {
+          "word": "regra.",
+          "start": 47.98,
+          "end": 48.36
+        }
+      ]
+    },
+    {
+      "start": 48.7,
+      "end": 49.4,
+      "words": [
+        {
+          "word": "O",
+          "start": 48.7,
+          "end": 48.84
+        },
+        {
+          "word": "número",
+          "start": 48.84,
+          "end": 49.18
+        },
+        {
+          "word": "não",
+          "start": 49.18,
+          "end": 49.4
+        }
+      ]
+    },
+    {
+      "start": 49.4,
+      "end": 50.2,
+      "words": [
+        {
+          "word": "marca",
+          "start": 49.4,
+          "end": 49.82
+        },
+        {
+          "word": "a",
+          "start": 49.82,
+          "end": 49.98
+        },
+        {
+          "word": "morte",
+          "start": 49.98,
+          "end": 50.2
+        }
+      ]
+    },
+    {
+      "start": 50.2,
+      "end": 50.72,
+      "words": [
+        {
+          "word": "do",
+          "start": 50.2,
+          "end": 50.44
+        },
+        {
+          "word": "outro.",
+          "start": 50.44,
+          "end": 50.72
+        }
+      ]
+    },
+    {
+      "start": 51.06,
+      "end": 51.9,
+      "words": [
+        {
+          "word": "Marca",
+          "start": 51.06,
+          "end": 51.42
+        },
+        {
+          "word": "o",
+          "start": 51.42,
+          "end": 51.58
+        },
+        {
+          "word": "último",
+          "start": 51.58,
+          "end": 51.9
+        }
+      ]
+    },
+    {
+      "start": 51.9,
+      "end": 53.06,
+      "words": [
+        {
+          "word": "encontro",
+          "start": 51.9,
+          "end": 52.44
+        },
+        {
+          "word": "antes",
+          "start": 52.44,
+          "end": 52.84
+        },
+        {
+          "word": "de",
+          "start": 52.84,
+          "end": 53.06
+        }
+      ]
+    },
+    {
+      "start": 53.06,
+      "end": 53.58,
+      "words": [
+        {
+          "word": "um",
+          "start": 53.06,
+          "end": 53.22
+        },
+        {
+          "word": "dos",
+          "start": 53.22,
+          "end": 53.36
+        },
+        {
+          "word": "dois",
+          "start": 53.36,
+          "end": 53.58
+        }
+      ]
+    },
+    {
+      "start": 53.58,
+      "end": 54.02,
+      "words": [
+        {
+          "word": "morrer.",
+          "start": 53.58,
+          "end": 54.02
+        }
+      ]
+    },
+    {
+      "start": 54.48,
+      "end": 55.52,
+      "words": [
+        {
+          "word": "O",
+          "start": 54.48,
+          "end": 54.62
+        },
+        {
+          "word": "carro",
+          "start": 54.62,
+          "end": 54.92
+        },
+        {
+          "word": "revisado",
+          "start": 54.92,
+          "end": 55.52
+        }
+      ]
+    },
+    {
+      "start": 55.52,
+      "end": 56.24,
+      "words": [
+        {
+          "word": "na",
+          "start": 55.52,
+          "end": 55.68
+        },
+        {
+          "word": "garagem.",
+          "start": 55.68,
+          "end": 56.24
+        }
+      ]
+    },
+    {
+      "start": 56.62,
+      "end": 57.36,
+      "words": [
+        {
+          "word": "O",
+          "start": 56.62,
+          "end": 56.68
+        },
+        {
+          "word": "olhar",
+          "start": 56.68,
+          "end": 56.88
+        },
+        {
+          "word": "frio",
+          "start": 56.88,
+          "end": 57.36
+        }
+      ]
+    },
+    {
+      "start": 57.36,
+      "end": 57.88,
+      "words": [
+        {
+          "word": "dela",
+          "start": 57.36,
+          "end": 57.64
+        },
+        {
+          "word": "para",
+          "start": 57.64,
+          "end": 57.82
+        },
+        {
+          "word": "o",
+          "start": 57.82,
+          "end": 57.88
+        }
+      ]
+    },
+    {
+      "start": 57.88,
+      "end": 58.38,
+      "words": [
+        {
+          "word": "relógio.",
+          "start": 57.88,
+          "end": 58.38
+        }
+      ]
+    },
+    {
+      "start": 58.38,
+      "end": 59.52,
+      "words": [
+        {
+          "word": "Não",
+          "start": 58.38,
+          "end": 58.86
+        },
+        {
+          "word": "era",
+          "start": 58.86,
+          "end": 59.08
+        },
+        {
+          "word": "Camila",
+          "start": 59.08,
+          "end": 59.52
+        }
+      ]
+    },
+    {
+      "start": 59.52,
+      "end": 60.3,
+      "words": [
+        {
+          "word": "quem",
+          "start": 59.52,
+          "end": 59.7
+        },
+        {
+          "word": "ia",
+          "start": 59.7,
+          "end": 59.9
+        },
+        {
+          "word": "morrer.",
+          "start": 59.9,
+          "end": 60.3
+        }
+      ]
+    },
+    {
+      "start": 60.68,
+      "end": 61.8,
+      "words": [
+        {
+          "word": "Pela",
+          "start": 60.68,
+          "end": 60.94
+        },
+        {
+          "word": "janela,",
+          "start": 60.94,
+          "end": 61.4
+        },
+        {
+          "word": "o",
+          "start": 61.72,
+          "end": 61.8
+        }
+      ]
+    },
+    {
+      "start": 61.8,
+      "end": 62.64,
+      "words": [
+        {
+          "word": "portão",
+          "start": 61.8,
+          "end": 62.1
+        },
+        {
+          "word": "dos",
+          "start": 62.1,
+          "end": 62.32
+        },
+        {
+          "word": "fundos",
+          "start": 62.32,
+          "end": 62.64
+        }
+      ]
+    },
+    {
+      "start": 62.64,
+      "end": 63.54,
+      "words": [
+        {
+          "word": "abriu",
+          "start": 62.64,
+          "end": 63.08
+        },
+        {
+          "word": "devagar.",
+          "start": 63.08,
+          "end": 63.54
+        }
+      ]
+    },
+    {
+      "start": 64.02,
+      "end": 65.08,
+      "words": [
+        {
+          "word": "Era",
+          "start": 64.02,
+          "end": 64.18
+        },
+        {
+          "word": "Renato,",
+          "start": 64.18,
+          "end": 64.72
+        },
+        {
+          "word": "com",
+          "start": 64.98,
+          "end": 65.08
+        }
+      ]
+    },
+    {
+      "start": 65.08,
+      "end": 66.08,
+      "words": [
+        {
+          "word": "a",
+          "start": 65.08,
+          "end": 65.22
+        },
+        {
+          "word": "chave",
+          "start": 65.22,
+          "end": 65.46
+        },
+        {
+          "word": "reserva.",
+          "start": 65.46,
+          "end": 66.08
+        }
+      ]
+    },
+    {
+      "start": 66.42,
+      "end": 67.16,
+      "words": [
+        {
+          "word": "E",
+          "start": 66.42,
+          "end": 66.52
+        },
+        {
+          "word": "acima",
+          "start": 66.52,
+          "end": 66.86
+        },
+        {
+          "word": "dele",
+          "start": 66.86,
+          "end": 67.16
+        }
+      ]
+    },
+    {
+      "start": 67.16,
+      "end": 68.18,
+      "words": [
+        {
+          "word": "brilhava",
+          "start": 67.16,
+          "end": 67.74
+        },
+        {
+          "word": "o",
+          "start": 67.74,
+          "end": 67.94
+        },
+        {
+          "word": "número",
+          "start": 67.94,
+          "end": 68.18
+        }
+      ]
+    },
+    {
+      "start": 68.18,
+      "end": 68.52,
+      "words": [
+        {
+          "word": "um.",
+          "start": 68.18,
+          "end": 68.52
+        }
+      ]
+    },
+    {
+      "start": 69.04,
+      "end": 69.9,
+      "words": [
+        {
+          "word": "Tiago",
+          "start": 69.04,
+          "end": 69.34
+        },
+        {
+          "word": "correu",
+          "start": 69.34,
+          "end": 69.8
+        },
+        {
+          "word": "para",
+          "start": 69.8,
+          "end": 69.9
+        }
+      ]
+    },
+    {
+      "start": 69.9,
+      "end": 70.32,
+      "words": [
+        {
+          "word": "a",
+          "start": 69.9,
+          "end": 69.96
+        },
+        {
+          "word": "porta",
+          "start": 69.96,
+          "end": 70.14
+        },
+        {
+          "word": "da",
+          "start": 70.14,
+          "end": 70.32
+        }
+      ]
+    },
+    {
+      "start": 70.32,
+      "end": 71.14,
+      "words": [
+        {
+          "word": "frente,",
+          "start": 70.32,
+          "end": 70.66
+        },
+        {
+          "word": "tentando",
+          "start": 70.82,
+          "end": 71.14
+        }
+      ]
+    },
+    {
+      "start": 71.14,
+      "end": 71.6,
+      "words": [
+        {
+          "word": "fugir.",
+          "start": 71.14,
+          "end": 71.6
+        }
+      ]
+    },
+    {
+      "start": 72.0,
+      "end": 73.18,
+      "words": [
+        {
+          "word": "Só",
+          "start": 72.0,
+          "end": 72.28
+        },
+        {
+          "word": "então",
+          "start": 72.28,
+          "end": 72.58
+        },
+        {
+          "word": "percebeu",
+          "start": 72.58,
+          "end": 73.18
+        }
+      ]
+    },
+    {
+      "start": 73.18,
+      "end": 73.66,
+      "words": [
+        {
+          "word": "o",
+          "start": 73.18,
+          "end": 73.3
+        },
+        {
+          "word": "erro",
+          "start": 73.3,
+          "end": 73.5
+        },
+        {
+          "word": "que",
+          "start": 73.5,
+          "end": 73.66
+        }
+      ]
+    },
+    {
+      "start": 73.66,
+      "end": 74.46,
+      "words": [
+        {
+          "word": "tinha",
+          "start": 73.66,
+          "end": 73.9
+        },
+        {
+          "word": "cometido.",
+          "start": 73.9,
+          "end": 74.46
+        }
+      ]
+    },
+    {
+      "start": 74.88,
+      "end": 75.58,
+      "words": [
+        {
+          "word": "A",
+          "start": 74.88,
+          "end": 75.0
+        },
+        {
+          "word": "casa",
+          "start": 75.0,
+          "end": 75.24
+        },
+        {
+          "word": "estava",
+          "start": 75.24,
+          "end": 75.58
+        }
+      ]
+    },
+    {
+      "start": 75.58,
+      "end": 76.28,
+      "words": [
+        {
+          "word": "trancada",
+          "start": 75.58,
+          "end": 76.1
+        },
+        {
+          "word": "por",
+          "start": 76.1,
+          "end": 76.28
+        }
+      ]
+    },
+    {
+      "start": 76.28,
+      "end": 76.68,
+      "words": [
+        {
+          "word": "dentro...",
+          "start": 76.28,
+          "end": 76.68
+        }
+      ]
+    },
+    {
+      "start": 77.02,
+      "end": 77.58,
+      "words": [
+        {
+          "word": "e",
+          "start": 77.02,
+          "end": 77.16
+        },
+        {
+          "word": "a",
+          "start": 77.16,
+          "end": 77.26
+        },
+        {
+          "word": "chave",
+          "start": 77.26,
+          "end": 77.58
+        }
+      ]
+    },
+    {
+      "start": 77.58,
+      "end": 78.4,
+      "words": [
+        {
+          "word": "estava",
+          "start": 77.58,
+          "end": 77.86
+        },
+        {
+          "word": "na",
+          "start": 77.86,
+          "end": 78.02
+        },
+        {
+          "word": "mesa,",
+          "start": 78.02,
+          "end": 78.4
+        }
+      ]
+    },
+    {
+      "start": 78.62,
+      "end": 79.34,
+      "words": [
+        {
+          "word": "bem",
+          "start": 78.62,
+          "end": 78.88
+        },
+        {
+          "word": "na",
+          "start": 78.88,
+          "end": 79.06
+        },
+        {
+          "word": "frente",
+          "start": 79.06,
+          "end": 79.34
+        }
+      ]
+    },
+    {
+      "start": 79.34,
+      "end": 79.98,
+      "words": [
+        {
+          "word": "de",
+          "start": 79.34,
+          "end": 79.54
+        },
+        {
+          "word": "Camila.",
+          "start": 79.54,
+          "end": 79.98
+        }
+      ]
+    },
+    {
+      "start": 80.44,
+      "end": 81.12,
+      "words": [
+        {
+          "word": "Sem",
+          "start": 80.44,
+          "end": 80.66
+        },
+        {
+          "word": "dizer",
+          "start": 80.66,
+          "end": 80.92
+        },
+        {
+          "word": "uma",
+          "start": 80.92,
+          "end": 81.12
+        }
+      ]
+    },
+    {
+      "start": 81.12,
+      "end": 82.4,
+      "words": [
+        {
+          "word": "palavra,",
+          "start": 81.12,
+          "end": 81.62
+        },
+        {
+          "word": "ela",
+          "start": 81.94,
+          "end": 82.04
+        },
+        {
+          "word": "puxou",
+          "start": 82.04,
+          "end": 82.4
+        }
+      ]
+    },
+    {
+      "start": 82.4,
+      "end": 83.24,
+      "words": [
+        {
+          "word": "a",
+          "start": 82.4,
+          "end": 82.56
+        },
+        {
+          "word": "chave",
+          "start": 82.56,
+          "end": 82.98
+        },
+        {
+          "word": "e",
+          "start": 82.98,
+          "end": 83.24
+        }
+      ]
+    },
+    {
+      "start": 83.24,
+      "end": 84.18,
+      "words": [
+        {
+          "word": "fechou",
+          "start": 83.24,
+          "end": 83.58
+        },
+        {
+          "word": "a",
+          "start": 83.58,
+          "end": 83.72
+        },
+        {
+          "word": "cortina.",
+          "start": 83.72,
+          "end": 84.18
+        }
+      ]
+    },
+    {
+      "start": 84.6,
+      "end": 85.42,
+      "words": [
+        {
+          "word": "Renato",
+          "start": 84.6,
+          "end": 85.0
+        },
+        {
+          "word": "entrou",
+          "start": 85.0,
+          "end": 85.3
+        },
+        {
+          "word": "na",
+          "start": 85.3,
+          "end": 85.42
+        }
+      ]
+    },
+    {
+      "start": 85.42,
+      "end": 86.56,
+      "words": [
+        {
+          "word": "cozinha,",
+          "start": 85.42,
+          "end": 85.88
+        },
+        {
+          "word": "girou",
+          "start": 85.88,
+          "end": 86.44
+        },
+        {
+          "word": "a",
+          "start": 86.44,
+          "end": 86.56
+        }
+      ]
+    },
+    {
+      "start": 86.56,
+      "end": 87.56,
+      "words": [
+        {
+          "word": "chave",
+          "start": 86.56,
+          "end": 86.86
+        },
+        {
+          "word": "nos",
+          "start": 86.86,
+          "end": 87.02
+        },
+        {
+          "word": "fundos",
+          "start": 87.02,
+          "end": 87.56
+        }
+      ]
+    },
+    {
+      "start": 87.56,
+      "end": 88.3,
+      "words": [
+        {
+          "word": "e",
+          "start": 87.56,
+          "end": 87.78
+        },
+        {
+          "word": "apagou",
+          "start": 87.78,
+          "end": 88.22
+        },
+        {
+          "word": "a",
+          "start": 88.22,
+          "end": 88.3
+        }
+      ]
+    },
+    {
+      "start": 88.3,
+      "end": 88.48,
+      "words": [
+        {
+          "word": "luz.",
+          "start": 88.3,
+          "end": 88.48
+        }
+      ]
+    },
+    {
+      "start": 89.06,
+      "end": 90.0,
+      "words": [
+        {
+          "word": "No",
+          "start": 89.06,
+          "end": 89.2
+        },
+        {
+          "word": "escuro,",
+          "start": 89.2,
+          "end": 89.64
+        },
+        {
+          "word": "o",
+          "start": 89.96,
+          "end": 90.0
+        }
+      ]
+    },
+    {
+      "start": 90.0,
+      "end": 90.8,
+      "words": [
+        {
+          "word": "número",
+          "start": 90.0,
+          "end": 90.22
+        },
+        {
+          "word": "acima",
+          "start": 90.22,
+          "end": 90.66
+        },
+        {
+          "word": "dos",
+          "start": 90.66,
+          "end": 90.8
+        }
+      ]
+    },
+    {
+      "start": 90.8,
+      "end": 91.76,
+      "words": [
+        {
+          "word": "dois",
+          "start": 90.8,
+          "end": 91.08
+        },
+        {
+          "word": "piscou",
+          "start": 91.08,
+          "end": 91.6
+        },
+        {
+          "word": "uma",
+          "start": 91.6,
+          "end": 91.76
+        }
+      ]
+    },
+    {
+      "start": 91.76,
+      "end": 92.46,
+      "words": [
+        {
+          "word": "última",
+          "start": 91.76,
+          "end": 92.1
+        },
+        {
+          "word": "vez...",
+          "start": 92.1,
+          "end": 92.46
+        }
+      ]
+    },
+    {
+      "start": 93.06,
+      "end": 93.74,
+      "words": [
+        {
+          "word": "e",
+          "start": 93.06,
+          "end": 93.3
+        },
+        {
+          "word": "caiu",
+          "start": 93.3,
+          "end": 93.6
+        },
+        {
+          "word": "pra",
+          "start": 93.6,
+          "end": 93.74
+        }
+      ]
+    },
+    {
+      "start": 93.74,
+      "end": 94.1,
+      "words": [
+        {
+          "word": "zero.",
+          "start": 93.74,
+          "end": 94.1
+        }
+      ]
+    },
+    {
+      "start": 94.64,
+      "end": 95.54,
+      "words": [
+        {
+          "word": "Lá",
+          "start": 94.64,
+          "end": 94.86
+        },
+        {
+          "word": "fora,",
+          "start": 94.86,
+          "end": 95.1
+        },
+        {
+          "word": "a",
+          "start": 95.46,
+          "end": 95.54
+        }
+      ]
+    },
+    {
+      "start": 95.54,
+      "end": 96.3,
+      "words": [
+        {
+          "word": "rua",
+          "start": 95.54,
+          "end": 95.72
+        },
+        {
+          "word": "seguiu",
+          "start": 95.72,
+          "end": 96.18
+        },
+        {
+          "word": "o",
+          "start": 96.18,
+          "end": 96.3
+        }
+      ]
+    },
+    {
+      "start": 96.3,
+      "end": 96.76,
+      "words": [
+        {
+          "word": "dia",
+          "start": 96.3,
+          "end": 96.38
+        },
+        {
+          "word": "normal.",
+          "start": 96.38,
+          "end": 96.76
+        }
+      ]
+    },
+    {
+      "start": 97.28,
+      "end": 98.4,
+      "words": [
+        {
+          "word": "Ninguém",
+          "start": 97.28,
+          "end": 97.58
+        },
+        {
+          "word": "nunca",
+          "start": 97.58,
+          "end": 98.0
+        },
+        {
+          "word": "mais",
+          "start": 98.0,
+          "end": 98.4
+        }
+      ]
+    },
+    {
+      "start": 98.4,
+      "end": 99.18,
+      "words": [
+        {
+          "word": "viu",
+          "start": 98.4,
+          "end": 98.64
+        },
+        {
+          "word": "o",
+          "start": 98.64,
+          "end": 98.82
+        },
+        {
+          "word": "Tiago.",
+          "start": 98.82,
+          "end": 99.18
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Skills — Estúdio Animated</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET — TEMA DARK DE ESTÚDIO (100% OFFLINE)
+       ========================================================================== */
+    :root {
+      --bg-base: #0b0e14;
+      --bg-card: #131823;
+      --bg-elevated: #1a2130;
+      --bg-code: #090c12;
+      --border: #232b3d;
+      --border-hover: #33405a;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Paleta Semântica por Etapa da Esteira */
+      --step-1: #10b981;
+      --step-1-alt: #06b6d4;
+      --step-1-bg: rgba(16, 185, 129, 0.12);
+      --step-1-border: rgba(16, 185, 129, 0.35);
+
+      --step-ponte: #8b5cf6;
+      --step-ponte-bg: rgba(139, 92, 246, 0.12);
+      --step-ponte-border: rgba(139, 92, 246, 0.35);
+
+      --step-2: #f59e0b;
+      --step-2-bg: rgba(245, 158, 11, 0.12);
+      --step-2-border: rgba(245, 158, 11, 0.35);
+
+      --step-3: #3b82f6;
+      --step-3-bg: rgba(59, 130, 246, 0.12);
+      --step-3-border: rgba(59, 130, 246, 0.35);
+
+      --step-4: #f43f5e;
+      --step-4-bg: rgba(244, 63, 94, 0.12);
+      --step-4-border: rgba(244, 63, 94, 0.35);
+
+      --locked: #fb7185;
+      --locked-bg: rgba(251, 113, 133, 0.12);
+      --locked-border: rgba(251, 113, 133, 0.32);
+
+      --active: #34d399;
+      --active-bg: rgba(52, 211, 153, 0.12);
+      --active-border: rgba(52, 211, 153, 0.32);
+
+      --planned: #94a3b8;
+      --planned-bg: rgba(148, 163, 184, 0.12);
+      --planned-border: rgba(148, 163, 184, 0.32);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+      --shadow-modal: 0 28px 64px -16px rgba(0, 0, 0, 0.88);
+      --font-sans: "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --font-mono: "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.07), transparent 36%),
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.05), transparent 34%),
+        radial-gradient(circle at 90% 4%, rgba(245, 158, 11, 0.06), transparent 36%);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       CONTAINER PRINCIPAL
+       ========================================================================== */
+    .app-container {
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* ==========================================================================
+       CABEÇALHO, KPIS & BARRA DE DIRETÓRIOS RAIZ
+       ========================================================================== */
+    .header {
+      background: linear-gradient(180deg, rgba(26, 33, 48, 0.92) 0%, rgba(19, 24, 35, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(139, 92, 246, 0.2), rgba(245, 158, 11, 0.2));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--step-1);
+    }
+
+    .brand-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      background: #222b40;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #0891b2);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #047857, #0e7490);
+      border-color: var(--step-1);
+    }
+
+    .btn-view-active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--step-1);
+      color: var(--step-1);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
+    /* KPIs Inline no Cabeçalho */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Barra de 4 Diretórios Raiz */
+    .root-dirs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dir-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      min-width: 0;
+    }
+
+    .dir-pill-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .dir-pill-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .dir-pill-path {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--step-1-alt);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       STEPPER INTERATIVO (5 FASES + TODAS) & FILTROS
+       ========================================================================== */
+    .controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .step-btn:hover {
+      border-color: var(--border-hover);
+      background: #20293d;
+    }
+
+    .step-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .step-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .step-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+    }
+
+    /* Estados ativos por etapa */
+    .step-btn.active[data-step="all"] { border-color: #cbd5e1; background: rgba(241, 245, 249, 0.1); }
+    .step-btn.active[data-step="1"] { border-color: var(--step-1); background: var(--step-1-bg); }
+    .step-btn.active[data-step="ponte"] { border-color: var(--step-ponte); background: var(--step-ponte-bg); }
+    .step-btn.active[data-step="2"] { border-color: var(--step-2); background: var(--step-2-bg); }
+    .step-btn.active[data-step="3"] { border-color: var(--step-3); background: var(--step-3-bg); }
+    .step-btn.active[data-step="4"] { border-color: var(--step-4); background: var(--step-4-bg); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 300px;
+      max-width: 540px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--step-1);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .chip-btn.active {
+      background: rgba(241, 245, 249, 0.12);
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       GRID DE CARDS DAS SKILLS
+       ========================================================================== */
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent, var(--step-1));
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.78);
+    }
+
+    .skill-card.planned {
+      border-style: dashed;
+      background: linear-gradient(180deg, rgba(19, 24, 35, 0.86), rgba(11, 14, 20, 0.96));
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+    }
+
+    .badge-step-1 { color: var(--step-1); background: var(--step-1-bg); border-color: var(--step-1-border); }
+    .badge-step-ponte { color: var(--step-ponte); background: var(--step-ponte-bg); border-color: var(--step-ponte-border); }
+    .badge-step-2 { color: var(--step-2); background: var(--step-2-bg); border-color: var(--step-2-border); }
+    .badge-step-3 { color: var(--step-3); background: var(--step-3-bg); border-color: var(--step-3-border); }
+    .badge-step-4 { color: var(--step-4); background: var(--step-4-bg); border-color: var(--step-4-border); }
+
+    .badge-active { color: var(--active); background: var(--active-bg); border-color: var(--active-border); }
+    .badge-planned { color: #cbd5e1; background: var(--planned-bg); border-color: var(--planned-border); }
+    .badge-locked { color: var(--locked); background: var(--locked-bg); border-color: var(--locked-border); }
+    .badge-date { color: #94a3b8; background: rgba(255, 255, 255, 0.05); border-color: var(--border); font-family: var(--font-mono); }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .skill-name {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .skill-name:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .slash-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--step-1-alt);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .slash-pill:hover {
+      border-color: var(--step-1-alt);
+      background: rgba(6, 182, 212, 0.12);
+    }
+
+    .path-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .path-box-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .skill-summary {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .card-footer .btn-open {
+      width: 100%;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 54px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       VISÃO 2: MAPA DE DIRETÓRIOS & GOVERNANÇA
+       ========================================================================== */
+    .hidden {
+      display: none !important;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-block {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .c-muted { color: #64748b; }
+    .c-emerald { color: var(--step-1); }
+    .c-cyan { color: var(--step-1-alt); }
+    .c-violet { color: var(--step-ponte); }
+    .c-amber { color: var(--step-2); }
+    .c-blue { color: var(--step-3); }
+    .c-rose { color: var(--step-4); }
+
+    .gov-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), rgba(139, 92, 246, 0.06));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .gov-list {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      list-style: none;
+    }
+
+    .gov-list li {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--locked);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* ==========================================================================
+       MODAL — DOSSIÊ COMPLETO (4 ABAS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--locked-bg);
+      border-color: var(--locked-border);
+      color: var(--locked);
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 24px;
+      background: rgba(11, 14, 20, 0.6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-tab-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .modal-tab-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .modal-tab-btn.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--step-1);
+    }
+
+    .modal-body {
+      padding: 22px 24px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .dossier-section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .path-item {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .path-item-meta {
+      min-width: 0;
+    }
+
+    .path-item-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .path-item-value {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .triggers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .trigger-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .trigger-card.use {
+      background: rgba(16, 185, 129, 0.07);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .trigger-card.dont {
+      background: rgba(244, 63, 94, 0.07);
+      border-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .trigger-card h4 {
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trigger-card.use h4 { color: var(--active); }
+    .trigger-card.dont h4 { color: var(--step-4); }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .detail-list li {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px 11px 32px;
+      font-size: 0.87rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 13px;
+      top: 11px;
+      color: var(--step-1);
+      font-weight: 800;
+    }
+
+    .detail-list.warn li {
+      background: rgba(244, 63, 94, 0.06);
+      border-color: rgba(244, 63, 94, 0.25);
+    }
+
+    .detail-list.warn li::before {
+      content: "!";
+      color: var(--step-4);
+    }
+
+    .cmd-card {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .cmd-card-header {
+      background: var(--bg-elevated);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .cmd-card pre {
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #1e293b;
+      border: 1px solid var(--step-1);
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: toastIn 0.2s ease forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 720px) {
+      .app-container { padding: 14px 12px 48px; }
+      .header { padding: 16px; }
+      .skills-grid, .map-grid { grid-template-columns: 1fr; }
+      .modal-header, .modal-tabs, .modal-body { padding-left: 16px; padding-right: 16px; }
+      .path-item { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ====================================================================
+         1. CABEÇALHO PRINCIPAL + KPIS + DIRETÓRIOS RAIZ
+         ==================================================================== -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Catálogo de Skills — Estúdio Animated</h1>
+            <p class="brand-subtitle">Pipeline Modular 100% Custo Zero para Shorts &amp; Vídeos Longos</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btnViewCatalog" class="btn btn-view-active" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Catálogo de Skills
+          </button>
+          <button id="btnViewMap" class="btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            Mapa de Diretórios &amp; Governança
+          </button>
+          <button id="btnExportJson" class="btn btn-primary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Exportar Resumo (.json)
+          </button>
+        </div>
+      </div>
+
+      <!-- KPIs Dinâmicos -->
+      <div class="kpi-strip" aria-label="Indicadores do Catálogo">
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: rgba(241,245,249,0.08); color: #f1f5f9;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+          </div>
+          <div>
+            <div class="kpi-value" id="kpiTotal">11</div>
+            <div class="kpi-label">Total de Skills</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: var(--active-bg); color: var(--active);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div>
+            <div class="kpi-value" id="kpiActive">6</div>
+            <div class="kpi-label">Ativas</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: var(--locked-bg); color: var(--locked);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <div>
+            <div class="kpi-value" id="kpiLocked">4</div>
+            <div class="kpi-label">Travadas por Orientação</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" style="background: var(--planned-bg); color: #cbd5e1;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div>
+            <div class="kpi-value" id="kpiPlanned">5</div>
+            <div class="kpi-label">Planejadas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Atalhos Rápidos de Diretórios -->
+      <div class="root-dirs">
+        <div class="dir-pill">
+          <div class="dir-pill-info">
+            <span class="dir-pill-label">Skills Globais</span>
+            <span class="dir-pill-path" title="C:\Users\Vitale\.gemini\config\skills\">C:\Users\Vitale\.gemini\config\skills\</span>
+          </div>
+          <button class="btn btn-sm" type="button" data-copy="C:\Users\Vitale\.gemini\config\skills\">Copiar</button>
+        </div>
+
+        <div class="dir-pill">
+          <div class="dir-pill-info">
+            <span class="dir-pill-label">Raiz do Estúdio</span>
+            <span class="dir-pill-path" title="C:\Animated\">C:\Animated\</span>
+          </div>
+          <button class="btn btn-sm" type="button" data-copy="C:\Animated\">Copiar</button>
+        </div>
+
+        <div class="dir-pill">
+          <div class="dir-pill-info">
+            <span class="dir-pill-label">Motor Passo 1</span>
+            <span class="dir-pill-path" title="C:\Animated\radar\">C:\Animated\radar\</span>
+          </div>
+          <button class="btn btn-sm" type="button" data-copy="C:\Animated\radar\">Copiar</button>
+        </div>
+
+        <div class="dir-pill">
+          <div class="dir-pill-info">
+            <span class="dir-pill-label">Estúdio Shorts 2D</span>
+            <span class="dir-pill-path" title="C:\Animated\short-studio\">C:\Animated\short-studio\</span>
+          </div>
+          <button class="btn btn-sm" type="button" data-copy="C:\Animated\short-studio\">Copiar</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         VISÃO 1: CATÁLOGO DE SKILLS
+         ==================================================================== -->
+    <main id="viewCatalog">
+      <section class="controls-panel" aria-label="Stepper da Esteira e Filtros">
+        <div class="stepper" id="stepperBar">
+          <button class="step-btn active" type="button" data-step="all">
+            <span class="step-btn-left">
+              <span class="step-dot" style="background:#f1f5f9;"></span>
+              <span>
+                <span class="step-title">Todas as Fases</span>
+                <span class="step-desc">Esteira completa</span>
+              </span>
+            </span>
+            <span class="step-count">11</span>
+          </button>
+
+          <button class="step-btn" type="button" data-step="1">
+            <span class="step-btn-left">
+              <span class="step-dot" style="background:var(--step-1);"></span>
+              <span>
+                <span class="step-title">Passo 1 — Achar</span>
+                <span class="step-desc">3/3 ativas</span>
+              </span>
+            </span>
+            <span class="step-count">3</span>
+          </button>
+
+          <button class="step-btn" type="button" data-step="ponte">
+            <span class="step-btn-left">
+              <span class="step-dot" style="background:var(--step-ponte);"></span>
+              <span>
+                <span class="step-title">Ponte — Roteiro</span>
+                <span class="step-desc">0/1 planejada</span>
+              </span>
+            </span>
+            <span class="step-count">1</span>
+          </button>
+
+          <button class="step-btn" type="button" data-step="2">
+            <span class="step-btn-left">
+              <span class="step-dot" style="background:var(--step-2);"></span>
+              <span>
+                <span class="step-title">Passo 2 — Criar</span>
+                <span class="step-desc">3/3 ativas</span>
+              </span>
+            </span>
+            <span class="step-count">3</span>
+          </button>
+
+          <button class="step-btn" type="button" data-step="3">
+            <span class="step-btn-left">
+              <span class="step-dot" style="background:var(--step-3);"></span>
+              <span>
+                <span class="step-title">Passo 3 — Postar</span>
+                <span class="step-desc">0/3 planejadas</span>
+              </span>
+            </span>
+            <span class="step-count">3</span>
+          </button>
+
+          <button class="step-btn" type="button" data-step="4">
+            <span class="step-btn-left">
+              <span class="step-dot" style="background:var(--step-4);"></span>
+              <span>
+                <span class="step-title">Passo 4 — Medir</span>
+                <span class="step-desc">0/1 planejada</span>
+              </span>
+            </span>
+            <span class="step-count">1</span>
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="text"
+              placeholder="Buscar por nome, descrição, caminho, motor, regras, parâmetros ou comandos..."
+              autocomplete="off"
+            />
+            <button id="searchClear" class="search-clear" type="button" title="Limpar busca">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <div class="quick-filters" id="quickFilters">
+            <button class="chip-btn active" type="button" data-filter="all">Todas (11)</button>
+            <button class="chip-btn" type="button" data-filter="active">Ativas (6)</button>
+            <button class="chip-btn" type="button" data-filter="locked">Travadas via SKILL.md (4)</button>
+            <button class="chip-btn" type="button" data-filter="planned">Planejadas (5)</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-meta">
+        <span id="resultsCountText">Exibindo 11 de 11 skills</span>
+        <span>Clique em <strong>Abrir Dossiê Completo</strong> para ver gatilhos, regras, checkpoints e comandos</span>
+      </div>
+
+      <section class="skills-grid" id="skillsGrid" aria-live="polite"></section>
+    </main>
+
+    <!-- ====================================================================
+         VISÃO 2: MAPA DE DIRETÓRIOS & GOVERNANÇA
+         ==================================================================== -->
+    <section id="viewMap" class="hidden" aria-label="Mapa de Diretórios e Governança">
+      <div class="map-grid">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--step-1)" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+              Árvore do Estúdio — C:\Animated\
+            </h2>
+            <button class="btn btn-sm" type="button" data-copy="C:\Animated\">Copiar Caminho</button>
+          </div>
+          <div class="code-block"><span class="c-emerald">C:\Animated\</span>
+├── .env                         <span class="c-muted"># YOUTUBE_API_KEY (ignorado no Git)</span>
+├── .env.example                 <span class="c-muted"># Modelo seguro sem segredos</span>
+├── .gitignore                   <span class="c-muted"># Protege .env, cache.db, .venv e samples</span>
+├── catalogo-skills.html         <span class="c-muted"># Este catálogo interativo 100% offline</span>
+├── <span class="c-amber">Exemplos\</span>                    <span class="c-muted"># Vídeos-raiz originais (ex 1, ex 2, ex 3)</span>
+│   ├── ex 1.mp4
+│   ├── ex 2.mp4
+│   └── ex 3.mp4
+├── <span class="c-cyan">radar\</span>                       <span class="c-muted"># Motor Passo 1 (Shorts &amp; Longos • 100% Custo Zero)</span>
+│   ├── .venv\Scripts\python.exe <span class="c-muted"># Python dedicado (requests, dotenv, yt-dlp, faster-whisper)</span>
+│   ├── cli.py                   <span class="c-muted"># Subcomandos: virais, canais-novos, auditar, quota</span>
+│   ├── quota_cache.py           <span class="c-muted"># Cache SQLite (24h/7d) + cota diária</span>
+│   ├── yt_client.py             <span class="c-muted"># YouTube Data API v3 (lotes de 50 + UU...)</span>
+│   ├── metrics.py               <span class="c-muted"># Outlier Score real (mediana 15 vídeos)</span>
+│   ├── media_audit.py           <span class="c-muted"># Transcrição .vtt limpa + FFmpeg gt(scene,0.15)</span>
+│   ├── reporters.py             <span class="c-muted"># Relatórios .md e .csv</span>
+│   ├── cache.db                 <span class="c-muted"># Banco SQLite local</span>
+│   ├── reports\                 <span class="c-muted"># virais_*, canais_novos_*, audit_*.md</span>
+│   └── samples\                 <span class="c-muted"># Baixado apenas com --download-samples</span>
+├── <span class="c-amber">short-studio\</span>                <span class="c-muted"># Isolado exclusivamente para Shorts 2D</span>
+│   ├── abrir-biblioteca.bat     <span class="c-muted"># Servidor local para visual-library.html</span>
+│   ├── .venv\Scripts\python.exe <span class="c-muted"># faster-whisper offline</span>
+│   ├── engine\                  <span class="c-muted"># Canvas 2D + Playwright + FFmpeg</span>
+│   ├── library\                 <span class="c-muted"># characters, environments, props, audio/bgm, audio/sfx</span>
+│   ├── tools\                   <span class="c-muted"># audio-mix.mjs, look-check.mjs, qa-check.mjs</span>
+│   ├── references\              <span class="c-muted"># source_frames/, benchmarks/, style_brain.md, visual-library.html</span>
+│   └── projects\&lt;slug&gt;\         <span class="c-muted"># lore.md, script.md, audio/stems/, storyboard.js, output/</span>
+├── <span class="c-violet">ideias\</span>                      <span class="c-muted"># [Futuro] backlog.md e rascunhos/ (Ponte Roteirização)</span>
+└── <span class="c-blue">long-studio\</span>                 <span class="c-muted"># [Futuro] Produção dedicada a vídeos longos (8–15+ min)</span></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--step-ponte)" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              Skills Globais — .gemini\config\skills\
+            </h2>
+            <button class="btn btn-sm" type="button" data-copy="C:\Users\Vitale\.gemini\config\skills\">Copiar Pasta</button>
+          </div>
+          <div class="code-block"><span class="c-emerald">C:\Users\Vitale\.gemini\config\skills\</span>
+├── <span class="c-emerald">achar-virais\SKILL.md</span>            <span class="c-muted"># [ATIVA] 🔒 Via SKILL.md • 11/12/2026 09:51</span>
+├── <span class="c-emerald">achar-canais-novos\SKILL.md</span>      <span class="c-muted"># [ATIVA] 🔒 Via SKILL.md • 11/12/2026 09:51</span>
+├── <span class="c-emerald">auditar-modelar-canais\SKILL.md</span>  <span class="c-muted"># [ATIVA] 🔒 Via SKILL.md • 11/12/2026 09:51</span>
+├── <span class="c-violet">ideias-e-roteiros\SKILL.md</span>       <span class="c-muted"># [PLANEJADA] Ponte — Blueprint Desenhado</span>
+├── <span class="c-amber">short-studio-2d\SKILL.md</span>         <span class="c-muted"># [ATIVA] 🔒 Via SKILL.md (Passo 2)</span>
+├── <span class="c-amber">elevenlabs-shorts\SKILL.md</span>       <span class="c-muted"># [ATIVA] Direção Vocal &amp; Stems (Passo 2)</span>
+├── <span class="c-amber">cartoon-3d-short\SKILL.md</span>        <span class="c-muted"># [ATIVA] Three.js + Remotion 2K (Passo 2)</span>
+├── <span class="c-blue">confere-short\SKILL.md</span>           <span class="c-muted"># [PLANEJADA] Passo 3 — Postar</span>
+├── <span class="c-blue">pacote-youtube\SKILL.md</span>          <span class="c-muted"># [PLANEJADA] Passo 3 — Postar</span>
+├── <span class="c-blue">auditoria-canal\SKILL.md</span>         <span class="c-muted"># [PLANEJADA] Passo 3 — Postar</span>
+└── <span class="c-rose">ficha-experimento\SKILL.md</span>       <span class="c-muted"># [PLANEJADA] Passo 4 — Medir</span></div>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--locked)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Política de Proteção &amp; Governança (Sem Trava no Windows)
+            </h2>
+          </div>
+          <div class="gov-box">
+            <p>
+              <strong>Decisão de Governança:</strong> Nenhuma skill utiliza bloqueio físico no sistema de arquivos do Windows.
+              A proteção contra alterações automáticas ou sobreescritas via <code>/learn</code> é garantida exclusivamente por
+              <strong>Trava por Orientação no SKILL.md</strong> — cabeçalho e rodapé explícitos de
+              <code>TRAVA DE IMUTABILIDADE — SOMENTE LEITURA</code> exigindo <strong>ordem direta do usuário + revisão prévia do diff</strong>.
+            </p>
+            <ul class="gov-list">
+              <li>🔒 achar-virais</li>
+              <li>🔒 achar-canais-novos</li>
+              <li>🔒 auditar-modelar-canais</li>
+              <li>🔒 short-studio-2d</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--step-1-alt)" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+              Consulta Rápida de Cota da API (Custo: 0 Unidades)
+            </h2>
+            <button class="btn btn-sm btn-primary" type="button" data-copy="C:\Animated\radar\.venv\Scripts\python.exe C:\Animated\radar\cli.py quota" data-copy-label="Comando de cota copiado!">Copiar Comando</button>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:12px;">
+            Verifica instantaneamente o saldo diário da YouTube Data API v3 e o status do cache SQLite em <code>C:\Animated\radar\cache.db</code> sem consumir nenhuma unidade da cota.
+          </p>
+          <div class="code-block">C:\Animated\radar\.venv\Scripts\python.exe C:\Animated\radar\cli.py quota</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       MODAL — DOSSIÊ COMPLETO DA SKILL (4 ABAS)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="badges-row" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" type="button" title="Fechar (ESC)" aria-label="Fechar modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" id="modalTabs"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    /* ========================================================================
+       BASE DE DADOS COMPLETA — 11 SKILLS DO ESTÚDIO ANIMATED
+       ======================================================================== */
+    const SKILLS = [
+      {
+        id: "achar-virais",
+        name: "achar-virais",
+        step: "1",
+        stepLabel: "Passo 1 — Achar",
+        status: "Ativa",
+        locked: true,
+        lockLabel: "Travada via SKILL.md",
+        updatedAt: "11/12/2026 09:51",
+        command: "/achar-virais",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\achar-virais\\SKILL.md",
+        engine: "C:\\Animated\\radar\\cli.py virais (C:\\Animated\\radar\\.venv\\Scripts\\python.exe)",
+        summary: "Descobre vídeos virais e outliers reais no YouTube (Shorts, Vídeos Longos ou ambos) em PT-BR, EN e ES via YouTube Data API v3 + cache SQLite + cálculo de Outlier Score real por mediana dos últimos 15 vídeos do mesmo formato.",
+        tags: ["YouTube Data API v3", "SQLite", "Outlier Score", "Arbitragem EN/ES", "Shorts & Longos"],
+        whenToUse: "Achar vídeos virais, garimpar temas quentes, caçar outliers ou identificar oportunidades de arbitragem gringa (EN/ES → PT-BR).",
+        whenNotToUse: "Garimpar canais recém-criados (achar-canais-novos), auditar/modelar um canal específico (auditar-modelar-canais) ou produzir/renderizar animações (short-studio-2d ou cartoon-3d-short).",
+        rules: [
+          "100% Custo Zero: chave YOUTUBE_API_KEY lida exclusivamente de C:\\Animated\\.env (proibido Apify, VidIQ, TubeBuddy pago, OpenAI).",
+          "Aprovação prévia (GEMINI.md): sempre mostrar comando exato, queries nativas por idioma e estimativa de cota antes de rodar.",
+          "Economia de cota: cache SQLite (cache.db, TTL 24h buscas/vídeos, 7d canais), alerta acima de 8.000 / 10.000 unidades/dia, videoDuration=\"short\" automático em --format shorts, pré-filtro --min-views e --format antes de consultar UU....",
+          "Independência de ecossistema: nunca instalar ou gravar nada em C:\\Animated\\short-studio\\.",
+          "Fórmula: Outlier Score = views / mediana dos últimos 15 vídeos do mesmo formato, além de views/hora e views/inscritos.",
+          "Parâmetros padrão: --format shorts|long|all (shorts ≤ 65s, long ≥ 180s), --days 7|14|30, --min-views 30000, --min-outlier 3.0, --langs pt,en,es."
+        ],
+        steps: [
+          "1. Definir Escopo e Formato (shorts, long ou all, janela 7/14/30 dias, corte de views/outlier).",
+          "2. Gerar Variações Nativas de Busca (--query-pt, --query-en, --query-es adaptadas às gírias de cada mercado, nunca tradução literal).",
+          "3. Aprovação e Execução do Motor (~300u de busca + ~60–120u de detalhes em lote) — PARAR e aguardar aprovação.",
+          "4. Análise Editorial dos Top 10–15 Outliers (por que furou a bolha: gancho, ângulo, formato) + Radar de Arbitragem Gringa (3–5 formatos EN/ES adaptáveis ao Brasil) + recomendação de 1–3 canais para auditar-modelar-canais."
+        ],
+        commands: [
+          {
+            label: "Execução Padrão (Shorts PT-BR / EN / ES)",
+            code: "C:\\Animated\\radar\\.venv\\Scripts\\python.exe C:\\Animated\\radar\\cli.py virais --query \"<tema_base>\" --query-pt \"<query_pt>\" --query-en \"<query_en>\" --query-es \"<query_es>\" --format shorts --langs pt,en,es --days 14 --min-views 30000 --min-outlier 3.0"
+          },
+          {
+            label: "Consultar Cota Diária (0 unidades)",
+            code: "C:\\Animated\\radar\\.venv\\Scripts\\python.exe C:\\Animated\\radar\\cli.py quota"
+          }
+        ],
+        outputs: [
+          "C:\\Animated\\radar\\reports\\virais_<slug>_<formato>_<timestamp>.md",
+          "C:\\Animated\\radar\\reports\\virais_<slug>_<formato>_<timestamp>.csv"
+        ],
+        gotchas: []
+      },
+
+      {
+        id: "achar-canais-novos",
+        name: "achar-canais-novos",
+        step: "1",
+        stepLabel: "Passo 1 — Achar",
+        status: "Ativa",
+        locked: true,
+        lockLabel: "Travada via SKILL.md",
+        updatedAt: "11/12/2026 09:51",
+        command: "/achar-canais-novos",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\achar-canais-novos\\SKILL.md",
+        engine: "C:\\Animated\\radar\\cli.py canais-novos",
+        summary: "Garimpa canais recém-criados ou com catálogo enxuto explodindo em média de views/vídeo e inscritos/mês (Shorts, Vídeos Longos ou ambos) em PT-BR, EN e ES, filtrando ruído para revelar formatos realmente replicáveis.",
+        tags: ["Canais Dark", "Faceless", "Anti-Ruído", "YouTube Data API v3", "Shorts & Longos"],
+        whenToUse: "Achar canais novos, canais pequenos crescendo rápido, canais dark/faceless emergentes ou referências novas para modelar.",
+        whenNotToUse: "Buscar vídeos virais isolados (achar-virais), auditar um canal específico (auditar-modelar-canais) ou produzir/renderizar vídeos (short-studio-2d ou cartoon-3d-short).",
+        rules: [
+          "100% Custo Zero (YOUTUBE_API_KEY em C:\\Animated\\.env), aprovação prévia obrigatória (GEMINI.md), independência de short-studio.",
+          "Filtro Rigoroso de Replicabilidade: separar explicitamente Aprovados (dark/faceless, animação 2D/3D, storytelling narrado, minidocs, explicadores, ensaios visuais) de Descartados (celebridades/canais secundários, cortes genéricos de podcasts/lives/filmes, TV/gravadoras/portais, spam reupload).",
+          "Parâmetros padrão: --format shorts|long|all, --max-age-days 180 (ajustável 90/365), --max-videos 50, --min-avg-views 20000, --langs pt,en,es."
+        ],
+        steps: [
+          "1. Definir Parâmetros da Varredura (formato, idade máxima, teto de vídeos, piso de média de views, queries nativas PT-BR/EN/ES).",
+          "2. Aprovação e Execução do Motor — PARAR e aguardar confirmação.",
+          "3. Curadoria & Filtro Anti-Ruído (separar canais replicáveis dos descartados com justificativa).",
+          "4. Entrega do Top 10 Curado (classificação do formato, diagnóstico replicável, complexidade baixa/média/alta, potencial de arbitragem EN/ES) + lista curta de descartados + 2–3 candidatos para auditar-modelar-canais."
+        ],
+        commands: [
+          {
+            label: "Execução Padrão (Canais Novos)",
+            code: "C:\\Animated\\radar\\.venv\\Scripts\\python.exe C:\\Animated\\radar\\cli.py canais-novos --query \"<tema_base>\" --query-pt \"<query_pt>\" --query-en \"<query_en>\" --query-es \"<query_es>\" --format shorts --langs pt,en,es --max-age-days 180 --max-videos 50 --min-avg-views 20000"
+          }
+        ],
+        outputs: [
+          "C:\\Animated\\radar\\reports\\canais_novos_<slug>_<formato>_<timestamp>.md",
+          "C:\\Animated\\radar\\reports\\canais_novos_<slug>_<formato>_<timestamp>.csv"
+        ],
+        gotchas: []
+      },
+
+      {
+        id: "auditar-modelar-canais",
+        name: "auditar-modelar-canais",
+        step: "1",
+        stepLabel: "Passo 1 — Achar",
+        status: "Ativa",
+        locked: true,
+        lockLabel: "Travada via SKILL.md",
+        updatedAt: "11/12/2026 09:51",
+        command: "/auditar-modelar-canais",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\auditar-modelar-canais\\SKILL.md",
+        engine: "C:\\Animated\\radar\\cli.py auditar (uploads UU... + yt-dlp + faster-whisper + ffprobe/FFmpeg gt(scene,0.15))",
+        summary: "Disseca os últimos 30 vídeos de um canal específico (custo mínimo de 3–5 unidades via UU...), transcreve os Top 3–5 outliers, mede ritmo de cortes sob demanda e entrega um Blueprint de Modelagem 100% Original pronto para Short 2D ou Vídeo Longo.",
+        tags: ["Uploads UU...", "yt-dlp", "faster-whisper", "FFmpeg Scene", "Blueprint Original"],
+        whenToUse: "Auditar, dissecar, fazer engenharia reversa ou modelar um canal específico (URL, @handle ou UC...).",
+        whenNotToUse: "Buscas abertas de virais (achar-virais), garimpar canais novos por nicho (achar-canais-novos) ou executar renderização final (short-studio-2d / cartoon-3d-short).",
+        rules: [
+          "Modelar Mecânica, NUNCA Copiar Conteúdo (proibido copiar histórias, roteiros, frases, personagens ou títulos).",
+          "Custo mínimo de cota: apenas 3–5 unidades totais (channels.list + playlistItems.list na playlist UU... + videos.list em lote; sem search.list).",
+          "Download sob demanda: --download-samples só pode ser ativado mediante aprovação explícita (baixa Top 2 em C:\\Animated\\radar\\samples\\<canal>\\ para medir segundos/corte via FFmpeg gt(scene,0.15)).",
+          "Transcrição limpa: yt-dlp com parser .vtt deduplicador de frases rolantes + remoção de tags <c>, com fallback 100% offline no faster-whisper."
+        ],
+        steps: [
+          "1. Confirmar Alvo e Escopo (--channel, --format shorts|long|all, --top 5, confirmar se ativa --download-samples).",
+          "2. Aprovação e Execução (3–5 unidades) — PARAR antes de rodar.",
+          "3. Dissecação Técnica & Narrativa em 6 eixos (Gancho 0–3s / 0–45s, Estrutura de Retenção, Ritmo de Corte & Fala/WPM, Engenharia de Títulos, Virada/Clímax/Loop, Estilo Visual & Áudio).",
+          "4. Entrega do Blueprint Original: Caso A (Short 2D) pronto para o Checkpoint 1 da short-studio-2d (arquitetura 45–60s, 3 camadas, 3 stems a custo zero + 3 sementes originais) ou Caso B (Vídeo Longo) com estrutura modular em 4 atos/blocos + re-hooks a cada 90–120s + conceito de thumbnail + 3 sementes originais."
+        ],
+        commands: [
+          {
+            label: "Auditoria Padrão (sem download de vídeo)",
+            code: "C:\\Animated\\radar\\.venv\\Scripts\\python.exe C:\\Animated\\radar\\cli.py auditar --channel \"<URL_ou_@handle_ou_UC>\" --format shorts --top 5"
+          },
+          {
+            label: "Auditoria com Análise de Cortes (--download-samples)",
+            code: "C:\\Animated\\radar\\.venv\\Scripts\\python.exe C:\\Animated\\radar\\cli.py auditar --channel \"<URL_ou_@handle_ou_UC>\" --format shorts --top 5 --download-samples"
+          }
+        ],
+        outputs: [
+          "C:\\Animated\\radar\\reports\\audit_<canal>.md",
+          "C:\\Animated\\radar\\samples\\<canal>\\ (opcional, sob demanda)"
+        ],
+        gotchas: []
+      },
+
+      {
+        id: "ideias-e-roteiros",
+        name: "ideias-e-roteiros",
+        step: "ponte",
+        stepLabel: "Ponte — Roteirização",
+        status: "Planejada",
+        locked: false,
+        lockLabel: "Trava via SKILL.md prevista",
+        updatedAt: "Blueprint Desenhado",
+        command: "/ideias-e-roteiros",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\ideias-e-roteiros\\SKILL.md",
+        engine: "C:\\Animated\\ideias\\ (backlog.md, rascunhos\\) • Engine-Aware",
+        summary: "Ponte inteligente (engine-aware) entre o Passo 1 (radar/reports/) e o Passo 2 (produção). Cria lotes de ideias originais e roteiros já calibrados para as forças e contratos exatos da engine escolhida (short-studio-2d, cartoon-3d-short ou video-longo).",
+        tags: ["Engine-Aware", "Ideação em Lote", "Roteiro", "Séries & Lore", "100% Custo Zero"],
+        whenToUse: "Gerar lotes de 10–30 ideias filtradas por engine, escrever roteiros completos prontos para o Checkpoint 1 ou dar continuidade a séries (lore.md).",
+        whenNotToUse: "Pesquisar métricas no YouTube (achar-virais), chamar MCP ElevenLabs para gerar voz (elevenlabs-shorts) ou renderizar vídeo (short-studio-2d).",
+        rules: [
+          "100% custo zero; banco neutro em C:\\Animated\\ideias\\ sem poluir short-studio.",
+          "Perfil A (short-studio-2d + elevenlabs-shorts): PT-BR, 150–180 palavras (~55–70s), beats 1–2s, 3 camadas/topDown/insertos dedicados, corte seco de BGM, saída dupla (script.md limpo + narration_tagged.txt).",
+          "Perfil B (cartoon-3d-short): Inglês (~3,7 palavras/s, 55–70s), história real com causa/efeito + analogia cotidiana, fontes verificadas, fórmula dos 8 beats, zero legenda.",
+          "Perfil C (video-longo 8–15 min): PT-BR, 1.500–2.800 palavras, 4 atos com re-hooks a cada 90–120s, marcações de B-roll/trilha separadas."
+        ],
+        steps: [
+          "Modo 1 — Ideação em Lote: gera 10–30 ideias originais filtradas pela engine alvo.",
+          "Modo 2 — Roteiro Pronto-para-Engine: entrega roteiro validado com contagem de palavras, tempo estimado e normalização.",
+          "Modo 3 — Continuação de Série: lê lore.md e episódios anteriores para manter continuidade."
+        ],
+        commands: [],
+        outputs: [
+          "C:\\Animated\\ideias\\backlog.md",
+          "C:\\Animated\\ideias\\rascunhos\\",
+          "Handoff direto para projects/<slug>/ (Checkpoint 1)"
+        ],
+        gotchas: []
+      },
+
+      {
+        id: "short-studio-2d",
+        name: "short-studio-2d",
+        step: "2",
+        stepLabel: "Passo 2 — Criar",
+        status: "Ativa",
+        locked: true,
+        lockLabel: "Travada via SKILL.md",
+        updatedAt: "",
+        command: "/short-studio-2d",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\short-studio-2d\\SKILL.md",
+        engine: "C:\\Animated\\short-studio\\ (HTML5 Canvas 2D + Playwright 4 workers + FFmpeg 1080×1920 @ 30fps + faster-whisper)",
+        summary: "Produz vídeos verticais 9:16 em animação 2D editorial preservando o estilo dos vídeos-raiz (C:\\Animated\\Exemplos\\) com biblioteca visual local, áudio em 3 stems a custo zero e auditoria de 3 frames por cena.",
+        tags: ["Canvas 2D", "Playwright", "FFmpeg", "3 Stems", "Anti-Degradação", "4 Checkpoints"],
+        whenToUse: "Criar, continuar, revisar ou renderizar Shorts/Reels 2D no estilo dos vídeos-raiz (ex 1, ex 2, ex 3) ou mencionar short-studio, Rua das Palmeiras ou biblioteca local 2D.",
+        whenNotToUse: "Vídeos 3D/Three.js em Remotion (cartoon-3d-short) ou tarefas genéricas de código fora de Shorts.",
+        rules: [
+          "Regra Anti-Degradação (Nunca Copiar da Cópia): obrigatório consultar sempre C:\\Animated\\Exemplos\\ex 1/2/3.mp4, references/source_frames/, references/benchmarks/, references/style_brain.md e references/visual-library.html.",
+          "Áudio 3 Stems & Custo Zero: vozes via elevenlabs-shorts (eleven_v4), BGM/drones/SFX 100% locais em Python/FFmpeg, salvando audio/stems/01_voice.wav, 02_music.wav e 03_sfx.wav, masterizados em -14,0 LUFS / -1,0 dBTP.",
+          "Disciplinas Visuais: regra anti-estática (máx. 4 frames parados), variação visual a cada 1–2s, antecipação 0–3 frames, overscan seguro, 3 camadas reais (zero fundo chapado), proibido zoom 400% no boneco (arte dedicada em cinematic-inserts.js), encenação perfil/3/4 frente a frente, close-up real rosto/ombros com DoF (bgBlurPx: 10–14), coerência tonal (zero elementos infantis em drama)."
+        ],
+        steps: [
+          "Checkpoint 1: lore.md, narration_tagged.txt, script.md limpo, decupagem cena a cena e plano de stems → PARAR e aguardar aprovação.",
+          "Checkpoint 2: Voz(es) via eleven_v4, audio/narration.mp3 consolidado + timestamps.json → PARAR e aguardar aprovação.",
+          "Checkpoint 3: Stems + audio-mix.mjs, assets na library/ + storyboard.js, look-check (3 frames/cena: 15%, 50%, 85%) auditado contra referências + Preview ao vivo (127.0.0.1:4173) → PARAR e aguardar aprovação.",
+          "Checkpoint 4: Render 1080×1920 @ 30fps (4 workers) + qa-check.mjs (zero congelamentos ≥ 0,4s, zero pretos ≥ 0,15s, -14 LUFS, qa_sheet.jpg)."
+        ],
+        commands: [
+          {
+            label: "Mixagem 3 Stems + Master -14 LUFS",
+            code: "node tools/audio-mix.mjs --project <slug>"
+          },
+          {
+            label: "Gerar Look-Check (3 frames/cena)",
+            code: "node tools/look-check.mjs --project <slug>"
+          },
+          {
+            label: "Render Final 1080×1920 @ 30fps (4 workers)",
+            code: "node engine/render/render-video.mjs --project <slug> --width 1080 --height 1920 --fps 30 --workers 4"
+          }
+        ],
+        outputs: [
+          "projects/<slug>/output/final.mp4",
+          "projects/<slug>/output/qa_sheet.jpg",
+          "projects/<slug>/audio/stems/*.wav",
+          "projects/<slug>/look_check_*.jpg"
+        ],
+        gotchas: []
+      },
+
+      {
+        id: "elevenlabs-shorts",
+        name: "elevenlabs-shorts",
+        step: "2",
+        stepLabel: "Passo 2 — Criar",
+        status: "Ativa",
+        locked: false,
+        lockLabel: "Editável",
+        updatedAt: "",
+        command: "/elevenlabs-shorts",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\elevenlabs-shorts\\SKILL.md",
+        engine: "MCP elevenlabs (eleven_v4 / eleven_v3) + faster-whisper offline + C:\\Animated\\short-studio\\tools\\audio-mix.mjs",
+        summary: "Direção vocal por arco de retenção, normalização PT-BR por extenso, Audio Tags, saída dupla e mixagem profissional por stems separados (-14 LUFS / -1 dBTP) para vídeos curtos.",
+        tags: ["eleven_v4", "Audio Tags", "PT-BR", "faster-whisper", "-14 LUFS", "3 Stems"],
+        whenToUse: "Roteirizar narrações, gerar voz via ElevenLabs MCP, planejar BGM/SFX ou configurar audio-manifest.json para Shorts, Reels e TikTok.",
+        whenNotToUse: "Gerar BGM ou SFX pagos via API (estritamente proibido — usar síntese local Python/FFmpeg).",
+        rules: [
+          "Padrão Principal eleven_v4: Voice ID zNEsdgTUa3ndwKry8Xcq, language: \"pt\", mp3_44100_128, enviar APENAS stability: 0.5 e similarity_boost: 0.75 (PROIBIDO enviar speed nem style).",
+          "Alternativa eleven_v3: stability: 0.5, similarity_boost: 0.75, speed: 1.0–1.06, tags curtas sem vírgula interna. Nunca misturar v4 com v3.",
+          "Take único contínuo obrigatório (> 250 caracteres).",
+          "Arco de Retenção: Gancho 0–3s sempre firme/curioso (PROIBIDO abrir com [slowly], [melancholic], [sad], [whispers]); 5–8 Audio Tags em inglês fora dos colchetes da fala; PROIBIDO SSML e PROIBIDO tags de SFX na voz.",
+          "Normalização PT-BR 100% por extenso (18h → seis da tarde, 100 anos → cem anos, Sr. → seu/senhor).",
+          "Saída Dupla: audio/narration_tagged.txt (entrada do MCP) + script.md 100% limpo sem [...] (reconciliação do Whisper).",
+          "Mixagem: Voz intocável no tempo + cadeia mobile-first (HPF 80 Hz, +1,5 dB @ 3 kHz, compressão suave), BGM com ducking + mid-scoop -2,5 dB @ 2,2 kHz + corte seco stopAtWord, drone opcional e SFX individuais."
+        ],
+        steps: [
+          "1. Gancho (0–3s): abertura firme e curiosa.",
+          "2. 1º Ato: ritmo ágil com quebras leves e naturais.",
+          "3. 2º Ato: virada emocional/íntima com micro-pausas para SFX diegéticos.",
+          "4. 3º Ato: aceleração + pausa cirúrgica + corte seco da BGM no clímax."
+        ],
+        commands: [
+          {
+            label: "Extrair Timestamps (faster-whisper offline)",
+            code: "& \"c:\\Animated\\short-studio\\.venv\\Scripts\\python.exe\" \"c:\\Animated\\short-studio\\tools\\extract-timestamps.py\" \"c:\\Animated\\short-studio\\projects\\<slug>\\audio\\narration.mp3\" --script \"c:\\Animated\\short-studio\\projects\\<slug>\\script.md\" --model small --language pt"
+          },
+          {
+            label: "Mixagem Final por Stems (-14 LUFS)",
+            code: "node \"c:\\Animated\\short-studio\\tools\\audio-mix.mjs\" --project <slug>"
+          }
+        ],
+        outputs: [
+          "audio/narration_tagged.txt",
+          "script.md",
+          "audio/narration.mp3",
+          "audio/timestamps.json",
+          "audio/final-mix.m4a"
+        ],
+        gotchas: []
+      },
+
+      {
+        id: "cartoon-3d-short",
+        name: "cartoon-3d-short",
+        step: "2",
+        stepLabel: "Passo 2 — Criar",
+        status: "Ativa",
+        locked: false,
+        lockLabel: "Editável",
+        updatedAt: "",
+        command: "/cartoon-3d-short",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\cartoon-3d-short\\SKILL.md",
+        engine: "Three.js + Remotion (src/videos/<name>/, 2D bean-head cards em mundo 3D pintado com ink outlines)",
+        summary: "Produz Shorts narrativos de ~55–70s em inglês no estilo \"personagens cartoon 2D planos em mundo 3D pintado com contornos pretos\", provado em \"The Bridge That Fell for a Song\", com exportação vertical 2K (1440×2560).",
+        tags: ["Three.js", "Remotion", "2K 1440x2560", "Inglês", "Python Audio", "Look-Match Loop"],
+        whenToUse: "Pedidos de vídeo \"como o da ponte/soldados\", estilo cartoon 3D, história de ciência/história com personagens 2D em mundo 3D ou quando citar cartoon-3d-short.",
+        whenNotToUse: "Shorts 2D editoriais em Canvas 2D PT-BR (short-studio-2d).",
+        rules: [
+          "Inglês somente, ~3,7 palavras/s (55–70s), sem legendas/rótulos na tela, voz em tom único constante, piadas baseadas em fatos reais pesquisados.",
+          "Mix padrão: música +3 dB, SFX -6 dB, voz inalterada (mix.wav 48 kHz via pipeline Python em ~/bridge-short/audio/).",
+          "Export 2K vertical 1440×2560 (--scale 1.3333, --crf 16) + mux obrigatório -map 0:v:0 -map 1:a:0.",
+          "Fórmula dos 8 Beats: Hook → Setting → Action (3–4 beats) → Snap → Deadpan double line (\"Luckily.../Unluckily...\") → Explanation (analogia cotidiana) → Consequence → Callback twist.",
+          "Look-match loop com 5 sandboxes isolados por dono (cam, world, mat, char, post), merge via bridge_merge.py e verificação lado a lado (sbs_sheet.py)."
+        ],
+        steps: [
+          "1. Tópico + fatos verificados + analogia cotidiana.",
+          "2. Roteiro nos 8 beats + voice.wav + words.json ajustado manualmente.",
+          "3. Plano de câmeras (story.ts), mundo 3D, personagens 2D (NOINK) e pós-processamento.",
+          "4. Áudio Python (mix.wav 48 kHz) após travar timings + Look-match loop.",
+          "5. Render 2K + mux -map 0:v:0 -map 1:a:0 + short_qa.py."
+        ],
+        commands: [
+          {
+            label: "Stills de Verificação (Look Checks)",
+            code: "node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5"
+          },
+          {
+            label: "Render Final 2K (1440×2560)",
+            code: "npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333"
+          },
+          {
+            label: "QA Pós-Render",
+            code: "python scripts/short_qa.py final.mp4 out/<name>/qa shots.json"
+          }
+        ],
+        outputs: [
+          "out/<name>/video.mp4 (2K 1440×2560)",
+          "out/<name>/qa/"
+        ],
+        gotchas: [
+          "Disco: definir TEMP/TMP para drive grande (Remotion copia ~1,3 GB por bundle e pode encher o disco do sistema).",
+          "Film grain OFF (aumenta arquivo 2K de ~250 MB para 910 MB e vira borrão no YouTube).",
+          "Ink pass separado ANTES do lens blur (NOINK layer nos cards dos personagens).",
+          "Armadilhas de legibilidade: balanço sempre com 2 cordas (nunca 1 corda atrás da criança), props a ≥ 2m da lente, placas com material unlit, rim light golden apenas interno, todo hold precisa de push-in contínuo (0.15–0.35%/f) para não disparar freeze no QA."
+        ]
+      },
+
+      {
+        id: "confere-short",
+        name: "confere-short",
+        step: "3",
+        stepLabel: "Passo 3 — Postar",
+        status: "Planejada",
+        locked: false,
+        lockLabel: "Planejada",
+        updatedAt: "",
+        command: "/confere-short",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\confere-short\\SKILL.md",
+        engine: "Checklist Pré-Upload • 100% Custo Zero",
+        summary: "Auditoria pré-upload conferindo o vídeo contra as diretrizes do YouTube Shorts antes da publicação.",
+        tags: ["Safe Zones", "Conformidade YT", "Selo Sintético", "Pré-Upload"],
+        whenToUse: "Antes de publicar qualquer Short/Reel para validar interface, retenção dos 3s e conformidade.",
+        whenNotToUse: "Skill planejada — será implementada na etapa do Passo 3.",
+        rules: [
+          "Verificação visual das safe zones (botões de curtir/comentar/descrição sem cobrir legendas).",
+          "Checagem de força do gancho nos 3 primeiros segundos.",
+          "Conformidade com regras de conteúdo original/não-repetitivo e lembrete de selo de conteúdo sintético/alterado."
+        ],
+        steps: [
+          "Integrará logo após o Checkpoint 4 (Render Final + QA)."
+        ],
+        commands: [],
+        outputs: ["Relatório de aprovação pré-upload"],
+        gotchas: []
+      },
+
+      {
+        id: "pacote-youtube",
+        name: "pacote-youtube",
+        step: "3",
+        stepLabel: "Passo 3 — Postar",
+        status: "Planejada",
+        locked: false,
+        lockLabel: "Planejada",
+        updatedAt: "",
+        command: "/pacote-youtube",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\pacote-youtube\\SKILL.md",
+        engine: "Metadados & SEO YouTube • 100% Custo Zero",
+        summary: "Gera o pacote completo de publicação pronto para copiar, colar e postar (Shorts e Vídeos Longos).",
+        tags: ["Títulos CTR", "Descrição SEO", "Capítulos", "Comentário Fixado"],
+        whenToUse: "Ao finalizar a renderização de um Short ou Vídeo Longo para gerar metadados otimizados.",
+        whenNotToUse: "Skill planejada — será implementada junto com confere-short.",
+        rules: [
+          "Variações de título focadas em curiosidade/CTR.",
+          "Descrição otimizada com palavras-chave, hashtags estratégicas, tags e capítulos com timestamps (para vídeos longos).",
+          "Comentário fixado puxando a continuação e engajamento."
+        ],
+        steps: [
+          "Gerará bloco pronto para copiar, colar e publicar."
+        ],
+        commands: [],
+        outputs: ["Pacote de publicação (.md)"],
+        gotchas: []
+      },
+
+      {
+        id: "auditoria-canal",
+        name: "auditoria-canal",
+        step: "3",
+        stepLabel: "Passo 3 — Postar",
+        status: "Planejada",
+        locked: false,
+        lockLabel: "Planejada",
+        updatedAt: "",
+        command: "/auditoria-canal",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\auditoria-canal\\SKILL.md",
+        engine: "Diagnóstico de Vitrine • 100% Custo Zero",
+        summary: "Diagnóstico periódico de vitrine, posicionamento e arquitetura do canal no YouTube.",
+        tags: ["Branding", "Playlists", "Thumbnails", "Posicionamento"],
+        whenToUse: "Revisões periódicas da vitrine do canal para melhorar conversão de visitante em inscrito.",
+        whenNotToUse: "Skill planejada — etapa de consolidação do Passo 3.",
+        rules: [
+          "Checklist de foto/banner e descrição da bio.",
+          "Organização de playlists de séries/sagas.",
+          "Coerência visual de thumbnails/capas e alinhamento de promessa do canal."
+        ],
+        steps: [
+          "Auditoria quinzenal ou mensal da vitrine do canal."
+        ],
+        commands: [],
+        outputs: ["Checklist de melhorias do canal"],
+        gotchas: []
+      },
+
+      {
+        id: "ficha-experimento",
+        name: "ficha-experimento",
+        step: "4",
+        stepLabel: "Passo 4 — Medir",
+        status: "Planejada",
+        locked: false,
+        lockLabel: "Planejada",
+        updatedAt: "",
+        command: "/ficha-experimento",
+        mainPath: "C:\\Users\\Vitale\\.gemini\\config\\skills\\ficha-experimento\\SKILL.md",
+        engine: "YouTube Studio → experiments.md / .csv • 100% Custo Zero",
+        summary: "Lê prints ou CSV do YouTube Studio e transforma métricas reais em hipóteses concretas de melhoria para o próximo vídeo.",
+        tags: ["YouTube Studio", "Retenção", "Storyboard Sync", "experiments.md"],
+        whenToUse: "24h a 72h após a publicação para cruzar curva de retenção com o storyboard.js.",
+        whenNotToUse: "Skill planejada — fecha o ciclo de melhoria contínua.",
+        rules: [
+          "Análise de Visto vs. Deslizado, % médio assistido e curva de retenção segundo a segundo.",
+          "Cruzamento direto com os cortes exatos do storyboard.js daquele episódio.",
+          "Salva histórico local em experiments.md / .csv e define exatamente 1 teste objetivo por episódio."
+        ],
+        steps: [
+          "Fechará o ciclo Passo 4 → Passo 1/2 alimentando o próximo roteiro."
+        ],
+        commands: [],
+        outputs: ["C:\\Animated\\experiments.md", "C:\\Animated\\experiments.csv"],
+        gotchas: []
+      }
+    ];
+
+    /* ========================================================================
+       ESTADO DA APLICAÇÃO
+       ======================================================================== */
+    const state = {
+      view: "catalog",
+      step: "all",
+      quickFilter: "all",
+      search: "",
+      activeModalSkill: null,
+      activeModalTab: "overview"
+    };
+
+    /* ========================================================================
+       UTILITÁRIOS: ESCAPE, TOAST & CÓPIA OFFLINE SEGURA
+       ======================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--step-1)" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.2s ease";
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      if (!text) return;
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(label || "Copiado para a área de transferência!");
+          return;
+        }
+      } catch (err) {
+        // Fallback abaixo
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(label || "Copiado para a área de transferência!"))
+          .catch(() => showToast("Não foi possível copiar automaticamente."));
+      } else {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+    }
+
+    function getStepAccent(step) {
+      const map = {
+        "1": "var(--step-1)",
+        "ponte": "var(--step-ponte)",
+        "2": "var(--step-2)",
+        "3": "var(--step-3)",
+        "4": "var(--step-4)"
+      };
+      return map[step] || "var(--step-1)";
+    }
+
+    /* ========================================================================
+       FILTRAGEM & RENDERIZAÇÃO DOS CARDS
+       ======================================================================== */
+    function matchesSearch(skill, query) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      const haystack = [
+        skill.name,
+        skill.stepLabel,
+        skill.status,
+        skill.lockLabel,
+        skill.updatedAt,
+        skill.command,
+        skill.mainPath,
+        skill.engine,
+        skill.summary,
+        skill.whenToUse,
+        skill.whenNotToUse,
+        ...skill.tags,
+        ...skill.rules,
+        ...skill.steps,
+        ...skill.outputs,
+        ...skill.gotchas,
+        ...skill.commands.map(c => `${c.label} ${c.code}`)
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function getFilteredSkills() {
+      return SKILLS.filter(skill => {
+        if (state.step !== "all" && skill.step !== state.step) return false;
+        if (state.quickFilter === "active" && skill.status !== "Ativa") return false;
+        if (state.quickFilter === "locked" && !skill.locked) return false;
+        if (state.quickFilter === "planned" && skill.status !== "Planejada") return false;
+        return matchesSearch(skill, state.search);
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("skillsGrid");
+      const filtered = getFilteredSkills();
+      document.getElementById("resultsCountText").textContent =
+        `Exibindo ${filtered.length} de ${SKILLS.length} skills`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:6px;">
+              Nenhuma skill encontrada com os filtros atuais.
+            </p>
+            <p style="font-size:0.86rem;">Limpe a busca ou selecione "Todas as Fases".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(skill => {
+        const isPlanned = skill.status === "Planejada";
+        return `
+          <article class="skill-card ${isPlanned ? "planned" : ""}" style="--card-accent: ${getStepAccent(skill.step)};">
+            <div class="badges-row">
+              <span class="badge badge-step-${skill.step}">${escapeHtml(skill.stepLabel)}</span>
+              <span class="badge ${isPlanned ? "badge-planned" : "badge-active"}">${isPlanned ? "Planejada" : "Ativa"}</span>
+              ${skill.locked ? `<span class="badge badge-locked">🔒 Travada via SKILL.md</span>` : ""}
+              ${skill.updatedAt ? `<span class="badge badge-date">${escapeHtml(skill.updatedAt)}</span>` : ""}
+            </div>
+
+            <div class="skill-header">
+              <h3 class="skill-name" data-open-skill="${skill.id}">${escapeHtml(skill.command)}</h3>
+              <button class="slash-pill" type="button" data-copy="${escapeHtml(skill.command)}" data-copy-label="Comando ${escapeHtml(skill.command)} copiado!" title="Copiar ${escapeHtml(skill.command)}">
+                Copiar /
+              </button>
+            </div>
+
+            <div class="path-box">
+              <span class="path-box-text" title="${escapeHtml(skill.mainPath)}">${escapeHtml(skill.mainPath)}</span>
+              <button class="btn btn-sm" type="button" data-copy="${escapeHtml(skill.mainPath)}" data-copy-label="Caminho copiado!">
+                Copiar Caminho
+              </button>
+            </div>
+
+            <p class="skill-summary">${escapeHtml(skill.summary)}</p>
+
+            <div class="tags-row">
+              ${skill.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+            </div>
+
+            <div class="card-footer">
+              <button class="btn btn-open" type="button" data-open-skill="${skill.id}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                Abrir Dossiê Completo
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       MODAL — DOSSIÊ COMPLETO (4 ABAS)
+       ======================================================================== */
+    function openDossier(skillId) {
+      const skill = SKILLS.find(s => s.id === skillId);
+      if (!skill) return;
+
+      state.activeModalSkill = skill;
+      state.activeModalTab = "overview";
+
+      const isPlanned = skill.status === "Planejada";
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="badge badge-step-${skill.step}">${escapeHtml(skill.stepLabel)}</span>
+        <span class="badge ${isPlanned ? "badge-planned" : "badge-active"}">${isPlanned ? "Planejada" : "Ativa"}</span>
+        ${skill.locked ? `<span class="badge badge-locked">🔒 ${escapeHtml(skill.lockLabel)}</span>` : `<span class="badge badge-date">${escapeHtml(skill.lockLabel)}</span>`}
+        ${skill.updatedAt ? `<span class="badge badge-date">${escapeHtml(skill.updatedAt)}</span>` : ""}
+      `;
+
+      document.getElementById("modalTitle").innerHTML = `
+        <span>${escapeHtml(skill.command)}</span>
+        <button class="slash-pill" type="button" data-copy="${escapeHtml(skill.command)}" data-copy-label="Comando copiado!">Copiar</button>
+      `;
+
+      renderModalTabs();
+      renderModalBody();
+
+      document.getElementById("dossierModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDossier() {
+      document.getElementById("dossierModal").classList.remove("open");
+      document.body.style.overflow = "";
+      state.activeModalSkill = null;
+    }
+
+    function renderModalTabs() {
+      const tabs = [
+        { id: "overview", label: "1. Visão Geral & Gatilhos" },
+        { id: "rules", label: "2. Regras & Specs" },
+        { id: "steps", label: "3. Etapas & Checkpoints" },
+        { id: "commands", label: "4. Comandos & Saídas" }
+      ];
+
+      document.getElementById("modalTabs").innerHTML = tabs.map(tab => `
+        <button
+          class="modal-tab-btn ${state.activeModalTab === tab.id ? "active" : ""}"
+          type="button"
+          data-modal-tab="${tab.id}"
+        >
+          ${escapeHtml(tab.label)}
+        </button>
+      `).join("");
+    }
+
+    function renderModalBody() {
+      const skill = state.activeModalSkill;
+      if (!skill) return;
+      const body = document.getElementById("modalBody");
+
+      if (state.activeModalTab === "overview") {
+        body.innerHTML = `
+          <div>
+            <div class="dossier-section-title">Resumo &amp; Motor</div>
+            <p style="font-size:0.91rem;color:#e2e8f0;background:var(--bg-elevated);padding:14px;border-radius:10px;border:1px solid var(--border);margin-bottom:12px;">
+              ${escapeHtml(skill.summary)}
+            </p>
+            <div class="path-item">
+              <div class="path-item-meta">
+                <div class="path-item-label">Endereço da Skill (SKILL.md)</div>
+                <div class="path-item-value">${escapeHtml(skill.mainPath)}</div>
+              </div>
+              <button class="btn btn-sm btn-primary" type="button" data-copy="${escapeHtml(skill.mainPath)}" data-copy-label="Endereço copiado!">Copiar</button>
+            </div>
+            <div class="path-item">
+              <div class="path-item-meta">
+                <div class="path-item-label">Motor / Diretório de Trabalho</div>
+                <div class="path-item-value">${escapeHtml(skill.engine)}</div>
+              </div>
+              <button class="btn btn-sm" type="button" data-copy="${escapeHtml(skill.engine)}" data-copy-label="Motor copiado!">Copiar</button>
+            </div>
+          </div>
+
+          <div class="triggers-grid">
+            <div class="trigger-card use">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Quando Usar
+              </h4>
+              <p style="font-size:0.89rem;color:#e2e8f0;">${escapeHtml(skill.whenToUse)}</p>
+            </div>
+            <div class="trigger-card dont">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                Quando NÃO Usar
+              </h4>
+              <p style="font-size:0.89rem;color:#e2e8f0;">${escapeHtml(skill.whenNotToUse)}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.activeModalTab === "rules") {
+        const gotchasHtml = skill.gotchas && skill.gotchas.length > 0
+          ? `
+            <div style="margin-top:8px;">
+              <div class="dossier-section-title" style="color:var(--step-4);">Alertas &amp; Gotchas Críticos</div>
+              <ul class="detail-list warn">
+                ${skill.gotchas.map(g => `<li>${escapeHtml(g)}</li>`).join("")}
+              </ul>
+            </div>
+          `
+          : "";
+
+        body.innerHTML = `
+          <div>
+            <div class="dossier-section-title">Regras Invioláveis &amp; Especificações Técnicas</div>
+            <ul class="detail-list">
+              ${skill.rules.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+            </ul>
+          </div>
+          ${gotchasHtml}
+        `;
+      } else if (state.activeModalTab === "steps") {
+        body.innerHTML = `
+          <div>
+            <div class="dossier-section-title">Etapas Operacionais &amp; Checkpoints</div>
+            <ul class="detail-list">
+              ${skill.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      } else if (state.activeModalTab === "commands") {
+        const cmdsHtml = skill.commands.length > 0
+          ? skill.commands.map(cmd => `
+              <div class="cmd-card">
+                <div class="cmd-card-header">
+                  <span>${escapeHtml(cmd.label)}</span>
+                  <button class="btn btn-sm" type="button" data-copy="${escapeHtml(cmd.code)}" data-copy-label="Comando copiado!">Copiar Comando</button>
+                </div>
+                <pre>${escapeHtml(cmd.code)}</pre>
+              </div>
+            `).join("")
+          : `<p style="font-size:0.88rem;color:var(--text-secondary);background:var(--bg-elevated);padding:14px;border-radius:8px;border:1px dashed var(--border);">Nenhum comando CLI definido para esta skill no momento.</p>`;
+
+        body.innerHTML = `
+          <div>
+            <div class="dossier-section-title">Comandos Prontos</div>
+            ${cmdsHtml}
+          </div>
+          <div>
+            <div class="dossier-section-title">Saídas &amp; Artefatos Gerados</div>
+            ${skill.outputs.map(out => `
+              <div class="path-item">
+                <div class="path-item-meta">
+                  <div class="path-item-value">${escapeHtml(out)}</div>
+                </div>
+                <button class="btn btn-sm" type="button" data-copy="${escapeHtml(out)}" data-copy-label="Saída copiada!">Copiar</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    /* ========================================================================
+       EXPORTAÇÃO DE RESUMO (.JSON)
+       ======================================================================== */
+    function exportCatalogJson() {
+      try {
+        const payload = {
+          studio: "Estúdio Animated",
+          pipeline: "Pipeline Modular 100% Custo Zero para Shorts & Vídeos Longos",
+          governance: "Trava por Orientação no SKILL.md (sem bloqueio físico no sistema de arquivos do Windows)",
+          exportedAt: new Date().toISOString(),
+          rootDirectories: {
+            skillsGlobais: "C:\\Users\\Vitale\\.gemini\\config\\skills\\",
+            studioRoot: "C:\\Animated\\",
+            motorPasso1: "C:\\Animated\\radar\\",
+            estudioShorts2D: "C:\\Animated\\short-studio\\"
+          },
+          summary: {
+            total: SKILLS.length,
+            ativas: SKILLS.filter(s => s.status === "Ativa").length,
+            travadasPorOrientacao: SKILLS.filter(s => s.locked).length,
+            planejadas: SKILLS.filter(s => s.status === "Planejada").length
+          },
+          skills: SKILLS
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "catalogo-skills-animated.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Resumo catalogo-skills-animated.json exportado!");
+      } catch (err) {
+        showToast("Erro ao exportar JSON.");
+      }
+    }
+
+    /* ========================================================================
+       EVENT LISTENERS
+       ======================================================================== */
+    function switchView(viewName) {
+      state.view = viewName;
+      const isCatalog = viewName === "catalog";
+      document.getElementById("viewCatalog").classList.toggle("hidden", !isCatalog);
+      document.getElementById("viewMap").classList.toggle("hidden", isCatalog);
+      document.getElementById("btnViewCatalog").classList.toggle("btn-view-active", isCatalog);
+      document.getElementById("btnViewMap").classList.toggle("btn-view-active", !isCatalog);
+    }
+
+    document.getElementById("btnViewCatalog").addEventListener("click", () => switchView("catalog"));
+    document.getElementById("btnViewMap").addEventListener("click", () => switchView("map"));
+    document.getElementById("btnExportJson").addEventListener("click", exportCatalogJson);
+
+    document.getElementById("stepperBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".step-btn");
+      if (!btn) return;
+      state.step = btn.dataset.step;
+      document.querySelectorAll(".step-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderCards();
+    });
+
+    document.getElementById("quickFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      state.quickFilter = btn.dataset.filter;
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderCards();
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value.trim();
+      searchClear.classList.toggle("visible", state.search.length > 0);
+      renderCards();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      searchClear.classList.remove("visible");
+      searchInput.focus();
+      renderCards();
+    });
+
+    document.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        e.stopPropagation();
+        copyText(copyBtn.dataset.copy, copyBtn.dataset.copyLabel || "Copiado!");
+        return;
+      }
+
+      const openTrigger = e.target.closest("[data-open-skill]");
+      if (openTrigger) {
+        openDossier(openTrigger.dataset.openSkill);
+        return;
+      }
+
+      const tabBtn = e.target.closest("[data-modal-tab]");
+      if (tabBtn) {
+        state.activeModalTab = tabBtn.dataset.modalTab;
+        renderModalTabs();
+        renderModalBody();
+      }
+    });
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeDossier);
+    document.getElementById("dossierModal").addEventListener("click", (e) => {
+      if (e.target.id === "dossierModal") closeDossier();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.activeModalSkill) {
+        closeDossier();
+      }
+    });
+
+    // Inicialização
+    renderCards();
+  </script>
+</body>
+</html>

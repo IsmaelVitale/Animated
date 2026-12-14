@@ -1,0 +1,52 @@
+{
+  "duration": 62.6,
+  "narration": {
+    "file": "narration.mp3",
+    "volume": 1.0,
+    "mobileVoiceChain": true
+  },
+  "bgm": {
+    "file": "bgm/palmeiras_p2_bgm.wav",
+    "volume": 0.15,
+    "ducking": true,
+    "midScoopDb": -2.5,
+    "startAt": 0.0,
+    "stopAt": 43.45,
+    "fadeIn": 0.8,
+    "fadeOut": 0.08
+  },
+  "drone": {
+    "file": "sfx/shadow_hum.wav",
+    "volume": 0.14,
+    "ducking": false,
+    "startAt": 10.7,
+    "stopAt": 43.45,
+    "fadeIn": 0.4,
+    "fadeOut": 0.06
+  },
+  "sfx": [
+    { "file": "sfx/sub_hit.wav", "at": 0.0, "volume": 0.50 },
+    { "file": "sfx/reverse_whoosh.wav", "at": 3.35, "volume": 0.55 },
+    { "file": "sfx/clock_freeze_heavy.wav", "at": 8.7, "volume": 0.44 },
+    { "file": "sfx/clock_windup_fast.wav", "at": 12.35, "volume": 0.48 },
+    { "file": "sfx/lamp_flicker.wav", "at": 14.3, "volume": 0.34 },
+    { "file": "sfx/whoosh_streaks_stereo.wav", "at": 18.2, "volume": 0.46 },
+    { "file": "sfx/leaves_timelapse.wav", "at": 21.3, "volume": 0.42 },
+    { "file": "sfx/chair_creak_slow.wav", "at": 25.4, "volume": 0.40 },
+    { "file": "sfx/heartbeat_heavy.wav", "at": 28.0, "volume": 0.46 },
+    { "file": "sfx/pages_flip_fast.wav", "at": 30.7, "volume": 0.44 },
+    { "file": "sfx/piano_drop_sad.wav", "at": 34.4, "volume": 0.42 },
+    { "file": "sfx/riser_sunset.wav", "at": 38.0, "volume": 0.40 },
+    { "file": "sfx/step_pop_clean.wav", "at": 43.48, "volume": 0.68 },
+    { "file": "sfx/warm_chord_sun.wav", "at": 45.05, "volume": 0.42 },
+    { "file": "sfx/street_ambience_normal.wav", "at": 47.45, "volume": 0.24, "fadeOut": 1.6 },
+    { "file": "sfx/footsteps_stop.wav", "at": 54.45, "volume": 0.52 },
+    { "file": "sfx/final_piano_note.wav", "at": 59.95, "volume": 0.52 }
+  ],
+  "master": {
+    "targetI": -14.0,
+    "targetTP": -1.0,
+    "targetLRA": 8.0,
+    "twoPass": true
+  }
+}

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short Studio — Catálogo Visual &amp; Simulador de Speed Graph</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('../library/fonts/Montserrat-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Fredoka';
+      src: url('../library/fonts/Fredoka-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #0f1219;
+      --panel: #171c26;
+      --panel-2: #1f2634;
+      --border: #2c3547;
+      --text: #eef2f8;
+      --muted: #98a4bc;
+      --accent: #f5cc38;
+      --accent-2: #4c8ad6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .brand {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+    .brand span {
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(245, 204, 56, 0.14);
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #131720;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--panel-2); }
+    .tab-btn.active {
+      color: #12151d;
+      background: var(--accent);
+    }
+
+    .controls-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .group {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .group h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field label strong { color: var(--text); }
+
+    select, input[type="range"], input[type="text"] {
+      width: 100%;
+    }
+    select, input[type="text"] {
+      background: #10141d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+    }
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #252e40;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2f3a52; }
+    .btn.primary {
+      background: var(--accent);
+      color: #141820;
+      border-color: var(--accent);
+    }
+
+    .graph-canvas {
+      width: 100%;
+      height: 112px;
+      background: #0d1018;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 11px;
+      text-align: center;
+    }
+    .metric-box {
+      background: #10141d;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 4px;
+    }
+    .metric-box span { display: block; color: var(--muted); font-size: 10px; }
+    .metric-box strong { color: var(--accent); font-size: 12.5px; }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      background: radial-gradient(circle at center, #1a2130 0%, #0d1017 75%);
+    }
+
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+    }
+    .pill {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill strong { color: var(--text); }
+
+    #stage {
+      height: calc(100vh - 96px);
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: #000;
+    }
+
+    .note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 6px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Short Studio 2D</h1>
+      <span>Fase 3 • Catálogo</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="chars">Personagens</button>
+      <button class="tab-btn" data-tab="scenes">Cenários/Luz</button>
+      <button class="tab-btn" data-tab="subs">Legendas</button>
+      <button class="tab-btn" data-tab="curves">Speed Graph</button>
+    </div>
+
+    <div class="controls-scroll">
+      <!-- ABA 1: PERSONAGENS -->
+      <section class="tab-pane active" id="pane-chars">
+        <div class="group">
+          <h3>Elenco &amp; Aparência</h3>
+          <div class="field">
+            <label>Preset base</label>
+            <select id="char-preset"></select>
+          </div>
+          <div class="field">
+            <label>Expressão facial</label>
+            <select id="char-expr"></select>
+          </div>
+          <div class="field">
+            <label>Estampa da roupa</label>
+            <select id="char-pattern">
+              <option value="solid">Lisa (Solid)</option>
+              <option value="stripes">Listrada (ex 2)</option>
+              <option value="polka">Bolinhas (ex 2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Acessório</label>
+            <select id="char-acc">
+              <option value="none">Nenhum</option>
+              <option value="sunglasses">Óculos Escuros (Lado Seco)</option>
+              <option value="cap">Boné de Guarda</option>
+              <option value="helmet">Capacete c/ Lanterna (ex 3)</option>
+              <option value="headband">Faixa na Cabeça (ex 2)</option>
+              <option value="partyHat">Chapéu de Festa (ex 2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pose dos braços</label>
+            <select id="char-pose">
+              <option value="idle">Parado (Idle)</option>
+              <option value="wave">Acenando (Rubber-hose)</option>
+              <option value="bothUp">Dois braços pra cima</option>
+              <option value="crossed">Braços cruzados (Medo)</option>
+              <option value="pointUp">Apontando pra cima</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Movimento &amp; timeScale (Câmera Lenta)</h3>
+          <div class="field">
+            <label><span>timeScale do personagem</span><strong id="char-ts-val">1.00x</strong></label>
+            <input type="range" id="char-timescale" min="0.1" max="2.0" step="0.05" value="1.0" />
+          </div>
+          <label class="check-row"><input type="checkbox" id="char-walk" /> Ativar caminhada (walkBob)</label>
+          <label class="check-row"><input type="checkbox" id="char-sweat" checked /> Gota de chuva/suor</label>
+          <label class="check-row"><input type="checkbox" id="char-silhouette" /> Modo Silhueta (contraluz ex 3)</label>
+          <label class="check-row"><input type="checkbox" id="char-compare" /> Comparar 2 personagens (1.0x vs 0.15x)</label>
+          <p class="note">Marque "Comparar 2 personagens" para testar câmera lenta real (0.15x) convivendo com velocidade normal (1.0x) na mesma cena.</p>
+        </div>
+      </section>
+
+      <!-- ABA 2: CENÁRIOS & LUZ -->
+      <section class="tab-pane" id="pane-scenes">
+        <div class="group">
+          <h3>Cenário / Composição</h3>
+          <div class="field">
+            <label>Preset de ambiente</label>
+            <select id="scene-preset">
+              <option value="splitStreet">Rua Dividida: Chuva vs Sol (ex 1)</option>
+              <option value="nightStreet">Bairro Noturno + Ondas Sonoras (ex 2)</option>
+              <option value="towerCutaway">Prédio Multi-Andar Cutaway + Pan Y (ex 3)</option>
+              <option value="darkShaft">Poço Escuro + Lanterna + Sirene (ex 3)</option>
+              <option value="backlitWindow">Janela Contraluz + Reflexo no Piso (ex 3)</option>
+              <option value="cloudImagination">Máscara de Nuvem / Imaginação (ex 2)</option>
+              <option value="splitGrid">Split-Screen Grade 2×3 (ex 2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>timeScale do ambiente</span><strong id="scene-ts-val">1.00x</strong></label>
+            <input type="range" id="scene-timescale" min="0.1" max="2.0" step="0.05" value="1.0" />
+          </div>
+        </div>
+
+        <div class="group">
+          <h3>Pós-Efeitos &amp; FX Combináveis</h3>
+          <label class="check-row"><input type="checkbox" id="fx-dof" /> Desfoque de Fundo (Gaussian Blur DoF)</label>
+          <label class="check-row"><input type="checkbox" id="fx-sepia" /> Flashback Sépia + Vinheta + Filme</label>
+          <label class="check-row"><input type="checkbox" id="fx-rain" checked /> Chuva + Poças</label>
+          <label class="check-row"><input type="checkbox" id="fx-confetti" /> Confete (ex 3)</label>
+          <label class="check-row"><input type="checkbox" id="fx-comic" /> Micro-FX HQ (Zzz / ? / Estrelas)</label>
+        </div>
+      </section>
+
+      <!-- ABA 3: LEGENDAS -->
+      <section class="tab-pane" id="pane-subs">
+        <div class="group">
+          <h3>Estilo Karaokê Nativo</h3>
+          <div class="field">
+            <label>Fonte local offline</label>
+            <select id="sub-font">
+              <option value='"Montserrat", sans-serif'>Montserrat ExtraBold (Padrão)</option>
+              <option value='"Fredoka", sans-serif'>Fredoka Bold (Mais arredondada)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>Tamanho da fonte</span><strong id="sub-size-val">6.4%</strong></label>
+            <input type="range" id="sub-size" min="0.048" max="0.085" step="0.002" value="0.064" />
+          </div>
+          <div class="field">
+            <label><span>Altura vertical (zona segura)</span><strong id="sub-y-val">80%</strong></label>
+            <input type="range" id="sub-y" min="0.68" max="0.88" step="0.01" value="0.80" />
+          </div>
+          <label class="check-row"><input type="checkbox" id="sub-pop" /> Micro-pop na palavra ativa (1.04x)</label>
+        </div>
+
+        <div class="group">
+          <h3>Timeline Simulada (Timestamps por Palavra)</h3>
+          <div class="field">
+            <label><span>Posição da narração</span><strong id="sub-time-val">0.00 s</strong></label>
+            <input type="range" id="sub-scrub" min="0" max="8.2" step="0.02" value="0" />
+          </div>
+          <p class="note">Demonstração com agrupamento automático de 2–3 palavras por linha (<code>buildSubtitleCues</code>) idêntico ao padrão de <code>ex 1</code>, <code>ex 2</code> e <code>ex 3</code>.</p>
+        </div>
+      </section>
+
+      <!-- ABA 4: SIMULADOR SPEED GRAPH -->
+      <section class="tab-pane" id="pane-curves">
+        <div class="group">
+          <h3>Curva Selecionada</h3>
+          <div class="field">
+            <label>Preset do catálogo (<code>easing.js</code>)</label>
+            <select id="curve-select"></select>
+          </div>
+          <p class="note" id="curve-desc"></p>
+          <div class="field" style="margin-top: 10px;">
+            <label><span>Duração da curva</span><strong id="curve-dur-val">0.55 s</strong></label>
+            <input type="range" id="curve-dur" min="0.15" max="3.0" step="0.05" value="0.55" />
+          </div>
+          <div class="btn-row" style="margin-top: 8px;">
+            <button class="btn primary" id="curve-replay">Disparar Agora</button>
+            <button class="btn" id="curve-shake-micro">Testar Shake Micro</button>
+            <button class="btn" id="curve-shake-tremor">Testar Tremor</button>
+          </div>
+          <label class="check-row" style="margin-top: 10px;">
+            <input type="checkbox" id="curve-loop" checked /> Loop automático (com pausa de 0.7s)
+          </label>
+        </div>
+
+        <div class="group">
+          <h3>Value Graph (Posição × Tempo)</h3>
+          <canvas id="graph-value" class="graph-canvas" width="340" height="112"></canvas>
+          <h3>Speed Graph (Velocidade dv/dt × Tempo)</h3>
+          <canvas id="graph-speed" class="graph-canvas" width="340" height="112"></canvas>
+          <div class="metrics">
+            <div class="metric-box"><span>Progresso u</span><strong id="m-u">0.00</strong></div>
+            <div class="metric-box"><span>Valor y(u)</span><strong id="m-val">0.00</strong></div>
+            <div class="metric-box"><span>Velocidade</span><strong id="m-spd">0.00</strong></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <main class="stage-wrap">
+    <div class="stage-toolbar">
+      <button class="btn primary" id="btn-play">Pausar</button>
+      <button class="btn" id="btn-reset">Reiniciar t=0</button>
+      <span class="pill">Tempo: <strong id="hud-time">0.00s</strong></span>
+      <span class="pill">Canvas: <strong>720×1280 (9:16)</strong></span>
+    </div>
+    <canvas id="stage" width="720" height="1280"></canvas>
+  </main>
+
+  <script type="module">
+    import { CURVE_CATALOG, sampleCurve, shakeDecay, SHAKE_PRESETS } from '../engine/core/easing.js';
+    import { Camera2D, drawDirectionalBlur } from '../engine/core/camera2d.js';
+    import { buildSubtitleCues, renderSubtitles } from '../engine/core/subtitles.js';
+    import {
+      drawWithBlur,
+      applySepiaFlashback,
+      drawCloudMask,
+      drawSplitGrid,
+      drawFloorReflection,
+    } from '../engine/postfx/masks-and-lights.js';
+    import {
+      drawRain,
+      drawSoundWaves,
+      drawZzz,
+      drawQuestionMark,
+      drawOrbitStars,
+      drawConfetti,
+    } from '../engine/postfx/comic-fx.js';
+    import { drawCharacter } from '../library/characters/rig-base.js';
+    import { EXPRESSIONS, EXPRESSION_IDS } from '../library/characters/expressions.js';
+    import { CHARACTER_PRESETS, CHARACTER_PRESET_IDS } from '../library/characters/presets/core-cast.js';
+    import { drawStreetSide } from '../library/environments/street-side.js';
+    import { drawTowerCutaway } from '../library/environments/tower-cutaway.js';
+    import { drawDarkCorridor } from '../library/environments/dark-corridor.js';
+    import { drawDog, drawStormCloud, drawThoughtBubble, drawDoorPanelCell } from '../library/props/core-props.js';
+
+    const W = 720;
+    const H = 1280;
+    const stage = document.getElementById('stage');
+    const ctx = stage.getContext('2d');
+
+    // Buffer offscreen para demonstrar directional motion blur no Speed Graph
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = W;
+    offCanvas.height = H;
+    const offCtx = offCanvas.getContext('2d');
+
+    // Estado global do app
+    const state = {
+      activeTab: 'chars',
+      playing: true,
+      t: 0,
+      lastFrame: performance.now(),
+      curveStartT: 0,
+      activeShake: null,
+      shakeStartT: -10,
+      subScrubbing: false,
+    };
+
+    // Palavras simuladas para Aba 3 (Legendas)
+    const SAMPLE_WORDS = [
+      { word: 'Nessa', start: 0.2, end: 0.55 },
+      { word: 'cidade,', start: 0.55, end: 1.05 },
+      { word: 'faz', start: 1.2, end: 1.45 },
+      { word: 'cem', start: 1.45, end: 1.75 },
+      { word: 'anos', start: 1.75, end: 2.15 },
+      { word: 'que', start: 2.2, end: 2.4 },
+      { word: 'chove', start: 2.4, end: 2.8 },
+      { word: 'do', start: 2.8, end: 2.98 },
+      { word: 'lado', start: 3.0, end: 3.32 },
+      { word: 'esquerdo', start: 3.32, end: 3.85 },
+      { word: 'da', start: 3.85, end: 4.02 },
+      { word: 'rua', start: 4.05, end: 4.35 },
+      { word: 'principal.', start: 4.35, end: 4.95 },
+      { word: 'E', start: 5.2, end: 5.35 },
+      { word: 'do', start: 5.35, end: 5.52 },
+      { word: 'lado', start: 5.52, end: 5.82 },
+      { word: 'direito...', start: 5.82, end: 6.45 },
+      { word: 'nunca', start: 6.6, end: 7.05 },
+      { word: 'choveu.', start: 7.05, end: 7.85 },
+    ];
+    const SAMPLE_CUES = buildSubtitleCues(SAMPLE_WORDS, { maxWords: 3, maxChars: 21 });
+
+    // Popular selects
+    const elCharPreset = document.getElementById('char-preset');
+    for (const id of CHARACTER_PRESET_IDS) {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = CHARACTER_PRESETS[id].label;
+      elCharPreset.appendChild(opt);
+    }
+
+    const elCharExpr = document.getElementById('char-expr');
+    for (const id of EXPRESSION_IDS) {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = EXPRESSIONS[id].label;
+      elCharExpr.appendChild(opt);
+    }
+
+    const elCurveSelect = document.getElementById('curve-select');
+    for (const c of CURVE_CATALOG) {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = `[${c.category}] ${c.label}`;
+      elCurveSelect.appendChild(opt);
+    }
+
+    function syncCharFieldsFromPreset() {
+      const p = CHARACTER_PRESETS[elCharPreset.value];
+      elCharExpr.value = p.expression || 'neutral';
+      document.getElementById('char-pattern').value = p.shirtPattern || 'solid';
+      document.getElementById('char-acc').value = p.accessory || 'none';
+      document.getElementById('char-pose').value = p.armPose || 'idle';
+    }
+    syncCharFieldsFromPreset();
+    elCharPreset.addEventListener('change', syncCharFieldsFromPreset);
+
+    // Sincronizar curva selecionada
+    const elCurveDur = document.getElementById('curve-dur');
+    const elCurveDurVal = document.getElementById('curve-dur-val');
+    const elCurveDesc = document.getElementById('curve-desc');
+
+    function syncCurveMeta() {
+      const meta = CURVE_CATALOG.find((c) => c.id === elCurveSelect.value) || CURVE_CATALOG[0];
+      elCurveDur.value = meta.defaultDuration;
+      elCurveDurVal.textContent = `${meta.defaultDuration.toFixed(2)} s`;
+      elCurveDesc.textContent = meta.description;
+      state.curveStartT = state.t;
+    }
+    syncCurveMeta();
+    elCurveSelect.addEventListener('change', syncCurveMeta);
+    elCurveDur.addEventListener('input', () => {
+      elCurveDurVal.textContent = `${Number(elCurveDur.value).toFixed(2)} s`;
+    });
+
+    document.getElementById('curve-replay').addEventListener('click', () => {
+      state.curveStartT = state.t;
+    });
+    document.getElementById('curve-shake-micro').addEventListener('click', () => {
+      state.activeShake = SHAKE_PRESETS.shakeMicro;
+      state.shakeStartT = state.t;
+    });
+    document.getElementById('curve-shake-tremor').addEventListener('click', () => {
+      state.activeShake = SHAKE_PRESETS.shakeTremor;
+      state.shakeStartT = state.t;
+    });
+
+    // Listeners de sliders
+    document.getElementById('char-timescale').addEventListener('input', (e) => {
+      document.getElementById('char-ts-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+    });
+    document.getElementById('scene-timescale').addEventListener('input', (e) => {
+      document.getElementById('scene-ts-val').textContent = `${Number(e.target.value).toFixed(2)}x`;
+    });
+    document.getElementById('sub-size').addEventListener('input', (e) => {
+      document.getElementById('sub-size-val').textContent = `${(Number(e.target.value) * 100).toFixed(1)}%`;
+    });
+    document.getElementById('sub-y').addEventListener('input', (e) => {
+      document.getElementById('sub-y-val').textContent = `${Math.round(Number(e.target.value) * 100)}%`;
+    });
+    const elSubScrub = document.getElementById('sub-scrub');
+    elSubScrub.addEventListener('pointerdown', () => { state.subScrubbing = true; });
+    window.addEventListener('pointerup', () => { state.subScrubbing = false; });
+    elSubScrub.addEventListener('input', (e) => {
+      state.t = Number(e.target.value);
+    });
+
+    // Troca de abas
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        state.activeTab = btn.dataset.tab;
+        document.getElementById(`pane-${state.activeTab}`).classList.add('active');
+        if (state.activeTab === 'curves') state.curveStartT = state.t;
+      });
+    });
+
+    // Play / Pause / Reset
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? 'Pausar' : 'Continuar';
+    });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.t = 0;
+      state.curveStartT = 0;
+    });
+
+    // ================= RENDERIZAÇÃO POR ABA =================
+
+    function renderCharsTab(t) {
+      const preset = CHARACTER_PRESETS[elCharPreset.value];
+      const ts = Number(document.getElementById('char-timescale').value);
+      const compare = document.getElementById('char-compare').checked;
+      const common = {
+        ...preset,
+        expression: elCharExpr.value,
+        shirtPattern: document.getElementById('char-pattern').value,
+        accessory: document.getElementById('char-acc').value,
+        armPose: document.getElementById('char-pose').value,
+        walk: document.getElementById('char-walk').checked,
+        showSweat: document.getElementById('char-sweat').checked,
+        silhouette: document.getElementById('char-silhouette').checked,
+        helmetBeam: document.getElementById('char-acc').value === 'helmet',
+      };
+
+      // Fundo estúdio suave (ou escuro se estiver com capacete+lanterna)
+      const isDark = common.accessory === 'helmet' && !common.silhouette;
+      const grad = ctx.createLinearGradient(0, 0, 0, H);
+      if (isDark) {
+        grad.addColorStop(0, '#1C222D');
+        grad.addColorStop(1, '#2D3545');
+      } else {
+        grad.addColorStop(0, '#DCEAF4');
+        grad.addColorStop(0.74, '#F1F5F8');
+        grad.addColorStop(0.741, '#C5CCD6');
+        grad.addColorStop(1, '#AEB6C2');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      if (compare) {
+        // Demonstração lado a lado: 1.0x vs 0.15x na mesma cena!
+        drawCharacter(ctx, { ...common, x: W * 0.28, y: H * 0.78, scale: 1.35, t, timeScale: 1.0, walk: true, armPose: 'wave' });
+        drawCharacter(ctx, { ...common, x: W * 0.72, y: H * 0.78, scale: 1.35, t, timeScale: 0.15, walk: true, armPose: 'wave', seed: 9 });
+
+        drawBadge(ctx, W * 0.28, H * 0.22, 'timeScale: 1.00x (Normal)', '#4C8AD6');
+        drawBadge(ctx, W * 0.72, H * 0.22, 'timeScale: 0.15x (Câmera Lenta)', '#E24C3B');
+      } else {
+        drawCharacter(ctx, { ...common, x: W * 0.5, y: H * 0.78, scale: 1.85, t, timeScale: ts });
+        drawBadge(ctx, W * 0.5, H * 0.14, `${preset.id} • timeScale ${ts.toFixed(2)}x`, '#262930');
+      }
+    }
+
+    function renderScenesTab(t) {
+      const preset = document.getElementById('scene-preset').value;
+      const ts = Number(document.getElementById('scene-timescale').value);
+      const useDof = document.getElementById('fx-dof').checked;
+      const useSepia = document.getElementById('fx-sepia').checked;
+      const useRain = document.getElementById('fx-rain').checked;
+      const useConfetti = document.getElementById('fx-confetti').checked;
+      const useComic = document.getElementById('fx-comic').checked;
+
+      const drawMainBg = (targetCtx) => {
+        if (preset === 'splitStreet') {
+          drawStreetSide(targetCtx, W, H, t, { mode: 'split', timeScale: ts });
+        } else if (preset === 'nightStreet') {
+          drawStreetSide(targetCtx, W, H, t, { mode: 'night', timeScale: ts });
+          drawSoundWaves(targetCtx, W * 0.26, H * 0.54, t, { timeScale: ts });
+          drawSoundWaves(targetCtx, W * 0.74, H * 0.54, t + 0.5, { timeScale: ts });
+        } else if (preset === 'towerCutaway') {
+          const scrollY = ((t * ts * 95) % 500);
+          drawTowerCutaway(targetCtx, W, H, t, { timeScale: ts, scrollY });
+        } else if (preset === 'darkShaft') {
+          const ladderScrollY = t * ts * 80;
+          drawDarkCorridor(targetCtx, W, H, t, { mode: 'shaft', timeScale: ts, ladderScrollY, floorLabel: '70' });
+        } else if (preset === 'backlitWindow') {
+          drawDarkCorridor(targetCtx, W, H, t, { mode: 'windowBacklit', timeScale: ts });
+        }
+      };
+
+      if (preset === 'cloudImagination') {
+        drawCloudMask(ctx, W, H, t, (innerCtx) => {
+          innerCtx.fillStyle = '#262844';
+          innerCtx.fillRect(0, 0, W, H);
+          drawCharacter(innerCtx, { ...CHARACTER_PRESETS.bestFriend, x: W * 0.38, y: H * 0.72, scale: 1.25, t, timeScale: ts, armPose: 'crossed', expression: 'worried' });
+          drawCharacter(innerCtx, { ...CHARACTER_PRESETS.girl, x: W * 0.60, y: H * 0.75, scale: 1.2, t, timeScale: ts, armPose: 'crossed', expression: 'worried' });
+        }, { timeScale: ts });
+      } else if (preset === 'splitGrid') {
+        const colors = ['#C9543C', '#569E66', '#7A5EA8', '#4F77B8', '#98569C', '#435C8C'];
+        const sleeves = ['#5BA0E0', '#F2A3B8', '#58C48A', '#F2B441', '#48B5A3', '#E24C3B'];
+        const skins = ['#8B6244', '#F2C59B', '#C99268', '#F2C59B', '#8B6244', '#C99268'];
+        drawSplitGrid(ctx, W, H, {
+          cols: 2,
+          rows: 3,
+          cells: colors.map((doorColor, i) => (cellCtx, cw, ch) => {
+            drawDoorPanelCell(cellCtx, cw, ch, t, {
+              timeScale: ts,
+              doorColor,
+              sleeveColor: sleeves[i],
+              skinColor: skins[i],
+              turnStart: (i * 0.22) % 1.4,
+            });
+          }),
+        });
+      } else {
+        drawWithBlur(ctx, useDof ? 6 : 0, () => drawMainBg(ctx));
+
+        if (preset === 'splitStreet') {
+          drawDog(ctx, W * 0.76, H * 0.80, 1.0, t, { timeScale: ts });
+          drawCharacter(ctx, { ...CHARACTER_PRESETS.protagonist, x: W * 0.34, y: H * 0.84, scale: 1.15, t, timeScale: ts, showSweat: true });
+          drawStormCloud(ctx, W * 0.34, H * 0.44, 0.75);
+        } else if (preset === 'nightStreet') {
+          drawCharacter(ctx, { ...CHARACTER_PRESETS.protagonistStriped, x: W * 0.36, y: H * 0.84, scale: 1.12, t, timeScale: ts, armPose: 'wave' });
+          drawCharacter(ctx, { ...CHARACTER_PRESETS.girl, x: W * 0.66, y: H * 0.84, scale: 1.08, t, timeScale: ts, armPose: 'bothUp' });
+        } else if (preset === 'darkShaft') {
+          drawCharacter(ctx, { ...CHARACTER_PRESETS.protagonistMiner, x: W * 0.27, y: H * 0.75, scale: 1.05, t, timeScale: ts, armPose: 'bothUp', helmetBeam: true });
+        } else if (preset === 'backlitWindow') {
+          const floorY = H * 0.66;
+          const drawHeroSil = (c) => drawCharacter(c, { ...CHARACTER_PRESETS.protagonistMiner, x: W * 0.49, y: floorY, scale: 1.05, t, timeScale: ts, silhouette: true, silhouetteColor: '#4A5260' });
+          drawFloorReflection(ctx, W, H, floorY, drawHeroSil, { alpha: 0.38 });
+          drawHeroSil(ctx);
+        }
+      }
+
+      if (useRain) {
+        const splitOnly = preset === 'splitStreet';
+        drawRain(ctx, W, H, t, { timeScale: ts, xMax: splitOnly ? W * 0.5 : W, count: splitOnly ? 48 : 70 });
+      }
+      if (useConfetti) {
+        drawConfetti(ctx, W, H, t, { timeScale: ts });
+      }
+      if (useComic) {
+        drawZzz(ctx, W * 0.26, H * 0.42, t, { timeScale: ts });
+        drawQuestionMark(ctx, W * 0.5, H * 0.34, (t * ts) % 2.2);
+        drawOrbitStars(ctx, W * 0.74, H * 0.44, t, { timeScale: ts });
+      }
+      if (useSepia) {
+        applySepiaFlashback(ctx, W, H, t, { timeScale: ts });
+      }
+    }
+
+    function renderSubsTab(t) {
+      const loopT = state.subScrubbing ? t : (t % 8.2);
+      if (!state.subScrubbing) {
+        elSubScrub.value = loopT.toFixed(2);
+      }
+      document.getElementById('sub-time-val').textContent = `${loopT.toFixed(2)} s`;
+
+      drawStreetSide(ctx, W, H, loopT, { mode: 'split' });
+      drawCharacter(ctx, { ...CHARACTER_PRESETS.protagonist, x: W * 0.34, y: H * 0.85, scale: 1.25, t: loopT, showSweat: true });
+      drawRain(ctx, W, H, loopT, { xMax: W * 0.5, count: 48 });
+
+      renderSubtitles(ctx, W, H, loopT, SAMPLE_CUES, {
+        fontFamily: document.getElementById('sub-font').value,
+        fontSizeRatio: Number(document.getElementById('sub-size').value),
+        yRatio: Number(document.getElementById('sub-y').value),
+        subtlePop: document.getElementById('sub-pop').checked,
+      });
+    }
+
+    function renderCurvesTab(t) {
+      const meta = CURVE_CATALOG.find((c) => c.id === elCurveSelect.value) || CURVE_CATALOG[0];
+      const dur = Math.max(0.12, Number(elCurveDur.value));
+      const loop = document.getElementById('curve-loop').checked;
+      const pause = 0.75;
+
+      let elapsed = Math.max(0, t - state.curveStartT);
+      if (loop) {
+        elapsed = elapsed % (dur + pause);
+      }
+      const u = Math.min(1, elapsed / dur);
+      const { value, speed } = sampleCurve(meta.id, u);
+
+      // Shake opcional disparado pelos botões
+      let sh = { x: 0, y: 0, rot: 0 };
+      if (state.activeShake) {
+        const dtShake = t - state.shakeStartT;
+        if (dtShake >= 0 && dtShake < 2.0) {
+          sh = shakeDecay(dtShake, state.activeShake);
+        }
+      }
+
+      // Desenha demonstração viva no palco 9:16
+      const cam = new Camera2D();
+      cam.shakeX = sh.x;
+      cam.shakeY = sh.y;
+      cam.shakeRot = sh.rot;
+
+      const drawBaseScene = (targetCtx) => {
+        drawStreetSide(targetCtx, W, H, t, { mode: 'split' });
+        drawCharacter(targetCtx, { ...CHARACTER_PRESETS.protagonist, x: W * 0.38, y: H * 0.84, scale: 1.25, t });
+        drawDog(targetCtx, W * 0.72, H * 0.82, 1.0, t);
+      };
+
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+
+      if (meta.demoMode === 'zoomOut') {
+        cam.zoom = 2.05 - 1.05 * value;
+        cam.y = -85 * (1 - value);
+        cam.withLayer(ctx, W, H, 1.0, drawBaseScene);
+      } else if (meta.demoMode === 'zoomIn') {
+        cam.zoom = 1.0 + 0.24 * value;
+        cam.y = -40 * value;
+        cam.withLayer(ctx, W, H, 1.0, drawBaseScene);
+      } else if (meta.demoMode === 'panX') {
+        cam.zoom = 1.25;
+        cam.x = -110 + 220 * value;
+        cam.withLayer(ctx, W, H, 1.0, drawBaseScene);
+      } else if (meta.demoMode === 'whipX') {
+        // Whip-pan real entre cena Dia/Chuva e cena Noturna com directional blur!
+        offCtx.clearRect(0, 0, W, H);
+        const blurPx = Math.min(64, Math.abs(speed) * 14);
+        drawBaseScene(offCtx);
+        drawDirectionalBlur(ctx, offCanvas, -value * W + sh.x, sh.y, blurPx, 0, 9);
+
+        offCtx.clearRect(0, 0, W, H);
+        drawStreetSide(offCtx, W, H, t, { mode: 'night' });
+        drawCharacter(offCtx, { ...CHARACTER_PRESETS.protagonistStriped, x: W * 0.5, y: H * 0.84, scale: 1.25, t, armPose: 'wave' });
+        drawDirectionalBlur(ctx, offCanvas, (1 - value) * W + sh.x, sh.y, blurPx, 0, 9);
+      } else if (meta.demoMode === 'topDown') {
+        cam.zoom = 1.5 - 0.5 * value;
+        cam.rotation = -0.14 + 0.14 * value;
+        cam.withLayer(ctx, W, H, 1.0, drawBaseScene);
+      } else if (meta.demoMode === 'pop' || meta.demoMode === 'spring') {
+        cam.withLayer(ctx, W, H, 1.0, () => {
+          drawStreetSide(ctx, W, H, t, { mode: 'sunny' });
+          drawCharacter(ctx, { ...CHARACTER_PRESETS.protagonist, x: W * 0.5, y: H * 0.85, scale: 1.3 * Math.max(0.01, value), t, expression: 'happy' });
+          drawThoughtBubble(ctx, W * 0.68, H * 0.42, 190, 120, elapsed, (bc) => {
+            drawDog(bc, 0, 38, 0.9, t);
+          });
+        });
+      } else if (meta.demoMode === 'arm') {
+        cam.withLayer(ctx, W, H, 1.0, () => {
+          drawStreetSide(ctx, W, H, t, { mode: 'sunny' });
+          drawCharacter(ctx, {
+            ...CHARACTER_PRESETS.guard,
+            x: W * 0.5,
+            y: H * 0.85,
+            scale: 1.35,
+            t,
+            armPose: 'idle',
+            rightArmAngle: -2.4 * value,
+          });
+        });
+      } else if (meta.demoMode === 'whiteOut') {
+        const showSecond = u >= 0.375;
+        drawStreetSide(ctx, W, H, t, { mode: showSecond ? 'night' : 'sunny' });
+        drawCharacter(ctx, { ...(showSecond ? CHARACTER_PRESETS.bestFriend : CHARACTER_PRESETS.protagonist), x: W * 0.5, y: H * 0.84, scale: 1.25, t });
+        ctx.fillStyle = `rgba(255,255,255,${Math.max(0, value).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      } else if (meta.demoMode === 'flash') {
+        drawStreetSide(ctx, W, H, t, { mode: 'split' });
+        drawRain(ctx, W, H, t, { xMax: W * 0.5, count: 55 });
+        drawCharacter(ctx, { ...CHARACTER_PRESETS.protagonist, x: W * 0.38, y: H * 0.84, scale: 1.25, t, expression: 'shocked' });
+        ctx.fillStyle = `rgba(255,252,232,${Math.max(0, value * 0.88).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        drawBaseScene(ctx);
+        renderSubtitles(ctx, W, H, u < 0.5 ? 0.35 : 0.75, SAMPLE_CUES);
+      }
+      ctx.restore();
+
+      // Desenha gráficos Value Graph e Speed Graph na sidebar
+      drawCurveGraphs(meta.id, u, value, speed);
+    }
+
+    function drawCurveGraphs(curveId, currentU, currentVal, currentSpd) {
+      const valCanvas = document.getElementById('graph-value');
+      const spdCanvas = document.getElementById('graph-speed');
+      const vCtx = valCanvas.getContext('2d');
+      const sCtx = spdCanvas.getContext('2d');
+
+      const samples = 100;
+      const vals = [];
+      const spds = [];
+      let maxAbsSpd = 1.6;
+      for (let i = 0; i <= samples; i++) {
+        const u = i / samples;
+        const r = sampleCurve(curveId, u);
+        vals.push(r.value);
+        spds.push(Math.abs(r.speed));
+        if (Math.abs(r.speed) > maxAbsSpd) maxAbsSpd = Math.abs(r.speed);
+      }
+
+      // Value Graph
+      plotGraph(vCtx, valCanvas.width, valCanvas.height, vals, {
+        minY: -0.15,
+        maxY: 1.25,
+        refOne: true,
+        stroke: '#4C8AD6',
+        fill: 'rgba(76, 138, 214, 0.16)',
+        currentU,
+        currentY: currentVal,
+      });
+
+      // Speed Graph
+      plotGraph(sCtx, spdCanvas.width, spdCanvas.height, spds, {
+        minY: 0,
+        maxY: maxAbsSpd * 1.12,
+        refOne: false,
+        stroke: '#F5CC38',
+        fill: 'rgba(245, 204, 56, 0.20)',
+        currentU,
+        currentY: Math.abs(currentSpd),
+      });
+
+      document.getElementById('m-u').textContent = currentU.toFixed(2);
+      document.getElementById('m-val').textContent = currentVal.toFixed(2);
+      document.getElementById('m-spd').textContent = `${Math.abs(currentSpd).toFixed(2)}x`;
+    }
+
+    function plotGraph(g, w, h, data, { minY, maxY, refOne, stroke, fill, currentU, currentY }) {
+      const pad = 12;
+      const pw = w - pad * 2;
+      const ph = h - pad * 2;
+      const mapX = (u) => pad + u * pw;
+      const mapY = (v) => pad + ph - ((v - minY) / (maxY - minY)) * ph;
+
+      g.clearRect(0, 0, w, h);
+      // Grid
+      g.strokeStyle = 'rgba(255,255,255,0.07)';
+      g.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const gx = pad + (i / 4) * pw;
+        g.beginPath(); g.moveTo(gx, pad); g.lineTo(gx, h - pad); g.stroke();
+      }
+      if (refOne) {
+        g.strokeStyle = 'rgba(255,255,255,0.18)';
+        g.setLineDash([4, 4]);
+        g.beginPath(); g.moveTo(pad, mapY(1)); g.lineTo(w - pad, mapY(1)); g.stroke();
+        g.beginPath(); g.moveTo(pad, mapY(0)); g.lineTo(w - pad, mapY(0)); g.stroke();
+        g.setLineDash([]);
+      }
+
+      // Área preenchida
+      g.beginPath();
+      g.moveTo(mapX(0), mapY(0));
+      for (let i = 0; i < data.length; i++) {
+        g.lineTo(mapX(i / (data.length - 1)), mapY(data[i]));
+      }
+      g.lineTo(mapX(1), mapY(0));
+      g.closePath();
+      g.fillStyle = fill;
+      g.fill();
+
+      // Curva principal
+      g.beginPath();
+      for (let i = 0; i < data.length; i++) {
+        const px = mapX(i / (data.length - 1));
+        const py = mapY(data[i]);
+        if (i === 0) g.moveTo(px, py);
+        else g.lineTo(px, py);
+      }
+      g.strokeStyle = stroke;
+      g.lineWidth = 2.6;
+      g.stroke();
+
+      // Cursor atual
+      const cx = mapX(currentU);
+      const cy = mapY(currentY);
+      g.strokeStyle = 'rgba(255,255,255,0.35)';
+      g.lineWidth = 1;
+      g.beginPath(); g.moveTo(cx, pad); g.lineTo(cx, h - pad); g.stroke();
+      g.beginPath();
+      g.arc(cx, cy, 4.5, 0, Math.PI * 2);
+      g.fillStyle = '#FFFFFF';
+      g.fill();
+      g.strokeStyle = stroke;
+      g.lineWidth = 2;
+      g.stroke();
+    }
+
+    function drawBadge(targetCtx, x, y, text, bg) {
+      targetCtx.save();
+      targetCtx.font = '700 20px system-ui, sans-serif';
+      const w = targetCtx.measureText(text).width + 28;
+      targetCtx.fillStyle = bg;
+      targetCtx.beginPath();
+      targetCtx.roundRect(x - w * 0.5, y - 20, w, 40, 20);
+      targetCtx.fill();
+      targetCtx.fillStyle = '#FFFFFF';
+      targetCtx.textAlign = 'center';
+      targetCtx.textBaseline = 'middle';
+      targetCtx.fillText(text, x, y + 1);
+      targetCtx.restore();
+    }
+
+    // Loop principal de preview (60 fps)
+    const hudTime = document.getElementById('hud-time');
+    function tick(now) {
+      const dt = Math.min(0.05, (now - state.lastFrame) / 1000);
+      state.lastFrame = now;
+      if (state.playing && !state.subScrubbing) {
+        state.t += dt;
+      }
+      hudTime.textContent = `${state.t.toFixed(2)}s`;
+
+      if (state.activeTab === 'chars') renderCharsTab(state.t);
+      else if (state.activeTab === 'scenes') renderScenesTab(state.t);
+      else if (state.activeTab === 'subs') renderSubsTab(state.t);
+      else renderCurvesTab(state.t);
+
+      requestAnimationFrame(tick);
+    }
+
+    Promise.all([
+      document.fonts.load('800 48px "Montserrat"'),
+      document.fonts.load('700 48px "Fredoka"'),
+      document.fonts.ready,
+    ]).then(() => {
+      state.lastFrame = performance.now();
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>

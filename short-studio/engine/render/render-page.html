@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Short Studio — Render Page Determinística</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('../../library/fonts/Montserrat-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Fredoka';
+      src: url('../../library/fonts/Fredoka-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+    }
+    #render-canvas {
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="render-canvas"></canvas>
+
+  <script type="module">
+    import { Timeline } from '../core/timeline.js';
+    import { SceneRunner } from '../core/scene-runner.js';
+    import { buildSubtitleCues, renderSubtitles } from '../core/subtitles.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const projectSlug = params.get('project') || '';
+    const customModule = params.get('module') || '';
+    const physW = Math.max(16, Number(params.get('width') || 1080));
+    const physH = Math.max(16, Number(params.get('height') || 1920));
+    const fps = Math.max(1, Number(params.get('fps') || 30));
+
+    const canvas = document.getElementById('render-canvas');
+    canvas.width = physW;
+    canvas.height = physH;
+    canvas.style.width = `${physW}px`;
+    canvas.style.height = `${physH}px`;
+    const ctx = canvas.getContext('2d', { alpha: false });
+
+    let storyboard = null;
+    let sceneRunner = null;
+    let timeline = null;
+    let cues = [];
+    let logicalW = 720;
+    let logicalH = 1280;
+
+    async function loadTimestamps(slug) {
+      if (!slug) return { duration: 0, words: [], cues: [] };
+      try {
+        const res = await fetch(`../../projects/${encodeURIComponent(slug)}/audio/timestamps.json`, { cache: 'no-store' });
+        if (!res.ok) return { duration: 0, words: [], cues: [] };
+        const data = await res.json();
+        const words = Array.isArray(data) ? data : (data.words || []);
+        const parsedCues = data.cues && data.cues.length > 0 ? data.cues : buildSubtitleCues(words);
+        return {
+          duration: Number(data.duration || (words.length ? words[words.length - 1].end : 0)),
+          words,
+          cues: parsedCues,
+        };
+      } catch {
+        return { duration: 0, words: [], cues: [] };
+      }
+    }
+
+    async function init() {
+      // 1. Garante fontes offline carregadas antes do frame 0
+      await Promise.all([
+        document.fonts.load('800 64px "Montserrat"'),
+        document.fonts.load('700 64px "Fredoka"'),
+        document.fonts.ready,
+      ]);
+
+      // 2. Carrega timestamps do projeto (se existirem)
+      const tsData = await loadTimestamps(projectSlug);
+
+      // 3. Importa o storyboard.js do projeto (ou módulo explícito)
+      const moduleUrl = customModule
+        ? `../../${customModule.replace(/^\/+/, '')}`
+        : `../../projects/${encodeURIComponent(projectSlug)}/storyboard.js`;
+
+      const mod = await import(moduleUrl);
+
+      // Suporta tanto export function createStoryboard(...) quanto export default { ... }
+      if (typeof mod.createStoryboard === 'function') {
+        storyboard = await mod.createStoryboard({
+          width: logicalW,
+          height: logicalH,
+          physicalWidth: physW,
+          physicalHeight: physH,
+          fps,
+          timestamps: tsData,
+          words: tsData.words,
+          cues: tsData.cues,
+        });
+      } else {
+        storyboard = mod.default || mod;
+      }
+
+      if (!storyboard) {
+        throw new Error(`Storyboard inválido em ${moduleUrl}`);
+      }
+
+      logicalW = Number(storyboard.logicalWidth || 720);
+      logicalH = Number(storyboard.logicalHeight || 1280);
+
+      const finalDuration = Number(storyboard.duration || tsData.duration || 5);
+      const finalFps = Number(storyboard.fps || fps);
+      timeline = new Timeline({
+        fps: finalFps,
+        duration: finalDuration,
+        words: storyboard.words || tsData.words || [],
+      });
+
+      if (storyboard.cues) {
+        cues = storyboard.cues;
+      } else if (storyboard.words) {
+        cues = buildSubtitleCues(storyboard.words);
+      } else {
+        cues = tsData.cues || [];
+      }
+
+      if (Array.isArray(storyboard.scenes) && storyboard.scenes.length > 0) {
+        sceneRunner = new SceneRunner(logicalW, logicalH, storyboard.scenes);
+      }
+
+      return {
+        duration: finalDuration,
+        fps: finalFps,
+        totalFrames: timeline.totalFrames,
+        logicalWidth: logicalW,
+        logicalHeight: logicalH,
+        physicalWidth: physW,
+        physicalHeight: physH,
+        scenes: Array.isArray(storyboard.scenes)
+          ? storyboard.scenes.map((s) => ({
+              id: s.id || '',
+              label: s.label || s.id || '',
+              start: Number(s.start || 0),
+              end: Number(s.end || 0),
+              framing: s.framing || null,
+              transitionIn: s.transitionIn?.type || 'hardCut',
+            }))
+          : [],
+      };
+    }
+
+    /**
+     * Renderiza exatamente o frame `frameIndex` de forma 100% determinística.
+     */
+    window.__renderFrame = function renderFrame(frameIndex) {
+      const t = timeline.frameToTime(frameIndex);
+      const scaleX = physW / logicalW;
+      const scaleY = physH / logicalH;
+
+      ctx.save();
+      ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+      ctx.clearRect(0, 0, logicalW, logicalH);
+
+      const state = {
+        frame: frameIndex,
+        t,
+        fps: timeline.fps,
+        duration: timeline.duration,
+        width: logicalW,
+        height: logicalH,
+        timeline,
+        cues,
+      };
+
+      if (typeof storyboard.renderFrame === 'function') {
+        storyboard.renderFrame(ctx, state);
+      } else if (sceneRunner) {
+        sceneRunner.render(ctx, t, state);
+      }
+
+      const autoSubs = storyboard.autoSubtitles !== false && storyboard.disableSubtitles !== true;
+      if (autoSubs && cues.length > 0) {
+        renderSubtitles(ctx, logicalW, logicalH, t, cues, storyboard.subtitleStyle || {});
+      }
+
+      ctx.restore();
+      return t;
+    };
+
+    window.__readyPromise = init();
+  </script>
+</body>
+</html>

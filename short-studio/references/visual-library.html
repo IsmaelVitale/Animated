@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short Studio 2D — Biblioteca Visual &amp; Cérebro Local</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('../library/fonts/Montserrat-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Fredoka';
+      src: url('../library/fonts/Fredoka-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #0d1017;
+      --panel: #151a24;
+      --panel-2: #1c2331;
+      --border: #2a3345;
+      --text: #eef2f8;
+      --muted: #98a4bc;
+      --accent: #f5cc38;
+      --accent-2: #5294e2;
+      --ok: #5bc27f;
+      --warn: #e57a54;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 21, 30, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 0.3px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(245, 204, 56, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(245, 204, 56, 0.35);
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #42506d; }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #10131b;
+      border-color: var(--accent);
+    }
+
+    #corsBanner {
+      display: none;
+      background: rgba(229, 122, 84, 0.14);
+      border-bottom: 1px solid rgba(229, 122, 84, 0.45);
+      color: #ffd3c4;
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin: 2px 0 0;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .stat-card h3 { margin: 0 0 6px; font-size: 14px; color: var(--text); }
+    .stat-card p { margin: 3px 0; font-size: 12px; color: var(--muted); }
+    .stat-card strong { color: var(--accent); }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .chip {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .grid-benchmarks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .grid-sheets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .grid-cuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .media-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .media-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #090b10;
+    }
+    .media-meta {
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+    .media-meta strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .media-meta span { color: var(--muted); line-height: 1.35; display: block; }
+
+    /* Layout interativo 2 colunas para abas Canvas ao vivo */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .controls-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field label span { color: var(--accent); }
+    select, input[type="range"], input[type="text"] {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    input[type="range"] { padding: 4px 0; border: none; background: transparent; }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .stage-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .stage-canvas {
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #0a0c12;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+      max-width: 100%;
+      height: auto;
+    }
+    .graph-canvas {
+      width: 100%;
+      max-width: 720px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0c1018;
+    }
+
+    .framing-cards {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+    .framing-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 11.5px;
+    }
+    .framing-card strong { color: var(--accent); display: block; margin-bottom: 2px; }
+    .framing-card span { color: var(--muted); }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 8, 13, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    #lightboxCap {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--accent);
+      text-align: center;
+      max-width: 820px;
+    }
+    #lightboxClose {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Short Studio 2D — Biblioteca Visual</h1>
+      <span class="pill">Cérebro Local + Vídeos-Raiz</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="refs">1. Vídeos-Raiz (ex 1 / ex 2 / ex 3)</button>
+      <button class="tab-btn" data-tab="chars">2. Personagens &amp; Poses (Ao Vivo)</button>
+      <button class="tab-btn" data-tab="scenes">3. Cenários, Props &amp; Insertos</button>
+      <button class="tab-btn" data-tab="camera">4. Câmera, Speed Graph &amp; Legendas</button>
+    </nav>
+  </header>
+
+  <div id="corsBanner">
+    <strong>Modo arquivo local detectado (<code>file:///</code>):</strong> as galerias dos vídeos-raiz (Aba 1) funcionam normalmente,
+    mas os navegadores bloqueiam módulos ES (<code>import</code>) das abas de Canvas ao vivo em <code>file:///</code>.
+    Para ativar o Canvas interativo nas Abas 2, 3 e 4, abra com duplo clique em <strong><code>abrir-biblioteca.bat</code></strong>
+    (ou acesse <code>http://127.0.0.1:4173/references/visual-library.html</code>).
+  </div>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- ABA 1: VÍDEOS-RAIZ (BENCHMARKS + CORTES REAIS + FOLHAS DENSAS 2FPS) -->
+    <!-- =================================================================== -->
+    <section id="pane-refs" class="pane active">
+      <div class="section-title">
+        <div>
+          <h2>8 Benchmarks Permanentes (Régua Mínima de Qualidade)</h2>
+          <p class="section-sub">Regra Anti-Degradação: sempre comparar novos projetos contra os vídeos-raiz originais de C:\Animated\Exemplos\.</p>
+        </div>
+      </div>
+      <div id="benchmarksGrid" class="grid-benchmarks"></div>
+
+      <div class="section-title">
+        <div>
+          <h2>Banco Denso dos 3 Vídeos-Raiz (Cortes Reais <code>scene&gt;0.15</code> + <code>2 fps</code>)</h2>
+          <p class="section-sub" id="manifestInfo">Carregando manifesto de referências...</p>
+        </div>
+      </div>
+      <div id="videoStatsRow" class="stats-row"></div>
+
+      <div class="filter-bar">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Vídeo:</span>
+        <button class="chip active" data-vid="all">Todos (ex 1 + ex 2 + ex 3)</button>
+        <button class="chip" data-vid="ex1">ex 1.mp4</button>
+        <button class="chip" data-vid="ex2">ex 2.mp4</button>
+        <button class="chip" data-vid="ex3">ex 3.mp4</button>
+        <span style="width:12px;"></span>
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Visualização:</span>
+        <button class="chip active" data-mode="cutSheets">Folhas de Cortes Reais</button>
+        <button class="chip" data-mode="denseSheets">Folhas Densas (2 fps)</button>
+        <button class="chip" data-mode="cuts">Quadros Individuais de Corte</button>
+      </div>
+
+      <div id="refGallery" class="grid-sheets"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: PERSONAGENS & POSES (CANVAS AO VIVO)                         -->
+    <!-- =================================================================== -->
+    <section id="pane-chars" class="pane">
+      <div class="studio-grid">
+        <div class="controls-box">
+          <div class="field">
+            <label>Modo de Demonstração</label>
+            <select id="charDemoMode">
+              <option value="rig">Rig Paramétrico (core-cast.js)</option>
+              <option value="seated">Encenação: Seu Antônio Sentado 3/4 (Cadeira Real)</option>
+              <option value="standup">Encenação: Seu Antônio Levantando (Progressão 3/4)</option>
+              <option value="encounter">Encenação: Reencontro Frente a Frente (Perfil 3/4)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Personagem (Preset)</label>
+            <select id="charPreset"></select>
+          </div>
+          <div class="field">
+            <label>Expressão Facial</label>
+            <select id="charExpr"></select>
+          </div>
+          <div class="field">
+            <label>Ângulo / Encenação</label>
+            <select id="charView">
+              <option value="threeQuarter">3/4 (Perfil Direcionado — Padrão Dramático)</option>
+              <option value="front">Frontal Clássico</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Pose de Braços</label>
+            <select id="charArm">
+              <option value="idle">Idle (Natural)</option>
+              <option value="shadeEyes">Protegendo Olhos do Sol (shadeEyes)</option>
+              <option value="handOnChest">Mão no Peito Emocionado (handOnChest)</option>
+              <option value="wave">Aceno (wave)</option>
+              <option value="bothUp">Braços Erguidos (bothUp)</option>
+              <option value="crossed">Braços Cruzados (crossed)</option>
+              <option value="pointUp">Apontando (pointUp)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Escala de Tempo (<code>timeScale</code>) <span id="charTsVal">1.00x</span></label>
+            <input id="charTs" type="range" min="0.05" max="2.0" step="0.05" value="1.0" />
+          </div>
+          <div class="field">
+            <label>Progresso de Ação / Esforço <span id="charProgVal">50%</span></label>
+            <input id="charProg" type="range" min="0" max="1" step="0.02" value="0.5" />
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="charWalk" /> Caminhando</label>
+            <label class="toggle-item"><input type="checkbox" id="charBaby" /> Segurando Bebê</label>
+            <label class="toggle-item"><input type="checkbox" id="charTears" /> Lágrimas</label>
+            <label class="toggle-item"><input type="checkbox" id="charSweat" /> Gota de Suor</label>
+            <label class="toggle-item"><input type="checkbox" id="charClose" /> Close-Up DoF</label>
+            <label class="toggle-item"><input type="checkbox" id="charSil" /> Silhueta Contraluz</label>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <canvas id="charCanvas" class="stage-canvas" width="405" height="720"></canvas>
+          <div class="section-sub">Proporção 9:16 real (escala lógica 720×1280) — contorno #262930, respiração contínua, piscada assimétrica e suporte à Protagonista Oficial <code>cidadao2050</code>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: CENÁRIOS, PROPS & INSERTOS DEDICADOS (CANVAS AO VIVO)        -->
+    <!-- =================================================================== -->
+    <section id="pane-scenes" class="pane">
+      <div class="studio-grid">
+        <div class="controls-box">
+          <div class="field">
+            <label>Cenário / Inserto Dedicado da Biblioteca</label>
+            <select id="sceneSelect">
+              <optgroup label="Cenários Modulares (library/environments/)">
+                <option value="streetModern">Rua das Palmeiras Moderna (24 anos depois — Sol Limpo)</option>
+                <option value="streetSplit">Rua Lateral Dividida (Chuva vs. Sol — ex 1)</option>
+                <option value="streetNight">Rua Lateral Noturna (Estrelas &amp; Postes — ex 2)</option>
+                <option value="topDownNormal">Vista Aérea Top-Down (Sol 1x vs. Sombra 0.5x)</option>
+                <option value="topDownTimelapse">Vista Aérea Top-Down TIMELAPSE (Rastros Reais)</option>
+                <option value="interior">Sala Interna (Papel Listrado, Janela &amp; Mesa)</option>
+                <option value="tower">Prédio Cutaway Multi-Andar (ex 3)</option>
+                <option value="shaft">Poço Industrial Escuro + Escada &amp; Sirene (ex 3)</option>
+                <option value="backlit">Janela Panorâmica Contraluz + Reflexo (ex 3)</option>
+                <option value="c2050Root">Cidadão 2050: Casa 1 — Torre-Raiz Cutaway (Dia/Noite)</option>
+                <option value="c2050Sub">Cidadão 2050: Casa 2 — Colônia Submersa + Baleia</option>
+                <option value="c2050Mars">Cidadão 2050: Casa 3 — Cúpula de Marte + LAR</option>
+                <option value="c2050Orbit">Cidadão 2050: Casa 4 — Estação Orbital + Hologramas</option>
+                <option value="c2050Grid">Cidadão 2050: Grade 2×2 das 4 Casas</option>
+                <option value="ceGarage">Contador de Encontros: Garagem Noturna (night-garage.js)</option>
+                <option value="ceKitchen">Contador de Encontros: Cozinha Casa 118 (kitchen-terror.js)</option>
+                <option value="ceBackyard">Contador de Encontros: Quintal &amp; Portão (backyard-gate.js)</option>
+              </optgroup>
+              <optgroup label="Insertos Cinematográficos Dedicados (cinematic-inserts.js)">
+                <option value="insShoeStep">Inserto: Sapato de Perfil Cruzando Sombra -> Sol</option>
+                <option value="insWatch">Inserto: Relógio de Pulso Diagonal (0.48x -> 0.015x)</option>
+                <option value="insClockTower">Inserto: Torre Arquitetônica Real do Relógio (Disparando)</option>
+                <option value="insHands">Inserto: Mãos Enrugadas Tremendo no Alumínio</option>
+                <option value="insUltrasound">Inserto: Foto do Ultrassom Caindo na Cadeira Listrada</option>
+              </optgroup>
+              <optgroup label="Props &amp; Timelapse FX (story-props / timelapse-fx / core-props)">
+                <option value="propGallery">Vitrine de Props (Cadeira, Placa, Ultrassom, Sol Limpo)</option>
+                <option value="propTree">Árvore Ciclando Estações + Calendários Voando</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label>Velocidade de Simulação (<code>timeScale</code>) <span id="sceneTsVal">1.00x</span></label>
+            <input id="sceneTs" type="range" min="0.05" max="4.0" step="0.05" value="1.0" />
+          </div>
+          <div class="field">
+            <label>Desfoque de Fundo DoF (<code>bgBlurPx</code>) <span id="sceneBlurVal">0 px</span></label>
+            <input id="sceneBlur" type="range" min="0" max="14" step="1" value="0" />
+          </div>
+          <div class="field">
+            <label>Progresso Interativo (Passo / Queda / Scroll) <span id="sceneProgVal">50%</span></label>
+            <input id="sceneProg" type="range" min="0" max="1" step="0.02" value="0.5" />
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="sceneLife" checked /> Vida Secundária</label>
+            <label class="toggle-item"><input type="checkbox" id="sceneRays" /> Raios Solares</label>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <canvas id="sceneCanvas" class="stage-canvas" width="405" height="720"></canvas>
+          <div class="section-sub" id="sceneDesc">Todos os módulos abaixo são reutilizáveis diretamente em qualquer novo storyboard.js.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: CÂMERA, SPEED GRAPH & LEGENDAS (CANVAS AO VIVO)              -->
+    <!-- =================================================================== -->
+    <section id="pane-camera" class="pane">
+      <div class="studio-grid">
+        <div class="controls-box">
+          <div class="field">
+            <label>Curva do Catálogo (<code>engine/core/easing.js</code>)</label>
+            <select id="curveSelect"></select>
+          </div>
+          <div class="field">
+            <label>Duração do Ciclo <span id="curveDurVal">1.4 s</span></label>
+            <input id="curveDur" type="range" min="0.3" max="3.0" step="0.1" value="1.4" />
+          </div>
+          <div class="field">
+            <label>Prévia de Legenda Karaokê (Normal vs. Fala entre Aspas)</label>
+            <select id="subMode">
+              <option value="narrator">Narrador Padrão (Destaque Amarelo #F5CC38)</option>
+              <option value="quote">Fala de Personagem entre Aspas ("Espera... Vô?")</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Enquadramentos Obrigatórios (Alternar a cada cena)</label>
+            <p class="section-sub" style="line-height:1.45;">
+              Regra Anti-Estática: máx. <strong>4 frames</strong> parados, beat visual a cada <strong>1–2 s</strong>,
+              antecipação de reação <strong>0–3 frames</strong> antes da palavra-chave (<code>anticipateTime</code>) e
+              overscan seguro contra bordas pretas em <code>roll</code>/<code>shake</code>/<code>DoF</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <canvas id="graphCanvas" class="graph-canvas" width="720" height="360"></canvas>
+          <canvas id="subCanvas" class="graph-canvas" width="720" height="170"></canvas>
+          <div id="framingCards" class="framing-cards"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox">
+    <button id="lightboxClose">Fechar (Esc)</button>
+    <img id="lightboxImg" src="" alt="Visualização ampliada" />
+    <div id="lightboxCap"></div>
+  </div>
+
+  <!-- Manifesto gerado pelo build-reference-bank.mjs (funciona inclusive em file:///) -->
+  <script src="source_frames/manifest.js"></script>
+
+  <!-- Script 1: Navegação, Lightbox e Galeria dos Vídeos-Raiz (100% compatível com file:///) -->
+  <script>
+    (function () {
+      const BENCHMARKS = [
+        { file: 'benchmarks/01_plano_aberto_povoado.png', title: '01. Plano Aberto Povoado', note: 'ex 1 — Fachadas detalhadas, cerca, textura de grama, prop em destaque e vida secundária.' },
+        { file: 'benchmarks/02_closeup_dof.png', title: '02. Close-up Real + DoF', note: 'ex 1 — Rosto/ombros nítidos, fundo desfocado, luz de poste e legenda limpa.' },
+        { file: 'benchmarks/03_topdown_denso.png', title: '03. Vista Aérea Top-Down', note: 'ex 1 — Rua populada vista de cima com linha de contraste nítida.' },
+        { file: 'benchmarks/04_cutaway_props.png', title: '04. Interior Cutaway Rico', note: 'ex 3 — Múltiplos andares com móveis, janelas, quadros e textura de parede.' },
+        { file: 'benchmarks/05_iluminacao_lanterna.png', title: '05. Escuro + Lanterna', note: 'ex 3 — Ambiente industrial escuro recortado por feixe direcional.' },
+        { file: 'benchmarks/06_contraluz_reflexo.png', title: '06. Contraluz + Reflexo', note: 'ex 3 — Silhueta limpa diante da grade + reflexo espelhado no piso.' },
+        { file: 'benchmarks/07_inserto_contexto.png', title: '07. Inserto com Contexto', note: 'ex 3 — Objeto detalhado sobre superfície real, nunca solto no vazio.' },
+        { file: 'benchmarks/08_reacao_nuvem_hq.png', title: '08. Reação + Moldura HQ', note: 'ex 2 — Expressividade, sofá/TV e moldura nuvem diferenciando imaginação.' },
+      ];
+
+      if (window.location.protocol === 'file:') {
+        document.getElementById('corsBanner').style.display = 'block';
+      }
+
+      // Tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panes = {
+        refs: document.getElementById('pane-refs'),
+        chars: document.getElementById('pane-chars'),
+        scenes: document.getElementById('pane-scenes'),
+        camera: document.getElementById('pane-camera'),
+      };
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          Object.values(panes).forEach((p) => p.classList.remove('active'));
+          panes[btn.dataset.tab].classList.add('active');
+        });
+      });
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbCap = document.getElementById('lightboxCap');
+      function openLightbox(src, caption) {
+        lbImg.src = src;
+        lbCap.textContent = caption;
+        lb.classList.add('open');
+      }
+      document.getElementById('lightboxClose').addEventListener('click', () => lb.classList.remove('open'));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+      // Benchmarks
+      const bGrid = document.getElementById('benchmarksGrid');
+      BENCHMARKS.forEach((b) => {
+        const card = document.createElement('div');
+        card.className = 'media-card';
+        card.innerHTML = `<img src="${b.file}" loading="lazy" alt="${b.title}" /><div class="media-meta"><strong>${b.title}</strong><span>${b.note}</span></div>`;
+        card.addEventListener('click', () => openLightbox(b.file, `${b.title} — ${b.note}`));
+        bGrid.appendChild(card);
+      });
+
+      // Manifesto denso
+      const manifest = window.__SHORT_STUDIO_REF_MANIFEST__;
+      const infoEl = document.getElementById('manifestInfo');
+      const statsRow = document.getElementById('videoStatsRow');
+      const gallery = document.getElementById('refGallery');
+
+      if (!manifest || !Array.isArray(manifest.videos)) {
+        infoEl.textContent = 'Manifesto não encontrado. Execute: node tools/build-reference-bank.mjs';
+        return;
+      }
+
+      infoEl.textContent =
+        `Origem: ${manifest.sourceDir} | Amostragem densa: ${manifest.settings.denseFps} fps | ` +
+        `Sensibilidade de corte: scene > ${manifest.settings.sceneThreshold}`;
+
+      manifest.videos.forEach((v) => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.innerHTML = `
+          <h3>${v.title} (<code>${v.filename}</code>)</h3>
+          <p>Duração: <strong>${v.meta.duration}s</strong> (${v.meta.width}×${v.meta.height} @ ${v.meta.fps} fps)</p>
+          <p>Cortes reais detectados: <strong>${v.stats.cutsCount}</strong> (média <strong>${v.stats.avgCutSec}s</strong>) • ${v.cutSheets.length} folhas</p>
+          <p>Frames densos (${manifest.settings.denseFps} fps): <strong>${v.stats.denseCount}</strong> • ${v.denseSheets.length} folhas</p>
+        `;
+        statsRow.appendChild(card);
+      });
+
+      let activeVid = 'all';
+      let activeMode = 'cutSheets';
+
+      function renderRefGallery() {
+        gallery.innerHTML = '';
+        gallery.className = activeMode === 'cuts' ? 'grid-cuts' : 'grid-sheets';
+        const vids = activeVid === 'all' ? manifest.videos : manifest.videos.filter((v) => v.id === activeVid);
+
+        vids.forEach((v) => {
+          if (activeMode === 'cutSheets') {
+            v.cutSheets.forEach((sh, i) => {
+              const card = document.createElement('div');
+              card.className = 'media-card';
+              const cap = `${v.filename} — Cortes Reais Folha ${i + 1}/${v.cutSheets.length} (${sh.framesInSheet} quadros)`;
+              card.innerHTML = `<img src="${sh.file}" loading="lazy" alt="${cap}" /><div class="media-meta"><strong>${v.id.toUpperCase()} • Cortes #${i + 1}</strong><span>${sh.framesInSheet} cortes reais (grade ${sh.cols}×${sh.rows})</span></div>`;
+              card.addEventListener('click', () => openLightbox(sh.file, cap));
+              gallery.appendChild(card);
+            });
+          } else if (activeMode === 'denseSheets') {
+            v.denseSheets.forEach((sh, i) => {
+              const card = document.createElement('div');
+              card.className = 'media-card';
+              const cap = `${v.filename} — Amostragem Densa 2 fps Folha ${i + 1}/${v.denseSheets.length} (${sh.framesInSheet} quadros)`;
+              card.innerHTML = `<img src="${sh.file}" loading="lazy" alt="${cap}" /><div class="media-meta"><strong>${v.id.toUpperCase()} • Denso 2fps #${i + 1}</strong><span>${sh.framesInSheet} frames contínuos (grade ${sh.cols}×${sh.rows})</span></div>`;
+              card.addEventListener('click', () => openLightbox(sh.file, cap));
+              gallery.appendChild(card);
+            });
+          } else {
+            v.cuts.forEach((c) => {
+              const card = document.createElement('div');
+              card.className = 'media-card';
+              const cap = `${v.filename} • Corte #${c.index} em ${c.timeSec.toFixed(2)}s`;
+              card.innerHTML = `<img src="${c.file}" loading="lazy" alt="${cap}" /><div class="media-meta"><strong>${v.id.toUpperCase()} #${c.index}</strong><span>${c.timeSec.toFixed(2)} s</span></div>`;
+              card.addEventListener('click', () => openLightbox(c.file, cap));
+              gallery.appendChild(card);
+            });
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-vid]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-vid]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeVid = b.dataset.vid;
+          renderRefGallery();
+        });
+      });
+      document.querySelectorAll('[data-mode]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-mode]').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          activeMode = b.dataset.mode;
+          renderRefGallery();
+        });
+      });
+
+      renderRefGallery();
+    })();
+  </script>
+
+  <!-- Script 2: Módulos ES ao Vivo da engine/ e library/ (Abas 2, 3 e 4) -->
+  <script type="module">
+    import { EASING, sampleCurve } from '../engine/core/easing.js';
+    import { SHOT_FRAMINGS, Camera2D } from '../engine/core/camera2d.js';
+    import { composeThreeLayers, drawSecondaryLife } from '../engine/core/composition.js';
+    import { renderSubtitles } from '../engine/core/subtitles.js';
+    import { drawSunRays } from '../engine/postfx/masks-and-lights.js';
+    import { drawCharacter } from '../library/characters/rig-base.js';
+    import { EXPRESSIONS } from '../library/characters/expressions.js';
+    import { CHARACTER_PRESETS } from '../library/characters/presets/core-cast.js';
+    import { drawStreetSide } from '../library/environments/street-side.js';
+    import { drawStreetTopDown } from '../library/environments/street-topdown.js';
+    import { drawStreetModern } from '../library/environments/street-modern.js';
+    import { drawInteriorRoom } from '../library/environments/interior-room.js';
+    import { drawTowerCutaway } from '../library/environments/tower-cutaway.js';
+    import { drawDarkCorridor } from '../library/environments/dark-corridor.js';
+    import {
+      drawRootTowerCutaway,
+      drawSubmergedColony,
+      drawMarsDomeVillage,
+      drawOrbitalStation,
+      drawChoiceGrid2050,
+    } from '../library/environments/future-houses-2050.js';
+    import { drawNightGarage } from '../library/environments/night-garage.js';
+    import { drawKitchenTerror } from '../library/environments/kitchen-terror.js';
+    import { drawBackyardGate } from '../library/environments/backyard-gate.js';
+    import { drawCinematicSun, drawCoolSun } from '../library/props/core-props.js';
+    import { drawBeachChair, drawShadowRuleSign, drawUltrasoundPhoto } from '../library/props/story-props.js';
+    import { drawTimelapseTree, drawFlyingCalendars } from '../library/props/timelapse-fx.js';
+    import {
+      drawSideStepShoeInsert,
+      drawSeatedAntonioInChair,
+      drawStandingUpAntonioSequence,
+      drawTremblingHandsOnArmrest,
+      drawWatchDiagonalInsert,
+      drawRealClockTower,
+      drawUltrasoundDropClose,
+      drawTopDownMotionTrails,
+      drawProfileEncounterAntonio,
+      drawProfileEncounterGranddaughter,
+    } from '../library/props/cinematic-inserts.js';
+
+    const W = 720;
+    const H = 1280;
+
+    // Popula seletores
+    const charPresetSel = document.getElementById('charPreset');
+    Object.entries(CHARACTER_PRESETS).forEach(([k, p]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = p.label || k;
+      charPresetSel.appendChild(opt);
+    });
+
+    const charExprSel = document.getElementById('charExpr');
+    Object.keys(EXPRESSIONS).forEach((k) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = k;
+      charExprSel.appendChild(opt);
+    });
+    charExprSel.value = 'tenderEmotional';
+
+    const curveSel = document.getElementById('curveSelect');
+    Object.keys(EASING).forEach((k) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = k;
+      curveSel.appendChild(opt);
+    });
+    curveSel.value = 'camRevealOut';
+
+    // Cards SHOT_FRAMINGS
+    const framingCards = document.getElementById('framingCards');
+    Object.values(SHOT_FRAMINGS).forEach((fr) => {
+      const d = document.createElement('div');
+      d.className = 'framing-card';
+      d.innerHTML = `<strong>${fr.id}</strong><span>${fr.label} (zoom ${fr.baseZoom}x)</span>`;
+      framingCards.appendChild(d);
+    });
+
+    // Canvases
+    const charCanvas = document.getElementById('charCanvas');
+    const charCtx = charCanvas.getContext('2d');
+    const sceneCanvas = document.getElementById('sceneCanvas');
+    const sceneCtx = sceneCanvas.getContext('2d');
+    const graphCanvas = document.getElementById('graphCanvas');
+    const graphCtx = graphCanvas.getContext('2d');
+    const subCanvas = document.getElementById('subCanvas');
+    const subCtx = subCanvas.getContext('2d');
+
+    // Labels dinâmicos dos sliders
+    const charTsEl = document.getElementById('charTs');
+    const charProgEl = document.getElementById('charProg');
+    const sceneTsEl = document.getElementById('sceneTs');
+    const sceneBlurEl = document.getElementById('sceneBlur');
+    const sceneProgEl = document.getElementById('sceneProg');
+    const curveDurEl = document.getElementById('curveDur');
+
+    function syncLabels() {
+      document.getElementById('charTsVal').textContent = `${Number(charTsEl.value).toFixed(2)}x`;
+      document.getElementById('charProgVal').textContent = `${Math.round(Number(charProgEl.value) * 100)}%`;
+      document.getElementById('sceneTsVal').textContent = `${Number(sceneTsEl.value).toFixed(2)}x`;
+      document.getElementById('sceneBlurVal').textContent = `${sceneBlurEl.value} px`;
+      document.getElementById('sceneProgVal').textContent = `${Math.round(Number(sceneProgEl.value) * 100)}%`;
+      document.getElementById('curveDurVal').textContent = `${Number(curveDurEl.value).toFixed(1)} s`;
+    }
+    [charTsEl, charProgEl, sceneTsEl, sceneBlurEl, sceneProgEl, curveDurEl].forEach((el) => {
+      el.addEventListener('input', syncLabels);
+    });
+    syncLabels();
+
+    function renderCharTab(t) {
+      const sx = charCanvas.width / W;
+      const sy = charCanvas.height / H;
+      charCtx.save();
+      charCtx.setTransform(sx, 0, 0, sy, 0, 0);
+      charCtx.clearRect(0, 0, W, H);
+
+      const mode = document.getElementById('charDemoMode').value;
+      const preset = CHARACTER_PRESETS[charPresetSel.value] || CHARACTER_PRESETS.protagonist;
+      const ts = Number(charTsEl.value);
+      const prog = Number(charProgEl.value);
+      const isClose = document.getElementById('charClose').checked;
+      const cam = new Camera2D();
+
+      composeThreeLayers(charCtx, W, H, cam, {
+        t,
+        timeScale: ts,
+        bgBlurPx: isClose ? 12 : 4,
+        background: (c) => drawStreetModern(c, W, H, t, { splitX: W * 0.22, showCars: false }),
+        midground: (c) => {
+          if (mode === 'seated') {
+            drawSeatedAntonioInChair(c, W * 0.54, H * 0.86, 1.42, t, {
+              facing: -1,
+              timeScale: ts,
+              effortLean: prog,
+              expression: prog > 0.6 ? 'effort' : 'worried',
+              holdingUltrasound: true,
+              showSweat: document.getElementById('charSweat').checked,
+            });
+          } else if (mode === 'standup') {
+            drawStandingUpAntonioSequence(c, W * 0.24, H * 0.86, 1.18, prog, t, {
+              timeScale: ts,
+              showSweat: document.getElementById('charSweat').checked,
+              stood: prog > 0.8,
+            });
+          } else if (mode === 'encounter') {
+            drawProfileEncounterAntonio(c, W * 0.33, H * 0.85, 1.18, t * ts);
+            drawProfileEncounterGranddaughter(c, W * 0.69, H * 0.85, 1.18, t * ts);
+          } else {
+            drawCharacter(c, {
+              ...preset,
+              x: W * 0.5,
+              y: isClose ? H * 1.14 : H * 0.86,
+              scale: isClose ? 3.55 : 1.48,
+              t,
+              timeScale: ts,
+              expression: charExprSel.value,
+              viewAngle: document.getElementById('charView').value,
+              armPose: document.getElementById('charArm').value,
+              walk: document.getElementById('charWalk').checked,
+              holdingBaby: document.getElementById('charBaby').checked,
+              tears: document.getElementById('charTears').checked,
+              showSweat: document.getElementById('charSweat').checked,
+              silhouette: document.getElementById('charSil').checked,
+            });
+          }
+        },
+        secondaryLife: { mood: 'day', intensity: 0.7 },
+      });
+
+      charCtx.restore();
+    }
+
+    function renderSceneTab(t) {
+      const sx = sceneCanvas.width / W;
+      const sy = sceneCanvas.height / H;
+      sceneCtx.save();
+      sceneCtx.setTransform(sx, 0, 0, sy, 0, 0);
+      sceneCtx.clearRect(0, 0, W, H);
+
+      const id = document.getElementById('sceneSelect').value;
+      const ts = Number(sceneTsEl.value);
+      const blurPx = Number(sceneBlurEl.value);
+      const prog = Number(sceneProgEl.value);
+      const showLife = document.getElementById('sceneLife').checked;
+      const showRays = document.getElementById('sceneRays').checked;
+      const cam = new Camera2D();
+
+      composeThreeLayers(sceneCtx, W, H, cam, {
+        t,
+        timeScale: ts,
+        bgBlurPx: blurPx,
+        background: (c) => {
+          if (id === 'streetModern') drawStreetModern(c, W, H, t, { timeScale: ts, splitX: W * 0.24 });
+          else if (id === 'streetSplit') drawStreetSide(c, W, H, t, { mode: 'split', timeScale: ts });
+          else if (id === 'streetNight') drawStreetSide(c, W, H, t, { mode: 'night', timeScale: ts });
+          else if (id === 'topDownNormal') drawStreetTopDown(c, W, H, t, { sunTimeScale: ts, shadowTimeScale: ts * 0.45 });
+          else if (id === 'topDownTimelapse') {
+            drawStreetTopDown(c, W, H, t, { sunTimeScale: ts * 5, shadowTimeScale: 0.03, timelapseMode: true });
+            drawTopDownMotionTrails(c, W, H, t * ts, { roadX: W * 0.31, roadW: W * 0.38 });
+          } else if (id === 'interior') drawInteriorRoom(c, W, H, t, { timeScale: ts });
+          else if (id === 'tower') drawTowerCutaway(c, W, H, t, { timeScale: ts, scrollY: prog * 450 });
+          else if (id === 'shaft') drawDarkCorridor(c, W, H, t, { mode: 'shaft', timeScale: ts, ladderScrollY: t * 90 });
+          else if (id === 'backlit') drawDarkCorridor(c, W, H, t, { mode: 'windowBacklit' });
+          else if (id === 'c2050Root') drawRootTowerCutaway(c, W, H, t, { nightFactor: prog, timeScale: ts });
+          else if (id === 'c2050Sub') drawSubmergedColony(c, W, H, t, { whaleProgress: prog, timeScale: ts });
+          else if (id === 'c2050Mars') drawMarsDomeVillage(c, W, H, t, { showEarthHighlight: prog, timeScale: ts });
+          else if (id === 'c2050Orbit') drawOrbitalStation(c, W, H, t, { lockProgress: prog, showHologramTable: true, timeScale: ts });
+          else if (id === 'c2050Grid') drawChoiceGrid2050(c, W, H, t, { lockFourth: prog > 0.5, highlightIndex: Math.floor(prog * 4) % 4, timeScale: ts });
+          else if (id === 'ceGarage') drawNightGarage(c, W, H, t * ts, { hasKey: prog < 0.5 });
+          else if (id === 'ceKitchen') drawKitchenTerror(c, W, H, t * ts, { curtainProgress: prog, showTable: true, showTableKeys: true, showPhone: true, phoneGlow: true });
+          else if (id === 'ceBackyard') drawBackyardGate(c, W, H, t * ts, { gateOpen: prog, showWindowFrame: true });
+          else if (id === 'insShoeStep') drawSideStepShoeInsert(c, W, H, { splitX: W * 0.50, stepProgress: prog, impactWave: prog > 0.7 ? (prog - 0.7) / 0.3 : 0 });
+          else {
+            drawStreetModern(c, W, H, t, { timeScale: ts * 0.4, splitX: W * 0.42, showCars: false });
+          }
+        },
+        midground: (c) => {
+          if (id === 'insWatch') drawWatchDiagonalInsert(c, W, H, t * ts, 1.8);
+          else if (id === 'insClockTower') drawRealClockTower(c, W * 0.5, H * 0.80, 1.05, t * ts * 1.8, { darkFactor: 0.4 });
+          else if (id === 'insHands') drawTremblingHandsOnArmrest(c, W, H, t * ts);
+          else if (id === 'insUltrasound') drawUltrasoundDropClose(c, W, H, prog);
+          else if (id === 'propGallery') {
+            drawCinematicSun(c, W * 0.20, H * 0.16, t, { radius: 46, glowRadius: 140 });
+            drawCoolSun(c, W * 0.78, H * 0.16, t, { scale: 0.72 });
+            drawShadowRuleSign(c, W * 0.25, H * 0.64, 0.55, 1.0);
+            drawBeachChair(c, W * 0.66, H * 0.86, 1.48, { facing: -1, showUltrasound: true });
+            drawUltrasoundPhoto(c, W * 0.32, H * 0.80, 0.85, -0.14);
+          } else if (id === 'propTree') {
+            drawTimelapseTree(c, W * 0.46, H * 0.80, 1.32, t * ts, { cycleDuration: 2.6 });
+            drawFlyingCalendars(c, W, H, t * ts, { count: 14, timeScale: 2.8 });
+          }
+        },
+        foreground: showRays ? (c) => drawSunRays(c, W, H, t, { alpha: 0.28 }) : null,
+        secondaryLife: showLife ? { mood: 'day', intensity: 0.9 } : null,
+      });
+
+      sceneCtx.restore();
+    }
+
+    function renderCameraTab(t) {
+      const curveName = curveSel.value;
+      const dur = Number(curveDurEl.value);
+      const u = (t % dur) / dur;
+
+      // ---- Gráfico Speed Graph (Posição + Velocidade Derivada) ----
+      const gw = graphCanvas.width;
+      const gh = graphCanvas.height;
+      graphCtx.clearRect(0, 0, gw, gh);
+      graphCtx.fillStyle = '#0c1018';
+      graphCtx.fillRect(0, 0, gw, gh);
+
+      const padL = 56, padR = 26, padT = 36, padB = 46;
+      const plotW = gw - padL - padR;
+      const plotH = gh - padT - padB;
+
+      // Grade
+      graphCtx.strokeStyle = 'rgba(152,164,188,0.14)';
+      graphCtx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (plotH * i) / 4;
+        graphCtx.beginPath(); graphCtx.moveTo(padL, y); graphCtx.lineTo(padL + plotW, y); graphCtx.stroke();
+      }
+
+      // Curva de Velocidade (Speed Graph — amarelo translúcido)
+      graphCtx.strokeStyle = 'rgba(245, 204, 56, 0.85)';
+      graphCtx.lineWidth = 2.5;
+      graphCtx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const s = i / 120;
+        const sp = Math.max(0, Math.min(4, Math.abs(sampleCurve(curveName, s).speed))) / 4;
+        const x = padL + s * plotW;
+        const y = padT + plotH * (1 - sp);
+        if (i === 0) graphCtx.moveTo(x, y); else graphCtx.lineTo(x, y);
+      }
+      graphCtx.stroke();
+
+      // Curva de Valor / Posição (azul brilhante)
+      graphCtx.strokeStyle = '#5294e2';
+      graphCtx.lineWidth = 3.5;
+      graphCtx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const s = i / 120;
+        const val = sampleCurve(curveName, s).value;
+        const x = padL + s * plotW;
+        const y = padT + plotH * (1 - val);
+        if (i === 0) graphCtx.moveTo(x, y); else graphCtx.lineTo(x, y);
+      }
+      graphCtx.stroke();
+
+      // Ponto atual + trilha animada na base
+      const cur = sampleCurve(curveName, u);
+      const px = padL + u * plotW;
+      const py = padT + plotH * (1 - cur.value);
+      graphCtx.fillStyle = '#ffffff';
+      graphCtx.beginPath(); graphCtx.arc(px, py, 6, 0, Math.PI * 2); graphCtx.fill();
+
+      // Bolinha se movendo na barra inferior segundo a curva!
+      const ballX = padL + cur.value * plotW;
+      graphCtx.strokeStyle = '#2a3345';
+      graphCtx.lineWidth = 6;
+      graphCtx.lineCap = 'round';
+      graphCtx.beginPath(); graphCtx.moveTo(padL, gh - 18); graphCtx.lineTo(padL + plotW, gh - 18); graphCtx.stroke();
+      graphCtx.fillStyle = '#f5cc38';
+      graphCtx.beginPath(); graphCtx.arc(ballX, gh - 18, 9, 0, Math.PI * 2); graphCtx.fill();
+
+      // Legenda do gráfico
+      graphCtx.fillStyle = '#eef2f8';
+      graphCtx.font = '700 13px system-ui, sans-serif';
+      graphCtx.fillText(`Curva: ${curveName}   |   valor=${cur.value.toFixed(2)}   vel=${cur.speed.toFixed(2)}`, padL, 22);
+      graphCtx.fillStyle = '#5294e2'; graphCtx.fillText('● Posição', gw - 195, 22);
+      graphCtx.fillStyle = '#f5cc38'; graphCtx.fillText('● Speed Graph', gw - 110, 22);
+
+      // ---- Prévia de Legenda Karaokê ----
+      subCtx.clearRect(0, 0, subCanvas.width, subCanvas.height);
+      const bg = subCtx.createLinearGradient(0, 0, subCanvas.width, subCanvas.height);
+      bg.addColorStop(0, '#162442');
+      bg.addColorStop(1, '#2d466c');
+      subCtx.fillStyle = bg;
+      subCtx.fillRect(0, 0, subCanvas.width, subCanvas.height);
+
+      const isQuote = document.getElementById('subMode').value === 'quote';
+      const loopT = t % 2.4;
+      const demoCues = isQuote
+        ? [{
+            start: 0,
+            end: 2.4,
+            words: [
+              { word: '"Espera...', start: 0.1, end: 1.1 },
+              { word: 'Vô?"', start: 1.2, end: 2.3 },
+            ],
+          }]
+        : [{
+            start: 0,
+            end: 2.4,
+            words: [
+              { word: 'Na', start: 0.1, end: 0.6 },
+              { word: 'sombra', start: 0.6, end: 1.4 },
+              { word: 'azul.', start: 1.4, end: 2.3 },
+            ],
+          }];
+
+      renderSubtitles(subCtx, subCanvas.width, subCanvas.height, loopT, demoCues, {
+        fontFamily: '"Montserrat", "Fredoka", sans-serif',
+        fontSizeRatio: 0.28,
+        yRatio: 0.56,
+        quoteBaseColor: '#FFF5F8',
+        quoteActiveColor: '#FFE08A',
+      });
+    }
+
+    const startMs = performance.now();
+    function tick(now) {
+      const t = (now - startMs) / 1000;
+      if (document.getElementById('pane-chars').classList.contains('active')) renderCharTab(t);
+      if (document.getElementById('pane-scenes').classList.contains('active')) renderSceneTab(t);
+      if (document.getElementById('pane-camera').classList.contains('active')) renderCameraTab(t);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+
+# Motor Radar — banco local, ambiente virtual e amostras baixadas
+radar/cache.db
+radar/cache.db-journal
+radar/cache.db-wal
+radar/cache.db-shm
+radar/.venv/
+radar/samples/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+
+.venv/
+node_modules/
+references/source_frames/
+projects/*/output/
+*.mp4
+*.wav
+*.mp3
+*.m4a

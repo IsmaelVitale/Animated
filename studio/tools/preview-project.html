@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio 16:9 — Preview de Projeto com Áudio</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('../library/fonts/Montserrat-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Fredoka';
+      src: url('../library/fonts/Fredoka-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --bg: #0e1118;
+      --panel: #161b26;
+      --panel-2: #1f2635;
+      --border: #2c3649;
+      --text: #eef2f8;
+      --muted: #98a4bc;
+      --accent: #f5cc38;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header h1 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+    .header p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .scene-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 24px;
+    }
+    .scene-item {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      transition: 0.12s ease;
+    }
+    .scene-item:hover { background: #283145; }
+    .scene-item.active {
+      border-color: var(--accent);
+      background: rgba(245, 204, 56, 0.14);
+    }
+    .scene-item small {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      background: radial-gradient(circle at center, #1a2130 0%, #0d1017 75%);
+      gap: 10px;
+    }
+
+    #stage {
+      width: min(100%, calc((100vh - 145px) * 16 / 9));
+      height: auto;
+      max-height: calc(100vh - 145px);
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      background: #000;
+    }
+
+    .controls {
+      width: min(720px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #252e40;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #12151d;
+      border-color: var(--accent);
+    }
+    .time-readout {
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .time-readout strong { color: var(--text); }
+    .spacer { flex: 1; }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .check input { accent-color: var(--accent); }
+    #scrub {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="header">
+      <h1 id="proj-title">Carregando projeto...</h1>
+      <p id="proj-meta">Aguardando storyboard e áudio mixado</p>
+    </div>
+    <div class="scene-list" id="scene-list"></div>
+  </aside>
+
+  <main class="stage-wrap">
+    <canvas id="stage" width="1280" height="720"></canvas>
+    <div class="controls">
+      <div class="controls-top">
+        <button class="btn primary" id="btn-play">▶ Reproduzir</button>
+        <button class="btn" id="btn-back5">−5s</button>
+        <button class="btn" id="btn-fwd5">+5s</button>
+        <button class="btn" id="btn-restart">⟲ Início</button>
+        <span class="time-readout"><strong id="t-cur">00:00.0</strong> / <span id="t-tot">00:00.0</span></span>
+        <span class="spacer"></span>
+        <label class="check"><input type="checkbox" id="chk-subs" checked /> Legendas (16:9)</label>
+        <label class="check"><input type="checkbox" id="chk-mix" checked /> Mix Completo (BGM+SFX)</label>
+      </div>
+      <input type="range" id="scrub" min="0" max="69.8" step="0.02" value="0" />
+    </div>
+  </main>
+
+  <script type="module">
+    import { Timeline } from '../engine/core/timeline.js';
+    import { SceneRunner } from '../engine/core/scene-runner.js';
+    import { buildSubtitleCues, renderSubtitles } from '../engine/core/subtitles.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('project') || 'experimento-botao-choque-silencio';
+
+    const stage = document.getElementById('stage');
+    const ctx = stage.getContext('2d');
+    const btnPlay = document.getElementById('btn-play');
+    const btnBack5 = document.getElementById('btn-back5');
+    const btnFwd5 = document.getElementById('btn-fwd5');
+    const btnRestart = document.getElementById('btn-restart');
+    const scrub = document.getElementById('scrub');
+    const tCurEl = document.getElementById('t-cur');
+    const tTotEl = document.getElementById('t-tot');
+    const chkSubs = document.getElementById('chk-subs');
+    const chkMix = document.getElementById('chk-mix');
+    const sceneListEl = document.getElementById('scene-list');
+
+    let logicalW = 1280;
+    let logicalH = 720;
+    let storyboard = null;
+    let runner = null;
+    let timeline = null;
+    let cues = [];
+    let audioEl = null;
+    let audioReady = false;
+    let pendingSeekSec = null;
+    let playing = false;
+    let currentT = 0;
+    let lastPerf = performance.now();
+    let sceneButtons = [];
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = (sec % 60).toFixed(1).padStart(4, '0');
+      return `${String(m).padStart(2, '0')}:${s}`;
+    }
+
+    function applyAudioSeek(sec) {
+      if (!audioEl) return;
+      const target = Math.max(0, sec);
+      if (audioEl.readyState >= 1 && Number.isFinite(audioEl.duration)) {
+        const clamped = Math.min(target, Math.max(0, audioEl.duration - 0.02));
+        try { audioEl.currentTime = clamped; } catch {}
+        pendingSeekSec = null;
+      } else {
+        pendingSeekSec = target;
+      }
+    }
+
+    async function loadAudio(useMix) {
+      const wasPlaying = playing;
+      if (audioEl) {
+        audioEl.pause();
+      }
+      audioReady = false;
+      const mixUrl = `../projects/${encodeURIComponent(slug)}/audio/final-mix.m4a?v=${Date.now()}`;
+      const rawUrl = `../projects/${encodeURIComponent(slug)}/audio/narration.mp3?v=${Date.now()}`;
+      let url = rawUrl;
+      if (useMix) {
+        try {
+          const head = await fetch(mixUrl, { method: 'HEAD' });
+          if (head.ok) url = mixUrl;
+        } catch {}
+      }
+      const el = new Audio();
+      el.preload = 'auto';
+      el.src = url;
+      el.addEventListener('loadedmetadata', () => {
+        audioReady = true;
+        applyAudioSeek(pendingSeekSec !== null ? pendingSeekSec : currentT);
+        if (playing) {
+          el.play().catch(() => {});
+        }
+      });
+      audioEl = el;
+      el.load();
+      if (wasPlaying) {
+        setPlaying(true);
+      }
+    }
+
+    async function init() {
+      await Promise.all([
+        document.fonts.load('800 54px "Montserrat"'),
+        document.fonts.load('700 54px "Fredoka"'),
+        document.fonts.ready,
+      ]);
+
+      let tsData = { duration: 0, words: [], cues: [] };
+      try {
+        const res = await fetch(`../projects/${encodeURIComponent(slug)}/audio/timestamps.json`, { cache: 'no-store' });
+        if (res.ok) tsData = await res.json();
+      } catch {}
+
+      const mod = await import(`../projects/${encodeURIComponent(slug)}/storyboard.js`);
+      storyboard = typeof mod.createStoryboard === 'function'
+        ? await mod.createStoryboard({ width: 1280, height: 720, fps: 30, timestamps: tsData })
+        : (mod.default || mod);
+
+      logicalW = Number(storyboard.logicalWidth || 1280);
+      logicalH = Number(storyboard.logicalHeight || 720);
+      stage.width = logicalW;
+      stage.height = logicalH;
+      stage.style.aspectRatio = `${logicalW} / ${logicalH}`;
+      if (storyboard.autoSubtitles === false || storyboard.disableSubtitles === true) {
+        chkSubs.checked = false;
+      }
+
+      const dur = Number(storyboard.duration || tsData.duration || 60);
+      timeline = new Timeline({ fps: storyboard.fps || 30, duration: dur, words: tsData.words || [] });
+      cues = tsData.cues && tsData.cues.length > 0 ? tsData.cues : buildSubtitleCues(tsData.words || []);
+      runner = new SceneRunner(logicalW, logicalH, storyboard.scenes || []);
+
+      document.getElementById('proj-title').textContent = storyboard.title || slug;
+      document.getElementById('proj-meta').textContent = `${storyboard.scenes.length} blocos visuais • ${dur.toFixed(1)}s • 30 fps`;
+      scrub.max = dur.toFixed(2);
+      tTotEl.textContent = fmtTime(dur);
+
+      // Popula lista de cenas clicável
+      sceneListEl.innerHTML = '';
+      sceneButtons = (storyboard.scenes || []).map((sc, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'scene-item';
+        btn.innerHTML = `<span>${sc.label || sc.id}</span><small>${sc.start.toFixed(1)}s</small>`;
+        btn.addEventListener('click', () => seekTo(sc.start + 0.02));
+        sceneListEl.appendChild(btn);
+        return { sc, btn };
+      });
+
+      await loadAudio(true);
+      const startParam = Number(params.get('start') || 0);
+      if (Number.isFinite(startParam) && startParam > 0 && startParam < dur) {
+        seekTo(startParam);
+      } else {
+        renderAt(0);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function seekTo(sec) {
+      currentT = Math.max(0, Math.min(timeline.duration, sec));
+      applyAudioSeek(currentT);
+      renderAt(currentT);
+    }
+
+    function setPlaying(next) {
+      playing = next;
+      btnPlay.textContent = playing ? '⏸ Pausar' : '▶ Reproduzir';
+      lastPerf = performance.now();
+      if (audioEl) {
+        if (playing) {
+          if (Math.abs((audioEl.currentTime || 0) - currentT) > 0.15) {
+            applyAudioSeek(currentT);
+          }
+          audioEl.play().catch(() => {});
+        } else {
+          // Captura o instante exato antes de pausar e nunca reinicia
+          if (audioReady && !audioEl.seeking && Number.isFinite(audioEl.currentTime)) {
+            currentT = Math.max(0, Math.min(timeline.duration, audioEl.currentTime));
+          }
+          audioEl.pause();
+          renderAt(currentT);
+        }
+      }
+    }
+
+    btnPlay.addEventListener('click', () => {
+      if (currentT >= timeline.duration - 0.05) seekTo(0);
+      setPlaying(!playing);
+    });
+    btnBack5.addEventListener('click', () => seekTo(currentT - 5));
+    btnFwd5.addEventListener('click', () => seekTo(currentT + 5));
+    btnRestart.addEventListener('click', () => {
+      seekTo(0);
+      setPlaying(true);
+    });
+    scrub.addEventListener('input', (e) => {
+      seekTo(Number(e.target.value));
+    });
+    chkMix.addEventListener('change', () => {
+      loadAudio(chkMix.checked);
+    });
+    chkSubs.addEventListener('change', () => {
+      renderAt(currentT);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!timeline) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (currentT >= timeline.duration - 0.05) seekTo(0);
+        setPlaying(!playing);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        seekTo(currentT - 2);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        seekTo(currentT + 2);
+      }
+    });
+
+    function renderAt(t) {
+      ctx.clearRect(0, 0, logicalW, logicalH);
+      runner.render(ctx, t, { timeline, cues });
+      if (chkSubs.checked && cues.length > 0) {
+        renderSubtitles(ctx, logicalW, logicalH, t, cues, storyboard.subtitleStyle || {});
+      }
+      scrub.value = t.toFixed(2);
+      tCurEl.textContent = fmtTime(t);
+
+      for (const item of sceneButtons) {
+        const active = t >= item.sc.start && t < item.sc.end;
+        item.btn.classList.toggle('active', active);
+      }
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.06, (now - lastPerf) / 1000);
+      lastPerf = now;
+
+      if (playing && timeline) {
+        if (audioEl && audioReady && !audioEl.paused && !audioEl.ended && !audioEl.seeking && pendingSeekSec === null) {
+          currentT = audioEl.currentTime;
+        } else {
+          currentT += dt;
+        }
+        if (currentT >= timeline.duration) {
+          currentT = timeline.duration;
+          setPlaying(false);
+        }
+        renderAt(currentT);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    init().catch((err) => {
+      document.getElementById('proj-title').textContent = 'Erro ao carregar projeto';
+      document.getElementById('proj-meta').textContent = err.message;
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

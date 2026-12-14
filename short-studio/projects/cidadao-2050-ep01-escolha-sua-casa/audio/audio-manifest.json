@@ -1,0 +1,63 @@
+{
+  "duration": 64.24,
+  "narration": {
+    "file": "narration.mp3",
+    "volume": 1.0,
+    "mobileVoiceChain": true
+  },
+  "bgm": {
+    "file": "bgm/cit2050_wonder_pulse.wav",
+    "volume": 0.25,
+    "ducking": true,
+    "midScoopDb": -2.5,
+    "startAt": 0.0,
+    "stopAtWord": "entrar",
+    "stopOffset": -0.04,
+    "fadeIn": 0.5,
+    "fadeOut": 0.06
+  },
+  "drone": {
+    "file": "sfx/shadow_hum.wav",
+    "volume": 0.16,
+    "ducking": false,
+    "startAtWord": "entrar",
+    "startOffset": 0.0,
+    "stopAt": 59.78,
+    "fadeIn": 0.25,
+    "fadeOut": 0.22
+  },
+  "sfx": [
+    { "file": "sfx/sub_hit.wav", "at": 0.0, "volume": 0.44 },
+    { "file": "sfx/clock_lock.wav", "atWord": "quarta", "occurrence": 0, "offset": 0.0, "volume": 0.50 },
+    { "file": "sfx/whoosh_whip.wav", "at": 3.30, "volume": 0.40 },
+    { "file": "sfx/reverse_whoosh.wav", "at": 6.68, "volume": 0.42 },
+    { "file": "sfx/ui_chime_2050.wav", "atWord": "Três", "occurrence": 0, "offset": -0.02, "volume": 0.46 },
+    { "file": "sfx/ui_chime_2050.wav", "atWord": "dois", "occurrence": 0, "offset": -0.02, "volume": 0.48 },
+    { "file": "sfx/ui_chime_2050.wav", "atWord": "um", "occurrence": 1, "offset": -0.02, "volume": 0.52 },
+    { "file": "sfx/birds_breeze_soft.wav", "at": 9.30, "volume": 0.34 },
+    { "file": "sfx/breeze_whoosh.wav", "at": 13.30, "volume": 0.34 },
+    { "file": "sfx/lamp_flicker.wav", "at": 17.75, "volume": 0.32, "fadeOut": 0.25 },
+    { "file": "sfx/sign_click.wav", "atWord": "apaga", "occurrence": 0, "offset": -0.02, "volume": 0.56 },
+    { "file": "sfx/shadow_sweep.wav", "at": 19.62, "volume": 0.34 },
+    { "file": "sfx/underwater_whoosh.wav", "at": 22.25, "volume": 0.44 },
+    { "file": "sfx/underwater_bubbles.wav", "at": 23.20, "volume": 0.24, "fadeOut": 0.8 },
+    { "file": "sfx/whoosh_whip.wav", "at": 24.70, "volume": 0.36 },
+    { "file": "sfx/sub_hit.wav", "atWord": "preço", "occurrence": 0, "offset": -0.02, "volume": 0.48 },
+    { "file": "sfx/shadow_sweep.wav", "at": 31.85, "volume": 0.42 },
+    { "file": "sfx/whoosh_streaks_stereo.wav", "at": 35.55, "volume": 0.42 },
+    { "file": "sfx/zero_g_shimmer.wav", "at": 40.20, "volume": 0.34 },
+    { "file": "sfx/step_pop_clean.wav", "atWord": "passos", "occurrence": 0, "offset": -0.02, "volume": 0.44 },
+    { "file": "sfx/piano_drop_sad.wav", "atWord": "Terra", "occurrence": 1, "offset": -0.08, "volume": 0.40 },
+    { "file": "sfx/orbital_rise_air.wav", "at": 47.08, "volume": 0.42 },
+    { "file": "sfx/clock_lock.wav", "atWord": "entrar", "occurrence": 0, "offset": 0.0, "volume": 0.58 },
+    { "file": "sfx/heartbeat_heavy.wav", "at": 55.60, "volume": 0.44 },
+    { "file": "sfx/ui_chime_2050.wav", "atWord": "Qual", "occurrence": 1, "offset": -0.03, "volume": 0.44 },
+    { "file": "sfx/final_piano_note.wav", "at": 60.20, "volume": 0.42 }
+  ],
+  "master": {
+    "targetI": -14.0,
+    "targetTP": -1.1,
+    "targetLRA": 8.0,
+    "twoPass": true
+  }
+}

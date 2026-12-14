@@ -1,0 +1,2245 @@
+{
+  "audio": "narration.mp3",
+  "language": "pt",
+  "model": "small",
+  "reconciled": true,
+  "duration": 68.8,
+  "words": [
+    {
+      "word": "Na",
+      "start": 0.0,
+      "end": 0.2
+    },
+    {
+      "word": "Rua",
+      "start": 0.2,
+      "end": 0.4
+    },
+    {
+      "word": "das",
+      "start": 0.4,
+      "end": 0.58
+    },
+    {
+      "word": "Palmeiras,",
+      "start": 0.58,
+      "end": 1.1
+    },
+    {
+      "word": "quem",
+      "start": 1.56,
+      "end": 1.78
+    },
+    {
+      "word": "anda",
+      "start": 1.78,
+      "end": 1.98
+    },
+    {
+      "word": "na",
+      "start": 1.98,
+      "end": 2.12
+    },
+    {
+      "word": "sombra",
+      "start": 2.12,
+      "end": 2.64
+    },
+    {
+      "word": "se",
+      "start": 2.64,
+      "end": 2.92
+    },
+    {
+      "word": "move",
+      "start": 2.92,
+      "end": 3.12
+    },
+    {
+      "word": "na",
+      "start": 3.12,
+      "end": 3.3
+    },
+    {
+      "word": "metade",
+      "start": 3.3,
+      "end": 3.78
+    },
+    {
+      "word": "da",
+      "start": 3.78,
+      "end": 3.94
+    },
+    {
+      "word": "velocidade.",
+      "start": 3.94,
+      "end": 4.46
+    },
+    {
+      "word": "E",
+      "start": 4.46,
+      "end": 5.36
+    },
+    {
+      "word": "envelhece",
+      "start": 5.36,
+      "end": 5.88
+    },
+    {
+      "word": "duas",
+      "start": 5.88,
+      "end": 6.28
+    },
+    {
+      "word": "vezes",
+      "start": 6.28,
+      "end": 6.7
+    },
+    {
+      "word": "mais",
+      "start": 6.7,
+      "end": 6.96
+    },
+    {
+      "word": "devagar.",
+      "start": 6.96,
+      "end": 7.4
+    },
+    {
+      "word": "Todo",
+      "start": 8.1,
+      "end": 8.26
+    },
+    {
+      "word": "dia,",
+      "start": 8.26,
+      "end": 8.66
+    },
+    {
+      "word": "a",
+      "start": 9.04,
+      "end": 9.08
+    },
+    {
+      "word": "calçada",
+      "start": 9.08,
+      "end": 9.48
+    },
+    {
+      "word": "se",
+      "start": 9.48,
+      "end": 9.68
+    },
+    {
+      "word": "parte",
+      "start": 9.68,
+      "end": 9.9
+    },
+    {
+      "word": "ao",
+      "start": 9.9,
+      "end": 10.08
+    },
+    {
+      "word": "meio",
+      "start": 10.08,
+      "end": 10.34
+    },
+    {
+      "word": "numa",
+      "start": 10.34,
+      "end": 10.52
+    },
+    {
+      "word": "linha",
+      "start": 10.52,
+      "end": 10.8
+    },
+    {
+      "word": "perfeita.",
+      "start": 10.8,
+      "end": 11.54
+    },
+    {
+      "word": "No",
+      "start": 12.1,
+      "end": 12.26
+    },
+    {
+      "word": "sol",
+      "start": 12.26,
+      "end": 12.46
+    },
+    {
+      "word": "amarelo,",
+      "start": 12.46,
+      "end": 13.0
+    },
+    {
+      "word": "a",
+      "start": 13.36,
+      "end": 13.4
+    },
+    {
+      "word": "vida",
+      "start": 13.38,
+      "end": 13.56
+    },
+    {
+      "word": "corre",
+      "start": 13.56,
+      "end": 13.84
+    },
+    {
+      "word": "normal.",
+      "start": 13.84,
+      "end": 14.16
+    },
+    {
+      "word": "Na",
+      "start": 14.82,
+      "end": 14.98
+    },
+    {
+      "word": "sombra",
+      "start": 14.98,
+      "end": 15.36
+    },
+    {
+      "word": "azul,",
+      "start": 15.36,
+      "end": 15.68
+    },
+    {
+      "word": "cada",
+      "start": 16.08,
+      "end": 16.32
+    },
+    {
+      "word": "passo",
+      "start": 16.32,
+      "end": 16.82
+    },
+    {
+      "word": "parece",
+      "start": 16.82,
+      "end": 17.12
+    },
+    {
+      "word": "durar",
+      "start": 17.12,
+      "end": 17.52
+    },
+    {
+      "word": "uma",
+      "start": 17.52,
+      "end": 17.68
+    },
+    {
+      "word": "eternidade.",
+      "start": 17.68,
+      "end": 18.48
+    },
+    {
+      "word": "Até",
+      "start": 18.98,
+      "end": 19.2
+    },
+    {
+      "word": "uma",
+      "start": 19.2,
+      "end": 19.38
+    },
+    {
+      "word": "folha",
+      "start": 19.38,
+      "end": 19.76
+    },
+    {
+      "word": "que",
+      "start": 19.76,
+      "end": 19.9
+    },
+    {
+      "word": "cai",
+      "start": 19.9,
+      "end": 20.06
+    },
+    {
+      "word": "lá",
+      "start": 20.06,
+      "end": 20.18
+    },
+    {
+      "word": "dentro",
+      "start": 20.18,
+      "end": 20.54
+    },
+    {
+      "word": "quase",
+      "start": 20.54,
+      "end": 21.06
+    },
+    {
+      "word": "congela",
+      "start": 21.06,
+      "end": 21.64
+    },
+    {
+      "word": "no",
+      "start": 21.64,
+      "end": 21.86
+    },
+    {
+      "word": "ar.",
+      "start": 21.86,
+      "end": 22.06
+    },
+    {
+      "word": "Por",
+      "start": 22.58,
+      "end": 22.78
+    },
+    {
+      "word": "isso,",
+      "start": 22.78,
+      "end": 23.08
+    },
+    {
+      "word": "existe",
+      "start": 23.32,
+      "end": 23.62
+    },
+    {
+      "word": "uma",
+      "start": 23.62,
+      "end": 23.84
+    },
+    {
+      "word": "regra",
+      "start": 23.84,
+      "end": 24.18
+    },
+    {
+      "word": "que",
+      "start": 24.18,
+      "end": 24.3
+    },
+    {
+      "word": "todo",
+      "start": 24.3,
+      "end": 24.64
+    },
+    {
+      "word": "mundo",
+      "start": 24.64,
+      "end": 24.98
+    },
+    {
+      "word": "respeita:",
+      "start": 24.98,
+      "end": 25.64
+    },
+    {
+      "word": "nunca",
+      "start": 26.24,
+      "end": 26.72
+    },
+    {
+      "word": "fique",
+      "start": 26.72,
+      "end": 26.96
+    },
+    {
+      "word": "na",
+      "start": 26.96,
+      "end": 27.14
+    },
+    {
+      "word": "sombra",
+      "start": 27.14,
+      "end": 27.6
+    },
+    {
+      "word": "perto",
+      "start": 27.6,
+      "end": 27.96
+    },
+    {
+      "word": "do",
+      "start": 27.96,
+      "end": 28.2
+    },
+    {
+      "word": "pôr",
+      "start": 28.2,
+      "end": 28.4
+    },
+    {
+      "word": "do",
+      "start": 28.4,
+      "end": 28.48
+    },
+    {
+      "word": "sol.",
+      "start": 28.48,
+      "end": 28.78
+    },
+    {
+      "word": "Até",
+      "start": 29.26,
+      "end": 29.56
+    },
+    {
+      "word": "que,",
+      "start": 29.56,
+      "end": 29.86
+    },
+    {
+      "word": "um",
+      "start": 29.86,
+      "end": 30.48
+    },
+    {
+      "word": "dia,",
+      "start": 30.48,
+      "end": 30.78
+    },
+    {
+      "word": "o",
+      "start": 31.28,
+      "end": 31.38
+    },
+    {
+      "word": "seu",
+      "start": 31.38,
+      "end": 31.46
+    },
+    {
+      "word": "Antônio",
+      "start": 31.46,
+      "end": 31.88
+    },
+    {
+      "word": "descobriu",
+      "start": 31.88,
+      "end": 32.44
+    },
+    {
+      "word": "que",
+      "start": 32.44,
+      "end": 32.52
+    },
+    {
+      "word": "só",
+      "start": 32.52,
+      "end": 32.68
+    },
+    {
+      "word": "tinha",
+      "start": 32.68,
+      "end": 32.92
+    },
+    {
+      "word": "mais",
+      "start": 32.92,
+      "end": 33.14
+    },
+    {
+      "word": "alguns",
+      "start": 33.14,
+      "end": 33.46
+    },
+    {
+      "word": "meses",
+      "start": 33.46,
+      "end": 33.86
+    },
+    {
+      "word": "de",
+      "start": 33.86,
+      "end": 34.12
+    },
+    {
+      "word": "vida.",
+      "start": 34.12,
+      "end": 34.38
+    },
+    {
+      "word": "Mas",
+      "start": 34.84,
+      "end": 35.02
+    },
+    {
+      "word": "a",
+      "start": 35.02,
+      "end": 35.12
+    },
+    {
+      "word": "primeira",
+      "start": 35.12,
+      "end": 35.46
+    },
+    {
+      "word": "neta",
+      "start": 35.46,
+      "end": 35.86
+    },
+    {
+      "word": "dele",
+      "start": 35.86,
+      "end": 36.16
+    },
+    {
+      "word": "só",
+      "start": 36.16,
+      "end": 36.44
+    },
+    {
+      "word": "ia",
+      "start": 36.44,
+      "end": 36.58
+    },
+    {
+      "word": "nascer",
+      "start": 36.58,
+      "end": 36.9
+    },
+    {
+      "word": "em",
+      "start": 36.9,
+      "end": 37.04
+    },
+    {
+      "word": "dezembro.",
+      "start": 37.04,
+      "end": 37.58
+    },
+    {
+      "word": "Então,",
+      "start": 37.98,
+      "end": 38.34
+    },
+    {
+      "word": "numa",
+      "start": 38.74,
+      "end": 38.92
+    },
+    {
+      "word": "tarde",
+      "start": 38.92,
+      "end": 39.22
+    },
+    {
+      "word": "quente,",
+      "start": 39.22,
+      "end": 39.72
+    },
+    {
+      "word": "ele",
+      "start": 40.18,
+      "end": 40.24
+    },
+    {
+      "word": "pegou",
+      "start": 40.24,
+      "end": 40.58
+    },
+    {
+      "word": "a",
+      "start": 40.58,
+      "end": 40.66
+    },
+    {
+      "word": "cadeira",
+      "start": 40.66,
+      "end": 40.96
+    },
+    {
+      "word": "de",
+      "start": 40.96,
+      "end": 41.1
+    },
+    {
+      "word": "praia,",
+      "start": 41.1,
+      "end": 41.48
+    },
+    {
+      "word": "cruzou",
+      "start": 41.78,
+      "end": 42.18
+    },
+    {
+      "word": "a",
+      "start": 42.18,
+      "end": 42.34
+    },
+    {
+      "word": "linha",
+      "start": 42.34,
+      "end": 42.42
+    },
+    {
+      "word": "escura...",
+      "start": 42.42,
+      "end": 42.92
+    },
+    {
+      "word": "e",
+      "start": 42.92,
+      "end": 43.54
+    },
+    {
+      "word": "se",
+      "start": 43.54,
+      "end": 43.66
+    },
+    {
+      "word": "sentou.",
+      "start": 43.66,
+      "end": 44.08
+    },
+    {
+      "word": "Os",
+      "start": 44.58,
+      "end": 44.76
+    },
+    {
+      "word": "vizinhos",
+      "start": 44.76,
+      "end": 45.04
+    },
+    {
+      "word": "gritaram",
+      "start": 45.04,
+      "end": 45.68
+    },
+    {
+      "word": "pra",
+      "start": 45.68,
+      "end": 45.82
+    },
+    {
+      "word": "ele",
+      "start": 45.82,
+      "end": 45.92
+    },
+    {
+      "word": "voltar.",
+      "start": 45.92,
+      "end": 46.26
+    },
+    {
+      "word": "Ele",
+      "start": 46.86,
+      "end": 47.08
+    },
+    {
+      "word": "só",
+      "start": 47.08,
+      "end": 47.4
+    },
+    {
+      "word": "levantou",
+      "start": 47.4,
+      "end": 47.86
+    },
+    {
+      "word": "a",
+      "start": 47.86,
+      "end": 47.96
+    },
+    {
+      "word": "mão...",
+      "start": 47.96,
+      "end": 48.22
+    },
+    {
+      "word": "com",
+      "start": 48.22,
+      "end": 48.76
+    },
+    {
+      "word": "um",
+      "start": 48.76,
+      "end": 48.94
+    },
+    {
+      "word": "sorriso",
+      "start": 48.94,
+      "end": 49.42
+    },
+    {
+      "word": "em",
+      "start": 49.42,
+      "end": 49.5
+    },
+    {
+      "word": "câmera",
+      "start": 49.5,
+      "end": 49.94
+    },
+    {
+      "word": "lenta.",
+      "start": 49.94,
+      "end": 50.46
+    },
+    {
+      "word": "Ele",
+      "start": 51.44,
+      "end": 51.72
+    },
+    {
+      "word": "jurava",
+      "start": 51.72,
+      "end": 52.22
+    },
+    {
+      "word": "que",
+      "start": 52.22,
+      "end": 52.4
+    },
+    {
+      "word": "tinha",
+      "start": 52.4,
+      "end": 52.56
+    },
+    {
+      "word": "encontrado",
+      "start": 52.56,
+      "end": 53.02
+    },
+    {
+      "word": "um",
+      "start": 53.02,
+      "end": 53.2
+    },
+    {
+      "word": "jeito",
+      "start": 53.2,
+      "end": 53.4
+    },
+    {
+      "word": "de",
+      "start": 53.4,
+      "end": 53.62
+    },
+    {
+      "word": "ganhar",
+      "start": 53.62,
+      "end": 53.82
+    },
+    {
+      "word": "tempo.",
+      "start": 53.82,
+      "end": 54.32
+    },
+    {
+      "word": "Mas,",
+      "start": 54.32,
+      "end": 55.0
+    },
+    {
+      "word": "às",
+      "start": 55.36,
+      "end": 55.56
+    },
+    {
+      "word": "seis",
+      "start": 55.56,
+      "end": 55.82
+    },
+    {
+      "word": "da",
+      "start": 55.82,
+      "end": 56.0
+    },
+    {
+      "word": "tarde,",
+      "start": 56.0,
+      "end": 56.38
+    },
+    {
+      "word": "o",
+      "start": 56.78,
+      "end": 56.84
+    },
+    {
+      "word": "sol",
+      "start": 56.84,
+      "end": 57.0
+    },
+    {
+      "word": "sumiu",
+      "start": 57.0,
+      "end": 57.5
+    },
+    {
+      "word": "atrás",
+      "start": 57.5,
+      "end": 57.72
+    },
+    {
+      "word": "dos",
+      "start": 57.72,
+      "end": 57.92
+    },
+    {
+      "word": "prédios.",
+      "start": 57.92,
+      "end": 58.42
+    },
+    {
+      "word": "A",
+      "start": 58.78,
+      "end": 58.88
+    },
+    {
+      "word": "sombra",
+      "start": 58.88,
+      "end": 59.32
+    },
+    {
+      "word": "engoliu",
+      "start": 59.32,
+      "end": 59.64
+    },
+    {
+      "word": "a",
+      "start": 59.64,
+      "end": 59.8
+    },
+    {
+      "word": "rua",
+      "start": 59.8,
+      "end": 59.96
+    },
+    {
+      "word": "inteira.",
+      "start": 59.96,
+      "end": 60.54
+    },
+    {
+      "word": "O",
+      "start": 61.02,
+      "end": 61.1
+    },
+    {
+      "word": "relógio",
+      "start": 61.1,
+      "end": 61.5
+    },
+    {
+      "word": "da",
+      "start": 61.5,
+      "end": 61.6
+    },
+    {
+      "word": "praça",
+      "start": 61.6,
+      "end": 62.02
+    },
+    {
+      "word": "travou.",
+      "start": 62.02,
+      "end": 62.52
+    },
+    {
+      "word": "E",
+      "start": 63.06,
+      "end": 63.12
+    },
+    {
+      "word": "quando",
+      "start": 63.12,
+      "end": 63.32
+    },
+    {
+      "word": "a",
+      "start": 63.32,
+      "end": 63.42
+    },
+    {
+      "word": "gente",
+      "start": 63.42,
+      "end": 63.56
+    },
+    {
+      "word": "olhou",
+      "start": 63.56,
+      "end": 63.92
+    },
+    {
+      "word": "para",
+      "start": 63.92,
+      "end": 64.06
+    },
+    {
+      "word": "a",
+      "start": 64.06,
+      "end": 64.16
+    },
+    {
+      "word": "calçada...",
+      "start": 64.16,
+      "end": 64.68
+    },
+    {
+      "word": "a",
+      "start": 65.24,
+      "end": 65.32
+    },
+    {
+      "word": "cadeira",
+      "start": 65.32,
+      "end": 65.68
+    },
+    {
+      "word": "continuava",
+      "start": 65.68,
+      "end": 66.26
+    },
+    {
+      "word": "lá.",
+      "start": 66.26,
+      "end": 66.54
+    },
+    {
+      "word": "Completamente",
+      "start": 67.0,
+      "end": 67.76
+    },
+    {
+      "word": "vazia.",
+      "start": 67.76,
+      "end": 68.56
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 0.58,
+      "words": [
+        {
+          "word": "Na",
+          "start": 0.0,
+          "end": 0.2
+        },
+        {
+          "word": "Rua",
+          "start": 0.2,
+          "end": 0.4
+        },
+        {
+          "word": "das",
+          "start": 0.4,
+          "end": 0.58
+        }
+      ]
+    },
+    {
+      "start": 0.58,
+      "end": 1.1,
+      "words": [
+        {
+          "word": "Palmeiras,",
+          "start": 0.58,
+          "end": 1.1
+        }
+      ]
+    },
+    {
+      "start": 1.56,
+      "end": 2.12,
+      "words": [
+        {
+          "word": "quem",
+          "start": 1.56,
+          "end": 1.78
+        },
+        {
+          "word": "anda",
+          "start": 1.78,
+          "end": 1.98
+        },
+        {
+          "word": "na",
+          "start": 1.98,
+          "end": 2.12
+        }
+      ]
+    },
+    {
+      "start": 2.12,
+      "end": 3.12,
+      "words": [
+        {
+          "word": "sombra",
+          "start": 2.12,
+          "end": 2.64
+        },
+        {
+          "word": "se",
+          "start": 2.64,
+          "end": 2.92
+        },
+        {
+          "word": "move",
+          "start": 2.92,
+          "end": 3.12
+        }
+      ]
+    },
+    {
+      "start": 3.12,
+      "end": 3.94,
+      "words": [
+        {
+          "word": "na",
+          "start": 3.12,
+          "end": 3.3
+        },
+        {
+          "word": "metade",
+          "start": 3.3,
+          "end": 3.78
+        },
+        {
+          "word": "da",
+          "start": 3.78,
+          "end": 3.94
+        }
+      ]
+    },
+    {
+      "start": 3.94,
+      "end": 4.46,
+      "words": [
+        {
+          "word": "velocidade.",
+          "start": 3.94,
+          "end": 4.46
+        }
+      ]
+    },
+    {
+      "start": 4.46,
+      "end": 6.28,
+      "words": [
+        {
+          "word": "E",
+          "start": 4.46,
+          "end": 5.36
+        },
+        {
+          "word": "envelhece",
+          "start": 5.36,
+          "end": 5.88
+        },
+        {
+          "word": "duas",
+          "start": 5.88,
+          "end": 6.28
+        }
+      ]
+    },
+    {
+      "start": 6.28,
+      "end": 7.4,
+      "words": [
+        {
+          "word": "vezes",
+          "start": 6.28,
+          "end": 6.7
+        },
+        {
+          "word": "mais",
+          "start": 6.7,
+          "end": 6.96
+        },
+        {
+          "word": "devagar.",
+          "start": 6.96,
+          "end": 7.4
+        }
+      ]
+    },
+    {
+      "start": 8.1,
+      "end": 9.08,
+      "words": [
+        {
+          "word": "Todo",
+          "start": 8.1,
+          "end": 8.26
+        },
+        {
+          "word": "dia,",
+          "start": 8.26,
+          "end": 8.66
+        },
+        {
+          "word": "a",
+          "start": 9.04,
+          "end": 9.08
+        }
+      ]
+    },
+    {
+      "start": 9.08,
+      "end": 9.9,
+      "words": [
+        {
+          "word": "calçada",
+          "start": 9.08,
+          "end": 9.48
+        },
+        {
+          "word": "se",
+          "start": 9.48,
+          "end": 9.68
+        },
+        {
+          "word": "parte",
+          "start": 9.68,
+          "end": 9.9
+        }
+      ]
+    },
+    {
+      "start": 9.9,
+      "end": 10.52,
+      "words": [
+        {
+          "word": "ao",
+          "start": 9.9,
+          "end": 10.08
+        },
+        {
+          "word": "meio",
+          "start": 10.08,
+          "end": 10.34
+        },
+        {
+          "word": "numa",
+          "start": 10.34,
+          "end": 10.52
+        }
+      ]
+    },
+    {
+      "start": 10.52,
+      "end": 11.54,
+      "words": [
+        {
+          "word": "linha",
+          "start": 10.52,
+          "end": 10.8
+        },
+        {
+          "word": "perfeita.",
+          "start": 10.8,
+          "end": 11.54
+        }
+      ]
+    },
+    {
+      "start": 12.1,
+      "end": 13.0,
+      "words": [
+        {
+          "word": "No",
+          "start": 12.1,
+          "end": 12.26
+        },
+        {
+          "word": "sol",
+          "start": 12.26,
+          "end": 12.46
+        },
+        {
+          "word": "amarelo,",
+          "start": 12.46,
+          "end": 13.0
+        }
+      ]
+    },
+    {
+      "start": 13.36,
+      "end": 13.84,
+      "words": [
+        {
+          "word": "a",
+          "start": 13.36,
+          "end": 13.4
+        },
+        {
+          "word": "vida",
+          "start": 13.38,
+          "end": 13.56
+        },
+        {
+          "word": "corre",
+          "start": 13.56,
+          "end": 13.84
+        }
+      ]
+    },
+    {
+      "start": 13.84,
+      "end": 14.16,
+      "words": [
+        {
+          "word": "normal.",
+          "start": 13.84,
+          "end": 14.16
+        }
+      ]
+    },
+    {
+      "start": 14.82,
+      "end": 15.68,
+      "words": [
+        {
+          "word": "Na",
+          "start": 14.82,
+          "end": 14.98
+        },
+        {
+          "word": "sombra",
+          "start": 14.98,
+          "end": 15.36
+        },
+        {
+          "word": "azul,",
+          "start": 15.36,
+          "end": 15.68
+        }
+      ]
+    },
+    {
+      "start": 16.08,
+      "end": 17.12,
+      "words": [
+        {
+          "word": "cada",
+          "start": 16.08,
+          "end": 16.32
+        },
+        {
+          "word": "passo",
+          "start": 16.32,
+          "end": 16.82
+        },
+        {
+          "word": "parece",
+          "start": 16.82,
+          "end": 17.12
+        }
+      ]
+    },
+    {
+      "start": 17.12,
+      "end": 18.48,
+      "words": [
+        {
+          "word": "durar",
+          "start": 17.12,
+          "end": 17.52
+        },
+        {
+          "word": "uma",
+          "start": 17.52,
+          "end": 17.68
+        },
+        {
+          "word": "eternidade.",
+          "start": 17.68,
+          "end": 18.48
+        }
+      ]
+    },
+    {
+      "start": 18.98,
+      "end": 19.76,
+      "words": [
+        {
+          "word": "Até",
+          "start": 18.98,
+          "end": 19.2
+        },
+        {
+          "word": "uma",
+          "start": 19.2,
+          "end": 19.38
+        },
+        {
+          "word": "folha",
+          "start": 19.38,
+          "end": 19.76
+        }
+      ]
+    },
+    {
+      "start": 19.76,
+      "end": 20.18,
+      "words": [
+        {
+          "word": "que",
+          "start": 19.76,
+          "end": 19.9
+        },
+        {
+          "word": "cai",
+          "start": 19.9,
+          "end": 20.06
+        },
+        {
+          "word": "lá",
+          "start": 20.06,
+          "end": 20.18
+        }
+      ]
+    },
+    {
+      "start": 20.18,
+      "end": 21.64,
+      "words": [
+        {
+          "word": "dentro",
+          "start": 20.18,
+          "end": 20.54
+        },
+        {
+          "word": "quase",
+          "start": 20.54,
+          "end": 21.06
+        },
+        {
+          "word": "congela",
+          "start": 21.06,
+          "end": 21.64
+        }
+      ]
+    },
+    {
+      "start": 21.64,
+      "end": 22.06,
+      "words": [
+        {
+          "word": "no",
+          "start": 21.64,
+          "end": 21.86
+        },
+        {
+          "word": "ar.",
+          "start": 21.86,
+          "end": 22.06
+        }
+      ]
+    },
+    {
+      "start": 22.58,
+      "end": 23.62,
+      "words": [
+        {
+          "word": "Por",
+          "start": 22.58,
+          "end": 22.78
+        },
+        {
+          "word": "isso,",
+          "start": 22.78,
+          "end": 23.08
+        },
+        {
+          "word": "existe",
+          "start": 23.32,
+          "end": 23.62
+        }
+      ]
+    },
+    {
+      "start": 23.62,
+      "end": 24.3,
+      "words": [
+        {
+          "word": "uma",
+          "start": 23.62,
+          "end": 23.84
+        },
+        {
+          "word": "regra",
+          "start": 23.84,
+          "end": 24.18
+        },
+        {
+          "word": "que",
+          "start": 24.18,
+          "end": 24.3
+        }
+      ]
+    },
+    {
+      "start": 24.3,
+      "end": 25.64,
+      "words": [
+        {
+          "word": "todo",
+          "start": 24.3,
+          "end": 24.64
+        },
+        {
+          "word": "mundo",
+          "start": 24.64,
+          "end": 24.98
+        },
+        {
+          "word": "respeita:",
+          "start": 24.98,
+          "end": 25.64
+        }
+      ]
+    },
+    {
+      "start": 26.24,
+      "end": 27.14,
+      "words": [
+        {
+          "word": "nunca",
+          "start": 26.24,
+          "end": 26.72
+        },
+        {
+          "word": "fique",
+          "start": 26.72,
+          "end": 26.96
+        },
+        {
+          "word": "na",
+          "start": 26.96,
+          "end": 27.14
+        }
+      ]
+    },
+    {
+      "start": 27.14,
+      "end": 28.2,
+      "words": [
+        {
+          "word": "sombra",
+          "start": 27.14,
+          "end": 27.6
+        },
+        {
+          "word": "perto",
+          "start": 27.6,
+          "end": 27.96
+        },
+        {
+          "word": "do",
+          "start": 27.96,
+          "end": 28.2
+        }
+      ]
+    },
+    {
+      "start": 28.2,
+      "end": 28.78,
+      "words": [
+        {
+          "word": "pôr",
+          "start": 28.2,
+          "end": 28.4
+        },
+        {
+          "word": "do",
+          "start": 28.4,
+          "end": 28.48
+        },
+        {
+          "word": "sol.",
+          "start": 28.48,
+          "end": 28.78
+        }
+      ]
+    },
+    {
+      "start": 29.26,
+      "end": 30.48,
+      "words": [
+        {
+          "word": "Até",
+          "start": 29.26,
+          "end": 29.56
+        },
+        {
+          "word": "que,",
+          "start": 29.56,
+          "end": 29.86
+        },
+        {
+          "word": "um",
+          "start": 29.86,
+          "end": 30.48
+        }
+      ]
+    },
+    {
+      "start": 30.48,
+      "end": 30.78,
+      "words": [
+        {
+          "word": "dia,",
+          "start": 30.48,
+          "end": 30.78
+        }
+      ]
+    },
+    {
+      "start": 31.28,
+      "end": 31.88,
+      "words": [
+        {
+          "word": "o",
+          "start": 31.28,
+          "end": 31.38
+        },
+        {
+          "word": "seu",
+          "start": 31.38,
+          "end": 31.46
+        },
+        {
+          "word": "Antônio",
+          "start": 31.46,
+          "end": 31.88
+        }
+      ]
+    },
+    {
+      "start": 31.88,
+      "end": 32.68,
+      "words": [
+        {
+          "word": "descobriu",
+          "start": 31.88,
+          "end": 32.44
+        },
+        {
+          "word": "que",
+          "start": 32.44,
+          "end": 32.52
+        },
+        {
+          "word": "só",
+          "start": 32.52,
+          "end": 32.68
+        }
+      ]
+    },
+    {
+      "start": 32.68,
+      "end": 33.46,
+      "words": [
+        {
+          "word": "tinha",
+          "start": 32.68,
+          "end": 32.92
+        },
+        {
+          "word": "mais",
+          "start": 32.92,
+          "end": 33.14
+        },
+        {
+          "word": "alguns",
+          "start": 33.14,
+          "end": 33.46
+        }
+      ]
+    },
+    {
+      "start": 33.46,
+      "end": 34.38,
+      "words": [
+        {
+          "word": "meses",
+          "start": 33.46,
+          "end": 33.86
+        },
+        {
+          "word": "de",
+          "start": 33.86,
+          "end": 34.12
+        },
+        {
+          "word": "vida.",
+          "start": 34.12,
+          "end": 34.38
+        }
+      ]
+    },
+    {
+      "start": 34.84,
+      "end": 35.46,
+      "words": [
+        {
+          "word": "Mas",
+          "start": 34.84,
+          "end": 35.02
+        },
+        {
+          "word": "a",
+          "start": 35.02,
+          "end": 35.12
+        },
+        {
+          "word": "primeira",
+          "start": 35.12,
+          "end": 35.46
+        }
+      ]
+    },
+    {
+      "start": 35.46,
+      "end": 36.44,
+      "words": [
+        {
+          "word": "neta",
+          "start": 35.46,
+          "end": 35.86
+        },
+        {
+          "word": "dele",
+          "start": 35.86,
+          "end": 36.16
+        },
+        {
+          "word": "só",
+          "start": 36.16,
+          "end": 36.44
+        }
+      ]
+    },
+    {
+      "start": 36.44,
+      "end": 37.04,
+      "words": [
+        {
+          "word": "ia",
+          "start": 36.44,
+          "end": 36.58
+        },
+        {
+          "word": "nascer",
+          "start": 36.58,
+          "end": 36.9
+        },
+        {
+          "word": "em",
+          "start": 36.9,
+          "end": 37.04
+        }
+      ]
+    },
+    {
+      "start": 37.04,
+      "end": 37.58,
+      "words": [
+        {
+          "word": "dezembro.",
+          "start": 37.04,
+          "end": 37.58
+        }
+      ]
+    },
+    {
+      "start": 37.98,
+      "end": 39.22,
+      "words": [
+        {
+          "word": "Então,",
+          "start": 37.98,
+          "end": 38.34
+        },
+        {
+          "word": "numa",
+          "start": 38.74,
+          "end": 38.92
+        },
+        {
+          "word": "tarde",
+          "start": 38.92,
+          "end": 39.22
+        }
+      ]
+    },
+    {
+      "start": 39.22,
+      "end": 39.72,
+      "words": [
+        {
+          "word": "quente,",
+          "start": 39.22,
+          "end": 39.72
+        }
+      ]
+    },
+    {
+      "start": 40.18,
+      "end": 40.66,
+      "words": [
+        {
+          "word": "ele",
+          "start": 40.18,
+          "end": 40.24
+        },
+        {
+          "word": "pegou",
+          "start": 40.24,
+          "end": 40.58
+        },
+        {
+          "word": "a",
+          "start": 40.58,
+          "end": 40.66
+        }
+      ]
+    },
+    {
+      "start": 40.66,
+      "end": 41.48,
+      "words": [
+        {
+          "word": "cadeira",
+          "start": 40.66,
+          "end": 40.96
+        },
+        {
+          "word": "de",
+          "start": 40.96,
+          "end": 41.1
+        },
+        {
+          "word": "praia,",
+          "start": 41.1,
+          "end": 41.48
+        }
+      ]
+    },
+    {
+      "start": 41.78,
+      "end": 42.42,
+      "words": [
+        {
+          "word": "cruzou",
+          "start": 41.78,
+          "end": 42.18
+        },
+        {
+          "word": "a",
+          "start": 42.18,
+          "end": 42.34
+        },
+        {
+          "word": "linha",
+          "start": 42.34,
+          "end": 42.42
+        }
+      ]
+    },
+    {
+      "start": 42.42,
+      "end": 42.92,
+      "words": [
+        {
+          "word": "escura...",
+          "start": 42.42,
+          "end": 42.92
+        }
+      ]
+    },
+    {
+      "start": 42.92,
+      "end": 44.08,
+      "words": [
+        {
+          "word": "e",
+          "start": 42.92,
+          "end": 43.54
+        },
+        {
+          "word": "se",
+          "start": 43.54,
+          "end": 43.66
+        },
+        {
+          "word": "sentou.",
+          "start": 43.66,
+          "end": 44.08
+        }
+      ]
+    },
+    {
+      "start": 44.58,
+      "end": 45.68,
+      "words": [
+        {
+          "word": "Os",
+          "start": 44.58,
+          "end": 44.76
+        },
+        {
+          "word": "vizinhos",
+          "start": 44.76,
+          "end": 45.04
+        },
+        {
+          "word": "gritaram",
+          "start": 45.04,
+          "end": 45.68
+        }
+      ]
+    },
+    {
+      "start": 45.68,
+      "end": 46.26,
+      "words": [
+        {
+          "word": "pra",
+          "start": 45.68,
+          "end": 45.82
+        },
+        {
+          "word": "ele",
+          "start": 45.82,
+          "end": 45.92
+        },
+        {
+          "word": "voltar.",
+          "start": 45.92,
+          "end": 46.26
+        }
+      ]
+    },
+    {
+      "start": 46.86,
+      "end": 47.86,
+      "words": [
+        {
+          "word": "Ele",
+          "start": 46.86,
+          "end": 47.08
+        },
+        {
+          "word": "só",
+          "start": 47.08,
+          "end": 47.4
+        },
+        {
+          "word": "levantou",
+          "start": 47.4,
+          "end": 47.86
+        }
+      ]
+    },
+    {
+      "start": 47.86,
+      "end": 48.22,
+      "words": [
+        {
+          "word": "a",
+          "start": 47.86,
+          "end": 47.96
+        },
+        {
+          "word": "mão...",
+          "start": 47.96,
+          "end": 48.22
+        }
+      ]
+    },
+    {
+      "start": 48.22,
+      "end": 49.42,
+      "words": [
+        {
+          "word": "com",
+          "start": 48.22,
+          "end": 48.76
+        },
+        {
+          "word": "um",
+          "start": 48.76,
+          "end": 48.94
+        },
+        {
+          "word": "sorriso",
+          "start": 48.94,
+          "end": 49.42
+        }
+      ]
+    },
+    {
+      "start": 49.42,
+      "end": 50.46,
+      "words": [
+        {
+          "word": "em",
+          "start": 49.42,
+          "end": 49.5
+        },
+        {
+          "word": "câmera",
+          "start": 49.5,
+          "end": 49.94
+        },
+        {
+          "word": "lenta.",
+          "start": 49.94,
+          "end": 50.46
+        }
+      ]
+    },
+    {
+      "start": 51.44,
+      "end": 52.4,
+      "words": [
+        {
+          "word": "Ele",
+          "start": 51.44,
+          "end": 51.72
+        },
+        {
+          "word": "jurava",
+          "start": 51.72,
+          "end": 52.22
+        },
+        {
+          "word": "que",
+          "start": 52.22,
+          "end": 52.4
+        }
+      ]
+    },
+    {
+      "start": 52.4,
+      "end": 53.2,
+      "words": [
+        {
+          "word": "tinha",
+          "start": 52.4,
+          "end": 52.56
+        },
+        {
+          "word": "encontrado",
+          "start": 52.56,
+          "end": 53.02
+        },
+        {
+          "word": "um",
+          "start": 53.02,
+          "end": 53.2
+        }
+      ]
+    },
+    {
+      "start": 53.2,
+      "end": 53.82,
+      "words": [
+        {
+          "word": "jeito",
+          "start": 53.2,
+          "end": 53.4
+        },
+        {
+          "word": "de",
+          "start": 53.4,
+          "end": 53.62
+        },
+        {
+          "word": "ganhar",
+          "start": 53.62,
+          "end": 53.82
+        }
+      ]
+    },
+    {
+      "start": 53.82,
+      "end": 54.32,
+      "words": [
+        {
+          "word": "tempo.",
+          "start": 53.82,
+          "end": 54.32
+        }
+      ]
+    },
+    {
+      "start": 54.32,
+      "end": 55.82,
+      "words": [
+        {
+          "word": "Mas,",
+          "start": 54.32,
+          "end": 55.0
+        },
+        {
+          "word": "às",
+          "start": 55.36,
+          "end": 55.56
+        },
+        {
+          "word": "seis",
+          "start": 55.56,
+          "end": 55.82
+        }
+      ]
+    },
+    {
+      "start": 55.82,
+      "end": 56.84,
+      "words": [
+        {
+          "word": "da",
+          "start": 55.82,
+          "end": 56.0
+        },
+        {
+          "word": "tarde,",
+          "start": 56.0,
+          "end": 56.38
+        },
+        {
+          "word": "o",
+          "start": 56.78,
+          "end": 56.84
+        }
+      ]
+    },
+    {
+      "start": 56.84,
+      "end": 57.72,
+      "words": [
+        {
+          "word": "sol",
+          "start": 56.84,
+          "end": 57.0
+        },
+        {
+          "word": "sumiu",
+          "start": 57.0,
+          "end": 57.5
+        },
+        {
+          "word": "atrás",
+          "start": 57.5,
+          "end": 57.72
+        }
+      ]
+    },
+    {
+      "start": 57.72,
+      "end": 58.42,
+      "words": [
+        {
+          "word": "dos",
+          "start": 57.72,
+          "end": 57.92
+        },
+        {
+          "word": "prédios.",
+          "start": 57.92,
+          "end": 58.42
+        }
+      ]
+    },
+    {
+      "start": 58.78,
+      "end": 59.64,
+      "words": [
+        {
+          "word": "A",
+          "start": 58.78,
+          "end": 58.88
+        },
+        {
+          "word": "sombra",
+          "start": 58.88,
+          "end": 59.32
+        },
+        {
+          "word": "engoliu",
+          "start": 59.32,
+          "end": 59.64
+        }
+      ]
+    },
+    {
+      "start": 59.64,
+      "end": 60.54,
+      "words": [
+        {
+          "word": "a",
+          "start": 59.64,
+          "end": 59.8
+        },
+        {
+          "word": "rua",
+          "start": 59.8,
+          "end": 59.96
+        },
+        {
+          "word": "inteira.",
+          "start": 59.96,
+          "end": 60.54
+        }
+      ]
+    },
+    {
+      "start": 61.02,
+      "end": 61.6,
+      "words": [
+        {
+          "word": "O",
+          "start": 61.02,
+          "end": 61.1
+        },
+        {
+          "word": "relógio",
+          "start": 61.1,
+          "end": 61.5
+        },
+        {
+          "word": "da",
+          "start": 61.5,
+          "end": 61.6
+        }
+      ]
+    },
+    {
+      "start": 61.6,
+      "end": 62.52,
+      "words": [
+        {
+          "word": "praça",
+          "start": 61.6,
+          "end": 62.02
+        },
+        {
+          "word": "travou.",
+          "start": 62.02,
+          "end": 62.52
+        }
+      ]
+    },
+    {
+      "start": 63.06,
+      "end": 63.42,
+      "words": [
+        {
+          "word": "E",
+          "start": 63.06,
+          "end": 63.12
+        },
+        {
+          "word": "quando",
+          "start": 63.12,
+          "end": 63.32
+        },
+        {
+          "word": "a",
+          "start": 63.32,
+          "end": 63.42
+        }
+      ]
+    },
+    {
+      "start": 63.42,
+      "end": 64.06,
+      "words": [
+        {
+          "word": "gente",
+          "start": 63.42,
+          "end": 63.56
+        },
+        {
+          "word": "olhou",
+          "start": 63.56,
+          "end": 63.92
+        },
+        {
+          "word": "para",
+          "start": 63.92,
+          "end": 64.06
+        }
+      ]
+    },
+    {
+      "start": 64.06,
+      "end": 64.68,
+      "words": [
+        {
+          "word": "a",
+          "start": 64.06,
+          "end": 64.16
+        },
+        {
+          "word": "calçada...",
+          "start": 64.16,
+          "end": 64.68
+        }
+      ]
+    },
+    {
+      "start": 65.24,
+      "end": 66.26,
+      "words": [
+        {
+          "word": "a",
+          "start": 65.24,
+          "end": 65.32
+        },
+        {
+          "word": "cadeira",
+          "start": 65.32,
+          "end": 65.68
+        },
+        {
+          "word": "continuava",
+          "start": 65.68,
+          "end": 66.26
+        }
+      ]
+    },
+    {
+      "start": 66.26,
+      "end": 66.54,
+      "words": [
+        {
+          "word": "lá.",
+          "start": 66.26,
+          "end": 66.54
+        }
+      ]
+    },
+    {
+      "start": 67.0,
+      "end": 68.56,
+      "words": [
+        {
+          "word": "Completamente",
+          "start": 67.0,
+          "end": 67.76
+        },
+        {
+          "word": "vazia.",
+          "start": 67.76,
+          "end": 68.56
+        }
+      ]
+    }
+  ]
+}
